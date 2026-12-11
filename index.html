@@ -1,4 +1,4 @@
-
+-- © 2026 Brendan Crooks. All Rights Reserved. Unauthorized copying, modification, or redistribution is prohibited.
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -330,7 +330,7 @@ nav a:hover { color: white; }
 
 .contact-details a:hover { text-decoration: underline; }
 
-/* FOOTER AND ADMIN LOGIN */
+/* FOOTER AND COPYRIGHT */
 
 footer {
   border-top: 1px solid var(--border);
@@ -343,6 +343,17 @@ footer {
   color: var(--muted);
   font-size: 11px;
   letter-spacing: 1px;
+}
+
+.footer-copyright {
+  max-width: 440px;
+}
+
+.footer-legal {
+  margin-top: 6px;
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: .3px;
 }
 
 .admin-login {
@@ -522,7 +533,16 @@ footer {
 </main>
 
 <footer>
-  <div>© <span id="year"></span> BC Photography Kansas</div>
+  <div class="footer-copyright">
+    <div>
+      © <span id="year"></span> BC Photography Kansas. All Rights Reserved.
+    </div>
+
+    <div class="footer-legal">
+      Website content and original photography may not be copied,
+      modified, or redistributed without prior written permission.
+    </div>
+  </div>
 
   <div>EVERY PLAY. EVERY MOMENT. CAPTURED.</div>
 
