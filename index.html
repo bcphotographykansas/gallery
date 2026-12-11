@@ -2,602 +2,722 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#17191c">
-  <title>BC Photography Kansas | Sports Photography</title>
-  <meta name="description" content="Sports photography capturing the moments that matter. Explore BC Photography Kansas galleries.">
-
-  <style>
-    :root {
-      --background: #17191c;
-      --surface: #202328;
-      --surface-light: #292d33;
-      --white: #ffffff;
-      --muted: #a8abb1;
-      --accent: #dedede;
-      --border: rgba(255,255,255,.12);
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background: var(--background);
-      color: var(--white);
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.6;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font: inherit;
-      cursor: pointer;
-    }
-
-    /* NAVIGATION */
-
-    header {
-      height: 88px;
-      padding: 0 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(23,25,28,.96);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .brand img {
-      width: 62px;
-      height: 62px;
-      object-fit: contain;
-      background: white;
-      border-radius: 5px;
-    }
-
-    .brand-name {
-      font-weight: 800;
-      letter-spacing: 2px;
-      font-size: 15px;
-    }
-
-    .brand-subtitle {
-      color: var(--muted);
-      font-size: 10px;
-      letter-spacing: 4px;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 34px;
-    }
-
-    nav a {
-      font-size: 12px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: #d0d0d0;
-      transition: color .2s;
-    }
-
-    nav a:hover {
-      color: white;
-    }
-
-    .nav-button {
-      border: 1px solid white;
-      padding: 11px 19px;
-    }
-
-    .menu-button {
-      display: none;
-      background: none;
-      color: white;
-      border: 0;
-      font-size: 26px;
-    }
-
-    /* HERO */
-
-    .hero {
-      min-height: 650px;
-      position: relative;
-      display: flex;
-      align-items: center;
-      padding: 90px 10%;
-      background:
-        linear-gradient(90deg, rgba(12,14,17,.96), rgba(12,14,17,.72) 48%, rgba(12,14,17,.18)),
-        url("https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&w=2000&q=85")
-        center 45% / cover;
-    }
-
-    .hero-content {
-      max-width: 680px;
-    }
-
-    .eyebrow {
-      font-size: 11px;
-      font-weight: bold;
-      letter-spacing: 5px;
-      color: #c7c7c7;
-      text-transform: uppercase;
-      margin-bottom: 22px;
-    }
-
-    .hero h1 {
-      font-size: clamp(48px, 7vw, 88px);
-      line-height: .98;
-      letter-spacing: -3px;
-      font-weight: 900;
-      text-transform: uppercase;
-    }
-
-    .hero h1 span {
-      color: #aeb2b8;
-    }
-
-    .hero-description {
-      color: #d1d1d1;
-      margin-top: 27px;
-      max-width: 430px;
-      font-size: 15px;
-    }
-
-    .primary-button {
-      display: inline-block;
-      margin-top: 35px;
-      padding: 15px 25px;
-      background: white;
-      color: #17191c;
-      font-size: 11px;
-      font-weight: bold;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      border: 1px solid white;
-      transition: .25s;
-    }
-
-    .primary-button:hover {
-      background: transparent;
-      color: white;
-    }
-
-    /* GENERAL SECTIONS */
-
-    .section {
-      padding: 95px 8%;
-    }
-
-    .section-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      gap: 20px;
-      margin-bottom: 38px;
-    }
-
-    .section-label {
-      font-size: 10px;
-      color: var(--muted);
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-
-    .section-heading h2 {
-      font-size: clamp(30px, 4vw, 44px);
-      letter-spacing: -1px;
-      text-transform: uppercase;
-    }
-
-    .section-link {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      border-bottom: 1px solid white;
-      padding-bottom: 5px;
-    }
-
-    /* GALLERIES */
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .gallery-card {
-      background: var(--surface);
-      overflow: hidden;
-      border: 1px solid var(--border);
-      transition: transform .3s, border-color .3s;
-    }
-
-    .gallery-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(255,255,255,.5);
-    }
-
-    .gallery-image {
-      height: 260px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .gallery-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform .5s;
-    }
-
-    .gallery-card:hover .gallery-image img {
-      transform: scale(1.06);
-    }
-
-    .gallery-info {
-      padding: 23px;
-    }
-
-    .gallery-category {
-      color: var(--muted);
-      font-size: 10px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-    }
-
-    .gallery-info h3 {
-      font-size: 21px;
-      margin: 8px 0;
-    }
-
-    .gallery-info p {
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .gallery-action {
-      margin-top: 20px;
-      display: inline-block;
-      font-size: 10px;
-      font-weight: bold;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      border-bottom: 1px solid white;
-      padding-bottom: 5px;
-    }
-
-    /* ABOUT */
-
-    .about {
-      background: var(--surface);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 65px;
-      align-items: center;
-    }
-
-    .about-image {
-      width: 100%;
-      height: 430px;
-      object-fit: cover;
-    }
-
-    .about-copy h2 {
-      font-size: clamp(32px, 4vw, 48px);
-      text-transform: uppercase;
-      line-height: 1.1;
-      margin-bottom: 23px;
-    }
-
-    .about-copy p {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 15px;
-    }
-
-    /* CONTACT */
-
-    .contact {
-      text-align: center;
-      padding: 100px 20px;
-    }
-
-    .contact h2 {
-      font-size: clamp(32px, 5vw, 52px);
-      text-transform: uppercase;
-      margin-bottom: 15px;
-    }
-
-    .contact p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    /* FOOTER */
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 30px 8%;
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-      color: var(--muted);
-      font-size: 11px;
-      letter-spacing: 1px;
-    }
-
-    /* MOBILE */
-
-    @media (max-width: 800px) {
-      header {
-        height: 76px;
-        padding: 0 5%;
-      }
-
-      .brand img {
-        width: 49px;
-        height: 49px;
-      }
-
-      .brand-name {
-        font-size: 12px;
-      }
-
-      .brand-subtitle {
-        font-size: 9px;
-      }
-
-      .menu-button {
-        display: block;
-      }
-
-      nav {
-        display: none;
-        position: absolute;
-        top: 76px;
-        left: 0;
-        width: 100%;
-        padding: 25px;
-        background: #202328;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 22px;
-      }
-
-      nav.open {
-        display: flex;
-      }
-
-      .hero {
-        min-height: 570px;
-        padding: 70px 7%;
-        background-position: center;
-      }
-
-      .section {
-        padding: 70px 6%;
-      }
-
-      .gallery-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .gallery-image {
-        height: 260px;
-      }
-
-      .section-heading {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .about {
-        grid-template-columns: 1fr;
-        gap: 30px;
-      }
-
-      .about-image {
-        height: 300px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17191c">
+<title>BC Photography Kansas | Sports Photography</title>
+<meta name="description" content="BC Photography Kansas — Every Play. Every Moment. Captured.">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+
+<style>
+:root {
+  --background: #17191c;
+  --surface: #22252a;
+  --white: #fff;
+  --muted: #a8abb1;
+  --border: rgba(255,255,255,.12);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--background);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+
+/* NAVIGATION */
+
+header {
+  height: 88px;
+  padding: 0 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(23,25,28,.97);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand img {
+  width: 62px;
+  height: 62px;
+  object-fit: contain;
+  background: white;
+  border-radius: 5px;
+}
+
+.brand-name {
+  font-weight: 800;
+  letter-spacing: 2px;
+  font-size: 15px;
+}
+
+.brand-subtitle {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+nav a {
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #d0d0d0;
+}
+
+nav a:hover { color: white; }
+
+.nav-button {
+  border: 1px solid white;
+  padding: 11px 19px;
+}
+
+.menu-button {
+  display: none;
+  background: none;
+  color: white;
+  border: 0;
+  font-size: 26px;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 650px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 90px 10%;
+  background:
+    linear-gradient(90deg, rgba(12,14,17,.96), rgba(12,14,17,.72) 48%, rgba(12,14,17,.18)),
+    url("https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&w=2000&q=85")
+    center 45% / cover;
+}
+
+.hero-content { max-width: 720px; }
+
+.eyebrow, .section-label {
+  color: #bfc1c5;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 7vw, 82px);
+  line-height: 1.04;
+  letter-spacing: -2px;
+  text-transform: uppercase;
+  margin-bottom: 25px;
+}
+
+.hero h1 span { color: #bfc1c5; }
+
+.hero-description {
+  color: #d0d0d0;
+  max-width: 500px;
+  font-size: 16px;
+  margin-bottom: 32px;
+}
+
+.primary-button {
+  display: inline-block;
+  padding: 15px 25px;
+  background: white;
+  color: #17191c;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: .2s;
+}
+
+.primary-button:hover {
+  background: #c9c9c9;
+  transform: translateY(-2px);
+}
+
+/* GALLERIES */
+
+.section { padding: 100px 7%; }
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 25px;
+  margin-bottom: 35px;
+}
+
+.section-heading h2, .about-copy h2 {
+  font-size: clamp(32px, 4vw, 48px);
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.section-link {
+  color: #c5c5c5;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.gallery-row {
+  display: flex;
+  gap: 22px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 5px 2px 22px;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #666 #24272c;
+}
+
+.gallery-row::-webkit-scrollbar { height: 7px; }
+.gallery-row::-webkit-scrollbar-track { background: #24272c; }
+.gallery-row::-webkit-scrollbar-thumb {
+  background: #666;
+  border-radius: 10px;
+}
+
+.gallery-card {
+  flex: 0 0 320px;
+  max-width: 85vw;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: transform .2s;
+}
+
+.gallery-card:hover { transform: translateY(-4px); }
+
+.gallery-image {
+  height: 220px;
+  background: #30343a;
+  overflow: hidden;
+}
+
+.gallery-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-info { padding: 23px; }
+
+.gallery-category {
+  color: #aeb1b7;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 9px;
+}
+
+.gallery-info h3 {
+  font-size: 22px;
+  margin-bottom: 7px;
+}
+
+.gallery-info p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 13px;
+}
+
+.gallery-price {
+  color: white;
+  font-size: 13px;
+  margin-bottom: 17px;
+}
+
+.gallery-action {
+  display: inline-block;
+  border-bottom: 1px solid white;
+  padding-bottom: 5px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.gallery-status {
+  color: var(--muted);
+  font-size: 14px;
+  padding: 25px 0;
+}
+
+/* ABOUT */
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 65px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.about-image {
+  width: 100%;
+  height: 430px;
+  object-fit: cover;
+  background: #30343a;
+}
+
+.about-copy h2 { margin-bottom: 23px; }
+
+.about-copy p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 17px;
+}
+
+/* CONTACT */
+
+.contact {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.contact h2 {
+  font-size: clamp(32px, 5vw, 52px);
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.contact p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.contact-details {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-details a {
+  color: #ddd;
+  font-size: 14px;
+}
+
+.contact-details a:hover { text-decoration: underline; }
+
+/* FOOTER AND ADMIN LOGIN */
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 30px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.admin-login {
+  display: inline-block;
+  padding: 11px 20px;
+  border: 1px solid #888;
+  border-radius: 4px;
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: .2s;
+}
+
+.admin-login:hover {
+  background: white;
+  color: #17191c;
+  border-color: white;
+}
+
+/* MOBILE */
+
+@media (max-width: 800px) {
+  header {
+    height: 76px;
+    padding: 0 5%;
+  }
+
+  .brand img {
+    width: 49px;
+    height: 49px;
+  }
+
+  .brand-name { font-size: 12px; }
+  .brand-subtitle { font-size: 9px; }
+
+  .menu-button {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    background: #202328;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+  }
+
+  nav.open { display: flex; }
+
+  .hero {
+    min-height: 570px;
+    padding: 70px 7%;
+    background-position: center;
+  }
+
+  .section { padding: 70px 6%; }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .gallery-card { flex-basis: 285px; }
+  .gallery-image { height: 200px; }
+
+  .about {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .about-image { height: 300px; }
+
+  footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <!-- NAVIGATION -->
+<header>
+  <a href="#" class="brand">
+    <img src="assets/logo.png" alt="BC Photography logo">
+    <div>
+      <div class="brand-name">BC PHOTOGRAPHY</div>
+      <div class="brand-subtitle">KANSAS</div>
+    </div>
+  </a>
 
-  <header>
-    <a href="#" class="brand">
-      <img src="assets/logo.png" alt="BC Photography logo">
+  <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
+
+  <nav id="navigation">
+    <a href="#">Home</a>
+    <a href="#galleries">Galleries</a>
+    <a href="#about">About</a>
+    <a href="#contact" class="nav-button">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">BC Photography Kansas</div>
+      <h1>
+        BC PHOTOGRAPHY<br>
+        <span>Every Play. Every Moment. Captured.</span>
+      </h1>
+      <p class="hero-description">
+        Capturing the moments, emotions, and stories
+        that make sports unforgettable.
+      </p>
+      <a href="#galleries" class="primary-button">Explore Galleries →</a>
+    </div>
+  </section>
+
+  <section class="section" id="galleries">
+    <div class="section-heading">
       <div>
-        <div class="brand-name">BC PHOTOGRAPHY</div>
-        <div class="brand-subtitle">KANSAS</div>
+        <div class="section-label">The latest work</div>
+        <h2>Event Galleries</h2>
       </div>
-    </a>
+      <p class="section-link">Scroll to explore →</p>
+    </div>
 
-    <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
+    <div class="gallery-row" id="galleryRow">
+      <p class="gallery-status">Loading galleries...</p>
+    </div>
+  </section>
 
-    <nav id="navigation">
-      <a href="#">Home</a>
-      <a href="#galleries">Galleries</a>
-      <a href="#about">About</a>
-      <a href="#contact" class="nav-button">Contact</a>
-    </nav>
-  </header>
+  <section class="section about" id="about">
+    <img
+      class="about-image"
+      id="aboutImage"
+      src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1100&q=85"
+      alt="Sports photography"
+    >
 
-  <!-- HERO -->
+    <div class="about-copy">
+      <div class="section-label">Behind the camera</div>
+      <h2>More than just a photograph.</h2>
 
-  <main>
-    <section class="hero">
-      <div class="hero-content">
-        <div class="eyebrow">BC Photography Kansas</div>
+      <p>
+        Every game has a story. Every athlete has a moment worth
+        remembering. My goal is to capture those moments and
+        preserve them through photography.
+      </p>
 
-        <h1>
-          THE GAME.<br>
-          <span>THE MOMENT.</span>
-        </h1>
+      <p>Welcome to BC Photography Kansas.</p>
 
-        <p class="hero-description">
-          Capturing the moments, emotions, and stories
-          that make sports unforgettable.
-        </p>
+      <a href="#galleries" class="primary-button">View My Work →</a>
+    </div>
+  </section>
 
-        <a href="#galleries" class="primary-button">
-          Explore Galleries &nbsp; →
-        </a>
-      </div>
-    </section>
+  <section class="contact" id="contact">
+    <div class="section-label">Get in touch</div>
+    <h2>Looking for your photos?</h2>
+    <p>Check out the available event galleries above.</p>
 
-    <!-- GALLERIES -->
+    <div class="contact-details">
+      <a href="mailto:bc.photography.kansas@gmail.com">
+        bc.photography.kansas@gmail.com
+      </a>
+      <a href="tel:+15073291839">(507) 329-1839</a>
+    </div>
+  </section>
 
-    <section class="section" id="galleries">
-      <div class="section-heading">
-        <div>
-          <div class="section-label">The latest work</div>
-          <h2>Featured Galleries</h2>
-        </div>
+</main>
 
-        <a href="#galleries" class="section-link">View all galleries →</a>
-      </div>
+<footer>
+  <div>© <span id="year"></span> BC Photography Kansas</div>
 
-      <div class="gallery-grid">
+  <div>EVERY PLAY. EVERY MOMENT. CAPTURED.</div>
 
-        <article class="gallery-card">
-          <div class="gallery-image">
-            <img
-              src="https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&w=900&q=85"
-              alt="Basketball"
-            >
-          </div>
-          <div class="gallery-info">
-            <div class="gallery-category">Sports Photography</div>
-            <h3>Basketball</h3>
-            <p>Game moments, action, and everything in between.</p>
-            <a href="#contact" class="gallery-action">Gallery coming soon →</a>
-          </div>
-        </article>
+  <a href="login.html" class="admin-login">
+    ADMIN LOGIN
+  </a>
+</footer>
 
-        <article class="gallery-card">
-          <div class="gallery-image">
-            <img
-              src="https://images.unsplash.com/photo-1508098682722-e99c643e7f0b?auto=format&fit=crop&w=900&q=85"
-              alt="Football"
-            >
-          </div>
-          <div class="gallery-info">
-            <div class="gallery-category">Sports Photography</div>
-            <h3>Football</h3>
-            <p>Every play tells a story.</p>
-            <a href="#contact" class="gallery-action">Gallery coming soon →</a>
-          </div>
-        </article>
+<script>
+const db = window.supabase.createClient(
+  window.SUPABASE_URL,
+  window.SUPABASE_PUBLISHABLE_KEY
+);
 
-        <article class="gallery-card">
-          <div class="gallery-image">
-            <img
-              src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=900&q=85"
-              alt="Athletic competition"
-            >
-          </div>
-          <div class="gallery-info">
-            <div class="gallery-category">Sports Photography</div>
-            <h3>More Sports</h3>
-            <p>More events. More memories. More moments.</p>
-            <a href="#contact" class="gallery-action">Gallery coming soon →</a>
-          </div>
-        </article>
+/* MOBILE MENU */
 
-      </div>
-    </section>
+const menuButton = document.getElementById("menuButton");
+const navigation = document.getElementById("navigation");
 
-    <!-- ABOUT -->
+menuButton.addEventListener("click", () => {
+  navigation.classList.toggle("open");
+});
 
-    <section class="section about" id="about">
-      <img
-        class="about-image"
-        src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1100&q=85"
-        alt="Athlete competing"
-      >
+navigation.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navigation.classList.remove("open");
+  });
+});
 
-      <div class="about-copy">
-        <div class="section-label">Behind the camera</div>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
 
-        <h2>More than just a photograph.</h2>
+/* LOAD SAVED WEBSITE IMAGES */
 
-        <p>
-          Every game has a story. Every athlete has a moment worth
-          remembering. My goal is to capture those moments and
-          preserve them through photography.
-        </p>
+async function loadWebsiteImages() {
+  try {
+    const { data, error } = await db
+      .from("site_images")
+      .select("image_key, image_url")
+      .in("image_key", ["homepage_hero", "about_image"]);
 
-        <p>
-          Welcome to BC Photography Kansas.
-        </p>
+    if (error) throw error;
 
-        <a href="#galleries" class="primary-button">
-          View My Work →
-        </a>
-      </div>
-    </section>
+    const savedImages = {};
 
-    <!-- CONTACT -->
-
-    <section class="contact" id="contact">
-      <div class="section-label">Get in touch</div>
-      <h2>Looking for your photos?</h2>
-      <p>Check back as new event galleries are added.</p>
-    </section>
-
-  </main>
-
-  <!-- FOOTER -->
-
-  <footer>
-    <div>© <span id="year"></span> BC Photography Kansas</div>
-    <div>SPORTS. STORIES. MOMENTS.</div>
-  </footer>
-
-  <script>
-    const menuButton = document.getElementById("menuButton");
-    const navigation = document.getElementById("navigation");
-
-    menuButton.addEventListener("click", () => {
-      navigation.classList.toggle("open");
+    (data || []).forEach(image => {
+      savedImages[image.image_key] = image.image_url;
     });
 
-    navigation.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        navigation.classList.remove("open");
-      });
-    });
+    if (savedImages.homepage_hero) {
+      const hero = document.querySelector(".hero");
 
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-  </script>
+      hero.style.backgroundImage =
+        `linear-gradient(90deg, rgba(12,14,17,.96), rgba(12,14,17,.72) 48%, rgba(12,14,17,.18)), url("${savedImages.homepage_hero}")`;
+
+      hero.style.backgroundSize = "cover";
+      hero.style.backgroundPosition = "center 45%";
+    }
+
+    if (savedImages.about_image) {
+      document.getElementById("aboutImage").src =
+        savedImages.about_image;
+    }
+
+  } catch (error) {
+    console.error("Website image loading failed:", error);
+  }
+}
+
+/* LOAD PUBLISHED GALLERIES */
+
+async function loadHomepageGalleries() {
+  const galleryRow = document.getElementById("galleryRow");
+
+  try {
+    const { data: galleries, error } = await db
+      .from("galleries")
+      .select("*")
+      .eq("is_published", true)
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    if (!galleries || galleries.length === 0) {
+      galleryRow.innerHTML = `
+        <p class="gallery-status">
+          New event galleries will appear here when published.
+        </p>
+      `;
+      return;
+    }
+
+    galleryRow.innerHTML = "";
+
+    for (const gallery of galleries) {
+      let coverImage =
+        "https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&w=900&q=85";
+
+      const { data: photos, error: photoError } = await db
+        .from("photos")
+        .select("preview_url")
+        .eq("gallery_id", gallery.id)
+        .eq("is_published", true)
+        .order("created_at", { ascending: true })
+        .limit(1);
+
+      if (!photoError && photos?.length && photos[0].preview_url) {
+        coverImage = photos[0].preview_url;
+      }
+
+      const price = Number(gallery.price_cents || 0);
+
+      const priceText = price > 0
+        ? `$${(price / 100).toFixed(2)} per photo`
+        : "View gallery";
+
+      const card = document.createElement("article");
+      card.className = "gallery-card";
+
+      const imageContainer = document.createElement("div");
+      imageContainer.className = "gallery-image";
+
+      const image = document.createElement("img");
+      image.src = coverImage;
+      image.alt = gallery.title || "Event gallery";
+      image.loading = "lazy";
+
+      imageContainer.appendChild(image);
+
+      const info = document.createElement("div");
+      info.className = "gallery-info";
+
+      const category = document.createElement("div");
+      category.className = "gallery-category";
+      category.textContent = "Sports Photography";
+
+      const title = document.createElement("h3");
+      title.textContent = gallery.title || "Event Gallery";
+
+      const description = document.createElement("p");
+      description.textContent =
+        gallery.description || "View photos from this event.";
+
+      const priceElement = document.createElement("div");
+      priceElement.className = "gallery-price";
+      priceElement.textContent = priceText;
+
+      const action = document.createElement("a");
+      action.className = "gallery-action";
+      action.href = `gallery.html?id=${encodeURIComponent(gallery.id)}`;
+      action.textContent = "View Gallery →";
+
+      info.appendChild(category);
+      info.appendChild(title);
+
+      if (gallery.event_date) {
+        const date = document.createElement("p");
+        date.textContent = new Date(
+          gallery.event_date + "T12:00:00"
+        ).toLocaleDateString();
+        info.appendChild(date);
+      }
+
+      info.appendChild(description);
+      info.appendChild(priceElement);
+      info.appendChild(action);
+
+      card.appendChild(imageContainer);
+      card.appendChild(info);
+
+      galleryRow.appendChild(card);
+    }
+
+  } catch (error) {
+    console.error("Gallery loading failed:", error);
+
+    galleryRow.innerHTML = `
+      <p class="gallery-status">
+        Galleries couldn't load right now. Please refresh the page.
+      </p>
+    `;
+  }
+}
+
+/* START HOMEPAGE */
+
+async function initializeHomepage() {
+  await Promise.all([
+    loadWebsiteImages(),
+    loadHomepageGalleries()
+  ]);
+}
+
+initializeHomepage();
+</script>
 
 </body>
 </html>

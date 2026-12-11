@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event Gallery | BC Photography</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#17191c;color:#fff;font-family:Arial,sans-serif}
+header{padding:18px 6%;border-bottom:1px solid #383c43;display:flex;justify-content:space-between;align-items:center}
+header a{color:white;text-decoration:none}.brand{font-weight:bold;letter-spacing:2px}
+main{width:min(1150px,92%);margin:35px auto 70px}
+h1{font-size:clamp(28px,5vw,44px);margin:0 0 8px}
+.muted{color:#aaa;line-height:1.6}
+.price{font-size:17px;margin:15px 0 25px}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:25px 0 40px}
+.photo{background:#22252a;border:1px solid #393d44;padding:9px;border-radius:7px;cursor:pointer}
+.photo img{width:100%;height:240px;object-fit:cover;display:block;border-radius:4px}
+.photo.selected{outline:3px solid #d8d8d8}
+.photo-bottom{display:flex;justify-content:space-between;align-items:center;padding:10px 2px 2px;font-size:13px}
+.photo input{width:18px;height:18px;accent-color:#fff}
+.panel{background:#22252a;border:1px solid #393d44;border-radius:9px;padding:22px;margin-top:25px}
+label{display:block;margin:14px 0 7px;font-size:13px;color:#ccc}
+input,textarea{width:100%;padding:13px;background:#17191c;border:1px solid #484d55;border-radius:5px;color:white;font:inherit}
+textarea{min-height:90px}
+button{background:white;color:#17191c;padding:14px 20px;border:0;border-radius:5px;font-weight:bold;cursor:pointer;margin-top:18px}
+button:disabled{opacity:.5;cursor:wait}
+.total{font-size:23px;font-weight:bold;margin:15px 0}
+.message{padding:12px;background:#30333b;border-radius:5px;margin-top:15px;white-space:pre-wrap}
+.error{background:#512b2b;color:#ffd0d0}.success{background:#1e4935;color:#c8f4d9}
+@media(max-width:800px){.photo-grid{grid-template-columns:repeat(2,1fr)}.photo img{height:190px}}
+@media(max-width:480px){.photo-grid{grid-template-columns:1fr}.photo img{height:250px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html">BC PHOTOGRAPHY</a><a href="index.html">← Back to website</a></header>
+<main>
+  <div id="galleryContent"><p class="muted">Loading gallery...</p></div>
+  <div id="photoGrid" class="photo-grid"></div>
+  <section class="panel" id="orderPanel" hidden>
+    <h2>Your Order</h2>
+    <p class="muted">Your total is calculated using the number of photos you select.</p>
+    <div class="total" id="orderTotal">$0.00</div>
+    <p class="muted" id="selectionCount">0 photos selected</p>
+    <form id="orderForm">
+      <label for="customerName">Your Name *</label>
+      <input id="customerName" required maxlength="120" autocomplete="name">
+      <label for="customerEmail">Email Address *</label>
+      <input id="customerEmail" type="email" required autocomplete="email">
+      <label for="customerPhone">Phone Number *</label>
+      <input id="customerPhone" type="tel" required autocomplete="tel">
+      <label for="customerNotes">Additional Notes (optional)</label>
+      <textarea id="customerNotes" placeholder="Anything else I should know?"></textarea>
+      <button type="submit" id="submitButton">Submit Order</button>
+    </form>
+    <div id="orderMessage" class="message" hidden></div>
+  </section>
+</main>
+<script>
+const db=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY);
+const galleryId=new URLSearchParams(location.search).get("id");
+let gallery=null,photos=[],selected=new Set();
+
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function money(cents){return new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format((Number(cents)||0)/100);}
+function showMessage(message,type=""){const el=document.getElementById("orderMessage");el.textContent=message;el.className="message "+type;el.hidden=false;}
+
+function updateTotal(){
+  const count=selected.size;
+  const total=count*(Number(gallery?.price_cents)||0);
+  document.getElementById("orderTotal").textContent=money(total);
+  document.getElementById("selectionCount").textContent=`${count} photo${count===1?"":"s"} selected · ${money(gallery.price_cents)} each`;
+  document.getElementById("orderPanel").hidden=count===0;
+}
+
+function renderPhotos(){
+  const grid=document.getElementById("photoGrid");
+  if(!photos.length){grid.innerHTML='<p class="muted">There are no published photos in this gallery yet.</p>';return;}
+  grid.innerHTML=photos.map(p=>`
+    <label class="photo ${selected.has(p.id)?"selected":""}" for="photo-${p.id}">
+      <img src="${esc(p.preview_url)}" alt="${esc(p.filename)}">
+      <div class="photo-bottom">
+        <span>${esc(p.filename)}</span>
+        <input id="photo-${p.id}" type="checkbox" ${selected.has(p.id)?"checked":""}>
+      </div>
+      <div class="photo-bottom"><span>${money(gallery.price_cents)}</span><span>Select photo</span></div>
+    </label>`).join("");
+
+  photos.forEach(p=>{
+    const checkbox=document.getElementById("photo-"+p.id);
+    checkbox.addEventListener("change",()=>{
+      if(checkbox.checked)selected.add(p.id);else selected.delete(p.id);
+      renderPhotos();updateTotal();
+    });
+  });
+}
+
+async function loadGallery(){
+  if(!galleryId){document.getElementById("galleryContent").innerHTML="<h1>Gallery not found</h1>";return;}
+  const {data:g,error}=await db.from("galleries")
+    .select("id,title,description,event_date,price_cents")
+    .eq("id",galleryId).eq("is_published",true).single();
+  if(error||!g){document.getElementById("galleryContent").innerHTML="<h1>Gallery unavailable</h1><p class='muted'>This gallery may not be published yet.</p>";return;}
+  gallery=g;
+  document.title=g.title+" | BC Photography";
+  const date=g.event_date?new Date(g.event_date+"T12:00:00").toLocaleDateString():"";
+  document.getElementById("galleryContent").innerHTML=`
+    <h1>${esc(g.title)}</h1>
+    <p class="muted">${esc(date)} ${g.description?"· "+esc(g.description):""}</p>
+    <div class="price">${money(g.price_cents)} <strong>per photo</strong></div>
+    <p class="muted">Select the photos you would like to order. Your total updates automatically.</p>`;
+  const {data:p,error:photoError}=await db.from("photos")
+    .select("id,filename,preview_url,price_cents")
+    .eq("gallery_id",galleryId).eq("is_published",true)
+    .order("created_at",{ascending:true});
+  if(photoError){document.getElementById("photoGrid").textContent="Could not load photos: "+photoError.message;return;}
+  photos=p||[];
+  renderPhotos();
+}
+
+document.getElementById("orderForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  if(!selected.size){showMessage("Please select at least one photo.","error");return;}
+  const button=document.getElementById("submitButton");
+  button.disabled=true;button.textContent="Submitting...";
+  document.getElementById("orderMessage").hidden=true;
+  const {data,error}=await db.functions.invoke("submit-order",{body:{
+    customer_name:document.getElementById("customerName").value.trim(),
+    customer_email:document.getElementById("customerEmail").value.trim(),
+    customer_phone:document.getElementById("customerPhone").value.trim(),
+    notes:document.getElementById("customerNotes").value.trim(),
+    photo_ids:Array.from(selected)
+  }});
+  button.disabled=false;button.textContent="Submit Order";
+  if(error||!data?.success){showMessage(data?.error||error?.message||"Your order could not be submitted. Please try again.","error");return;}
+  showMessage(`Your order was submitted successfully!\nOrder total: ${money(data.total_cents)}\nOrder number: ${data.order_id}\n${data.email_sent?"A notification email was sent.":"Your order was saved, but the notification email could not be sent."}`,"success");
+  selected.clear();renderPhotos();updateTotal();event.target.reset();
+});
+
+loadGallery();
+</script>
+</body>
+</html>

@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BC Photography | Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101114;color:#f5f5f5;font-family:Arial,sans-serif}
+header{padding:20px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;background:#15161a;border-bottom:1px solid #30333b}
+h1{font-size:21px;margin:0;letter-spacing:1px}h1 span{color:#e0ad55}
+main{width:min(1150px,92%);margin:30px auto 70px}
+button,input,textarea,select{font:inherit}
+button{border:0;border-radius:6px;padding:11px 15px;cursor:pointer;font-weight:bold}
+button:disabled{opacity:.5;cursor:wait}
+.primary{background:#e0ad55;color:#171717}.secondary{background:#343740;color:white}.danger{background:#713434;color:white}.good{background:#245d43;color:white}
+.tabs{display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid #30333b;margin-bottom:24px}
+.tab{background:transparent;color:#aaa;white-space:nowrap;border-radius:6px 6px 0 0}
+.tab.active{color:#e0ad55;border-bottom:2px solid #e0ad55}
+.section{display:none}.section.active{display:block}
+.panel,.card{background:#191b20;border:1px solid #30333b;border-radius:9px;padding:21px;margin-bottom:20px}
+h2{font-size:21px;margin:0 0 14px}h3{font-size:17px;margin:0 0 8px}
+p{color:#a5a8b0;line-height:1.5}
+label{display:block;color:#aaa;font-size:13px;margin:14px 0 7px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #30333b;border-radius:6px;background:#111216;color:white}
+textarea{min-height:85px;resize:vertical}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.full{grid-column:1/-1}
+.notice{padding:12px 14px;border-radius:6px;background:#252830;color:#ccc;margin-top:14px;white-space:pre-wrap;line-height:1.5}
+.notice.error{background:#422626;color:#ffc4c4}.notice.good{background:#1e3b2d;color:#b8f0d0}
+.hidden{display:none!important}
+.meta{font-size:13px;color:#a5a8b0;line-height:1.7}
+.status{display:inline-block;padding:5px 9px;border-radius:20px;background:#343740;color:#ddd;font-size:11px;text-transform:uppercase}
+.status.published,.status.paid,.status.fulfilled{background:#1e4935;color:#b5f1cf}
+.status.pending{background:#59451f;color:#ffe0a0}
+.status.cancelled{background:#512b2b;color:#ffc1c1}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.gallery-row{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.order-photos{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.order-photo{width:110px;font-size:11px;color:#aaa;overflow-wrap:anywhere}
+.order-photo img{width:100%;height:80px;object-fit:cover;border-radius:5px;display:block}
+.image-setting{display:grid;grid-template-columns:150px 1fr;gap:17px;padding:18px 0;border-bottom:1px solid #30333b}
+.image-setting img{width:150px;height:100px;object-fit:cover;background:#333;border-radius:6px}
+.empty{text-align:center;padding:30px;color:#aaa;border:1px dashed #393d44;border-radius:7px}
+@media(max-width:650px){.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.image-setting{grid-template-columns:1fr}.image-setting img{width:100%;height:170px}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>BC PHOTOGRAPHY <span>ADMIN</span></h1>
+  <div class="actions">
+    <button class="secondary" onclick="location.href='index.html'">View Website</button>
+    <button class="danger" id="logoutButton">Sign Out</button>
+  </div>
+</header>
+
+<main>
+<div id="globalMessage" class="notice hidden"></div>
+<nav class="tabs">
+  <button class="tab active" data-tab="galleries">Galleries & Photos</button>
+  <button class="tab" data-tab="orders">Customer Orders</button>
+  <button class="tab" data-tab="images">Website Images</button>
+</nav>
+
+<section class="section active" id="galleries">
+  <div class="panel">
+    <h2>Create a Gallery</h2>
+    <p>Set the price customers pay for each photo in this gallery.</p>
+    <form id="createGalleryForm">
+      <div class="form-grid">
+        <div><label for="galleryTitle">Gallery / Event Name *</label><input id="galleryTitle" required maxlength="120" placeholder="Varsity Basketball vs. Central"></div>
+        <div><label for="galleryDate">Event Date</label><input id="galleryDate" type="date"></div>
+        <div><label for="galleryPrice">Price Per Photo ($) *</label><input id="galleryPrice" type="number" min="0" step="0.01" required placeholder="5.00"></div>
+        <div class="full"><label for="galleryDescription">Description</label><textarea id="galleryDescription" placeholder="A short description of this event..."></textarea></div>
+      </div>
+      <button class="primary" type="submit" id="createGalleryButton">Create Gallery</button>
+    </form>
+    <div id="createGalleryMessage" class="notice hidden"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Bulk Upload Photos</h2>
+    <p>Choose one gallery, then select all its watermarked previews and all matching original photos. Filenames must match, ignoring the extension. Every uploaded photo receives the gallery's per-photo price.</p>
+    <form id="uploadForm">
+      <label for="uploadGallery">Gallery *</label>
+      <select id="uploadGallery" required><option value="">Choose a gallery...</option></select>
+      <label for="previewFiles">Watermarked Preview Photos *</label>
+      <input id="previewFiles" type="file" accept="image/*" multiple required>
+      <label for="originalFiles">Original Full-Resolution Photos *</label>
+      <input id="originalFiles" type="file" accept="image/*" multiple required>
+      <div id="matchMessage" class="notice hidden"></div>
+      <button class="primary" type="submit" id="uploadButton">Upload All Photos</button>
+    </form>
+    <div id="uploadMessage" class="notice hidden"></div>
+  </div>
+
+  <h2>Your Galleries</h2>
+  <div id="galleryList"><div class="empty">Loading galleries...</div></div>
+</section>
+
+<section class="section" id="orders">
+  <div class="panel gallery-row">
+    <div><h2>Customer Orders</h2><p>Customer contact information, selected photos, and order totals.</p></div>
+    <button class="secondary" id="refreshOrders">Refresh Orders</button>
+  </div>
+  <div id="orderList"><div class="empty">Loading orders...</div></div>
+</section>
+
+<section class="section" id="images">
+  <div class="panel">
+    <h2>Homepage Images</h2>
+    <p>Upload replacement images for the homepage About section and hero background.</p>
+    <div id="imageSettings"><div class="empty">Loading images...</div></div>
+  </div>
+</section>
+</main>
+
+<script>
+const db=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY);
+let galleries=[];
+const $=id=>document.getElementById(id);
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function money(c){return new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format((Number(c)||0)/100);}
+function msg(id,text,type=""){const el=$(id);el.textContent=text;el.className="notice"+(type?" "+type:"");el.classList.remove("hidden");}
+function hide(id){$(id).classList.add("hidden");}
+function cleanName(name){return name.split("/").pop().replace(/\.[^/.]+$/,"").trim().toLowerCase();}
+function storageName(file){const ext=file.name.includes(".")?file.name.split(".").pop().toLowerCase():"jpg";return crypto.randomUUID()+"."+ext;}
+
+async function checkAdmin(){
+  const {data,error}=await db.auth.getSession();
+  if(error||!data.session){location.href="login.html";return false;}
+  const user=data.session.user;
+  const {data:admin,error:adminError}=await db.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();
+  if(adminError||!admin){await db.auth.signOut();alert("This account does not have administrator access.");location.href="login.html";return false;}
+  return true;
+}
+
+async function loadGalleries(){
+  const {data,error}=await db.from("galleries")
+    .select("id,title,description,event_date,price_cents,is_published,created_at")
+    .order("created_at",{ascending:false});
+  if(error)throw error;
+  galleries=data||[];
+  $("uploadGallery").innerHTML='<option value="">Choose a gallery...</option>'+galleries.map(g=>`<option value="${g.id}">${esc(g.title)} — ${money(g.price_cents)} per photo</option>`).join("");
+  renderGalleries();
+}
+
+function renderGalleries(){
+  if(!galleries.length){$("galleryList").innerHTML='<div class="empty">No galleries yet. Create one above.</div>';return;}
+  $("galleryList").innerHTML=galleries.map(g=>`
+    <article class="card">
+      <div class="gallery-row">
+        <div>
+          <span class="status ${g.is_published?"published":""}">${g.is_published?"Published":"Unpublished"}</span>
+          <h3>${esc(g.title)}</h3>
+          <div class="meta">${g.event_date?new Date(g.event_date+"T12:00:00").toLocaleDateString():"No event date"}<br>${money(g.price_cents)} per photo</div>
+          ${g.description?`<p>${esc(g.description)}</p>`:""}
+        </div>
+        <div class="actions">
+          <button class="${g.is_published?"secondary":"good"}" onclick="toggleGallery('${g.id}',${!g.is_published})">${g.is_published?"Unpublish":"Publish"}</button>
+          <button class="secondary" onclick="copyLink('${g.id}')">Copy Gallery Link</button>
+        </div>
+      </div>
+    </article>`).join("");
+}
+
+async function toggleGallery(id,publish){
+  const {error}=await db.from("galleries").update({is_published:publish}).eq("id",id);
+  if(error){alert(error.message);return;}
+  await loadGalleries();
+}
+
+function copyLink(id){
+  const link=location.origin+location.pathname.replace(/admin\.html.*$/i,"")+"gallery.html?id="+encodeURIComponent(id);
+  navigator.clipboard.writeText(link).then(()=>alert("Gallery link copied!")).catch(()=>prompt("Copy this link:",link));
+}
+
+$("createGalleryForm").addEventListener("submit",async e=>{
+  e.preventDefault();hide("createGalleryMessage");
+  const price=Number($("galleryPrice").value);
+  if(!Number.isFinite(price)||price<0){msg("createGalleryMessage","Enter a valid per-photo price.","error");return;}
+  const button=$("createGalleryButton");button.disabled=true;button.textContent="Creating...";
+  const {error}=await db.from("galleries").insert({
+    title:$("galleryTitle").value.trim(),
+    description:$("galleryDescription").value.trim(),
+    event_date:$("galleryDate").value||null,
+    price_cents:Math.round(price*100),
+    is_published:false
+  });
+  button.disabled=false;button.textContent="Create Gallery";
+  if(error){msg("createGalleryMessage","Could not create gallery: "+error.message,"error");return;}
+  $("createGalleryForm").reset();
+  msg("createGalleryMessage","Gallery created. It is currently unpublished.","good");
+  await loadGalleries();
+});
+
+function inspectMatches(){
+  const previews=Array.from($("previewFiles").files||[]);
+  const originals=Array.from($("originalFiles").files||[]);
+  if(!previews.length&&!originals.length){hide("matchMessage");return;}
+  const p=new Map(),o=new Map();
+  previews.forEach(f=>{const k=cleanName(f.name);p.set(k,(p.get(k)||0)+1);});
+  originals.forEach(f=>{const k=cleanName(f.name);o.set(k,(o.get(k)||0)+1);});
+  const problems=[];
+  for(const [k,n] of p){if(n!==1||o.get(k)!==1)problems.push("Preview: "+k);}
+  for(const [k,n] of o){if(n!==1||p.get(k)!==1)problems.push("Original: "+k);}
+  if(problems.length||previews.length!==originals.length){
+    msg("matchMessage","Files do not all match. Fix these before uploading:\n"+problems.join("\n"),"error");
+  }else if(previews.length){
+    msg("matchMessage",`${previews.length} preview/original pairs matched. Ready to upload.`,"good");
+  }
+}
+$("previewFiles").addEventListener("change",inspectMatches);
+$("originalFiles").addEventListener("change",inspectMatches);
+
+$("uploadForm").addEventListener("submit",async e=>{
+  e.preventDefault();hide("uploadMessage");
+  const galleryId=$("uploadGallery").value;
+  const previews=Array.from($("previewFiles").files||[]);
+  const originals=Array.from($("originalFiles").files||[]);
+  const gallery=galleries.find(g=>g.id===galleryId);
+  if(!gallery||!previews.length||!originals.length){msg("uploadMessage","Choose a gallery and both sets of photos.","error");return;}
+  const originalMap=new Map();
+  originals.forEach(f=>{const k=cleanName(f.name);originalMap.set(k,(originalMap.get(k)||[]).concat(f));});
+  const previewMap=new Map();
+  previews.forEach(f=>{const k=cleanName(f.name);previewMap.set(k,(previewMap.get(k)||[]).concat(f));});
+  let valid=previews.length===originals.length;
+  for(const [k,files] of previewMap)if(files.length!==1||originalMap.get(k)?.length!==1)valid=false;
+  for(const [k,files] of originalMap)if(files.length!==1||previewMap.get(k)?.length!==1)valid=false;
+  if(!valid){msg("uploadMessage","Upload stopped: every preview must have exactly one original with the same filename, excluding its extension.","error");return;}
+
+  const button=$("uploadButton");button.disabled=true;
+  let completed=0;
+  try{
+    for(const preview of previews){
+      button.textContent=`Uploading ${completed+1} of ${previews.length}...`;
+      const original=originalMap.get(cleanName(preview.name))[0];
+      const previewPath=galleryId+"/"+storageName(preview);
+      const originalPath=galleryId+"/"+storageName(original);
+
+      const up1=await db.storage.from("photo-previews").upload(previewPath,preview,{cacheControl:"3600",upsert:false,contentType:preview.type||"image/jpeg"});
+      if(up1.error)throw new Error("Preview upload failed ("+preview.name+"): "+up1.error.message);
+
+      const up2=await db.storage.from("photo-originals").upload(originalPath,original,{cacheControl:"3600",upsert:false,contentType:original.type||"image/jpeg"});
+      if(up2.error){await db.storage.from("photo-previews").remove([previewPath]);throw new Error("Original upload failed ("+original.name+"): "+up2.error.message);}
+
+      const {data:publicData}=db.storage.from("photo-previews").getPublicUrl(previewPath);
+      const {error:insertError}=await db.from("photos").insert({
+        gallery_id:galleryId,
+        filename:original.name,
+        preview_url:publicData.publicUrl,
+        storage_path:originalPath,
+        price_cents:Number(gallery.price_cents)||0,
+        is_published:true
+      });
+      if(insertError){
+        await db.storage.from("photo-previews").remove([previewPath]);
+        await db.storage.from("photo-originals").remove([originalPath]);
+        throw new Error("Could not save "+original.name+": "+insertError.message);
+      }
+      completed++;
+    }
+    $("uploadForm").reset();hide("matchMessage");
+    msg("uploadMessage",`Successfully uploaded ${completed} photos. Each is priced at ${money(gallery.price_cents)}.`,"good");
+  }catch(error){
+    msg("uploadMessage",`Upload stopped after ${completed} photo(s).\n${error.message}\nPhotos already uploaded were kept.`,"error");
+  }finally{
+    button.disabled=false;button.textContent="Upload All Photos";
+  }
+});
+
+async function loadOrders(){
+  $("orderList").innerHTML='<div class="empty">Loading orders...</div>';
+  const {data,error}=await db.from("orders").select(`
+    id,customer_name,customer_email,customer_phone,notes,total_cents,status,created_at,
+    galleries(title),
+    order_items(id,price_cents,photos(filename,preview_url))
+  `).order("created_at",{ascending:false});
+  if(error){$("orderList").innerHTML=`<div class="notice error">Could not load orders: ${esc(error.message)}</div>`;return;}
+  if(!data?.length){$("orderList").innerHTML='<div class="empty">No customer orders yet.</div>';return;}
+  $("orderList").innerHTML=data.map(o=>{
+    const items=o.order_items||[];
+    return `<article class="card">
+      <div class="gallery-row">
+        <div><span class="status ${esc(o.status)}">${esc(o.status)}</span>
+          <h3>${esc(o.customer_name)}</h3>
+          <div class="meta">${esc(o.galleries?.title||"Gallery")}<br>${new Date(o.created_at).toLocaleString()}</div>
+        </div>
+        <div><strong style="font-size:21px">${money(o.total_cents)}</strong><div class="meta">${items.length} photos</div></div>
+      </div>
+      <div class="meta" style="margin-top:12px">
+        Email: <a style="color:#e0ad55" href="mailto:${encodeURIComponent(o.customer_email||"")}">${esc(o.customer_email)}</a><br>
+        Phone: <a style="color:#e0ad55" href="tel:${encodeURIComponent(o.customer_phone||"")}">${esc(o.customer_phone||"Not provided")}</a>
+        ${o.notes?"<br><br>Notes: "+esc(o.notes):""}
+      </div>
+      <div class="order-photos">${items.map(i=>`<div class="order-photo">${i.photos?.preview_url?`<img src="${esc(i.photos.preview_url)}" alt="">`:""}${esc(i.photos?.filename||"Photo")}<br>${money(i.price_cents)}</div>`).join("")}</div>
+      <div class="actions"><select style="max-width:180px" onchange="updateStatus('${o.id}',this.value)">
+        ${["pending","paid","fulfilled","cancelled"].map(s=>`<option value="${s}" ${o.status===s?"selected":""}>${s}</option>`).join("")}
+      </select><button class="secondary" onclick="location.href='mailto:${encodeURIComponent(o.customer_email||"")}'">Email Customer</button></div>
+    </article>`;
+  }).join("");
+}
+
+async function updateStatus(id,status){
+  const {error}=await db.from("orders").update({status}).eq("id",id);
+  if(error){alert("Could not update status: "+error.message);return;}
+  await loadOrders();
+}
+
+async function loadImages(){
+  const {data,error}=await db.from("site_images").select("image_key,image_url");
+  if(error){$("imageSettings").innerHTML=`<div class="notice error">${esc(error.message)}</div>`;return;}
+  const saved=Object.fromEntries((data||[]).map(x=>[x.image_key,x.image_url]));
+  const settings=[
+    {key:"homepage_hero",title:"Homepage Hero Image",description:"The large background image at the top of the homepage."},
+    {key:"about_image",title:"About Section Image",description:"The image in the About section."}
+  ];
+  $("imageSettings").innerHTML=settings.map(s=>`
+    <div class="image-setting">
+      <img src="${esc(saved[s.key]||"")}" alt="${esc(s.title)}" onerror="this.style.opacity='.2'">
+      <div><h3>${esc(s.title)}</h3><p>${esc(s.description)}</p>
+        <label for="file-${s.key}">Choose replacement image</label>
+        <input id="file-${s.key}" type="file" accept="image/*">
+        <button class="primary" onclick="saveImage('${s.key}')">Save Image</button>
+        <div id="image-msg-${s.key}" class="notice hidden"></div>
+      </div>
+    </div>`).join("");
+}
+
+async function saveImage(key){
+  const file=$("file-"+key).files?.[0];
+  const id="image-msg-"+key;
+  if(!file){msg(id,"Choose an image first.","error");return;}
+  msg(id,"Uploading...");
+  const path="website/"+key+"-"+storageName(file);
+  const {error:uploadError}=await db.storage.from("photo-previews").upload(path,file,{cacheControl:"3600",upsert:false,contentType:file.type||"image/jpeg"});
+  if(uploadError){msg(id,uploadError.message,"error");return;}
+  const {data}=db.storage.from("photo-previews").getPublicUrl(path);
+  const {error}=await db.from("site_images").upsert({image_key:key,image_url:data.publicUrl,updated_at:new Date().toISOString()},{onConflict:"image_key"});
+  if(error){msg(id,"Image uploaded, but its setting could not be saved: "+error.message,"error");return;}
+  msg(id,"Image saved!","good");await loadImages();
+}
+
+document.querySelectorAll(".tab").forEach(tab=>tab.addEventListener("click",()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));
+  tab.classList.add("active");$(tab.dataset.tab).classList.add("active");
+  if(tab.dataset.tab==="orders")loadOrders();
+  if(tab.dataset.tab==="images")loadImages();
+}));
+$("refreshOrders").addEventListener("click",loadOrders);
+$("logoutButton").addEventListener("click",async()=>{await db.auth.signOut();location.href="login.html";});
+
+async function start(){
+  if(!await checkAdmin())return;
+  try{await loadGalleries();}catch(e){msg("globalMessage","Could not load galleries: "+e.message,"error");}
+}
+start();
+</script>
+</body>
+</html>
