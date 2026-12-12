@@ -4,359 +4,572 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BC Photography | Admin</title>
+<title>BC Photography | Admin Dashboard</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101114;color:#f5f5f5;font-family:Arial,sans-serif}
-header{padding:20px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;background:#15161a;border-bottom:1px solid #30333b}
-h1{font-size:21px;margin:0;letter-spacing:1px}h1 span{color:#e0ad55}
-main{width:min(1150px,92%);margin:30px auto 70px}
-button,input,textarea,select{font:inherit}
-button{border:0;border-radius:6px;padding:11px 15px;cursor:pointer;font-weight:bold}
+*{box-sizing:border-box}
+body{margin:0;background:#17191c;color:#fff;font-family:Arial,sans-serif}
+header{padding:18px 5%;border-bottom:1px solid #383c43;display:flex;align-items:center;justify-content:space-between}
+header img{width:65px;max-height:65px;object-fit:contain}
+main{max-width:1100px;margin:35px auto;padding:20px}
+h1{font-size:30px}
+h2{margin-top:0}
+.muted{color:#aaa}
+.panel{background:#22252a;border:1px solid #393d44;border-radius:10px;padding:24px;margin:22px 0}
+label{display:block;margin:16px 0 7px;font-size:13px}
+input,textarea,select{width:100%;padding:12px;background:#17191c;border:1px solid #484d55;border-radius:5px;color:white}
+textarea{min-height:85px}
+button,.button{background:#fff;color:#17191c;padding:12px 18px;border:0;border-radius:5px;font-weight:bold;cursor:pointer;margin:8px 5px 0 0}
 button:disabled{opacity:.5;cursor:wait}
-.primary{background:#e0ad55;color:#171717}.secondary{background:#343740;color:white}.danger{background:#713434;color:white}.good{background:#245d43;color:white}
-.tabs{display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid #30333b;margin-bottom:24px}
-.tab{background:transparent;color:#aaa;white-space:nowrap;border-radius:6px 6px 0 0}
-.tab.active{color:#e0ad55;border-bottom:2px solid #e0ad55}
-.section{display:none}.section.active{display:block}
-.panel,.card{background:#191b20;border:1px solid #30333b;border-radius:9px;padding:21px;margin-bottom:20px}
-h2{font-size:21px;margin:0 0 14px}h3{font-size:17px;margin:0 0 8px}
-p{color:#a5a8b0;line-height:1.5}
-label{display:block;color:#aaa;font-size:13px;margin:14px 0 7px}
-input,textarea,select{width:100%;padding:12px;border:1px solid #30333b;border-radius:6px;background:#111216;color:white}
-textarea{min-height:85px;resize:vertical}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.full{grid-column:1/-1}
-.notice{padding:12px 14px;border-radius:6px;background:#252830;color:#ccc;margin-top:14px;white-space:pre-wrap;line-height:1.5}
-.notice.error{background:#422626;color:#ffc4c4}.notice.good{background:#1e3b2d;color:#b8f0d0}
-.hidden{display:none!important}
-.meta{font-size:13px;color:#a5a8b0;line-height:1.7}
-.status{display:inline-block;padding:5px 9px;border-radius:20px;background:#343740;color:#ddd;font-size:11px;text-transform:uppercase}
-.status.published,.status.paid,.status.fulfilled{background:#1e4935;color:#b5f1cf}
-.status.pending{background:#59451f;color:#ffe0a0}
-.status.cancelled{background:#512b2b;color:#ffc1c1}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
-.gallery-row{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.order-photos{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.order-photo{width:110px;font-size:11px;color:#aaa;overflow-wrap:anywhere}
-.order-photo img{width:100%;height:80px;object-fit:cover;border-radius:5px;display:block}
-.image-setting{display:grid;grid-template-columns:150px 1fr;gap:17px;padding:18px 0;border-bottom:1px solid #30333b}
-.image-setting img{width:150px;height:100px;object-fit:cover;background:#333;border-radius:6px}
-.empty{text-align:center;padding:30px;color:#aaa;border:1px dashed #393d44;border-radius:7px}
-@media(max-width:650px){.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.image-setting{grid-template-columns:1fr}.image-setting img{width:100%;height:170px}.panel{padding:16px}}
+.secondary{background:transparent;color:#fff;border:1px solid #777}
+.danger{background:#6d2424;color:white}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:25px 0}
+.tab{background:#292d33;color:white;border:1px solid #454a52}
+.tab.active{background:white;color:#17191c}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+.item{padding:17px 0;border-bottom:1px solid #41454c}
+.item:last-child{border:0}
+.status{color:#aaa;font-size:13px;margin:6px 0}
+.good{color:#9be3a5}
+.bad{color:#ff9b9b}
+#message{margin-top:12px;min-height:20px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.toggle{width:22px;height:22px;accent-color:#fff}
+.small{font-size:12px;color:#aaa}
+.copyline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.copyline input{flex:1;min-width:200px}
+.order-card{background:#191b1f;border:1px solid #41454c;border-radius:7px;padding:16px;margin:12px 0}
+.order-card p{margin:6px 0;color:#ccc;font-size:13px}
+.copyright{border-top:1px solid #555;padding:20px;margin-top:35px;text-align:center;color:#bbb;font-size:12px}
+@media(max-width:650px){main{padding:12px}header{padding:12px 5%}.panel{padding:17px}.tabs{display:grid;grid-template-columns:1fr 1fr}.tab{margin:0}}
 </style>
 </head>
 <body>
 <header>
-  <h1>BC PHOTOGRAPHY <span>ADMIN</span></h1>
-  <div class="actions">
-    <button class="secondary" onclick="location.href='index.html'">View Website</button>
-    <button class="danger" id="logoutButton">Sign Out</button>
-  </div>
+  <img src="assets/logo.png" alt="BC Photography Kansas">
+  <button class="secondary" id="logout">LOG OUT</button>
 </header>
 
 <main>
-<div id="globalMessage" class="notice hidden"></div>
-<nav class="tabs">
-  <button class="tab active" data-tab="galleries">Galleries & Photos</button>
-  <button class="tab" data-tab="orders">Customer Orders</button>
-  <button class="tab" data-tab="images">Website Images</button>
-</nav>
+  <h1>ADMIN DASHBOARD</h1>
+  <p class="muted">BC Photography Kansas · Management Console</p>
 
-<section class="section active" id="galleries">
-  <div class="panel">
-    <h2>Create a Gallery</h2>
-    <p>Set the price customers pay for each photo in this gallery.</p>
-    <form id="createGalleryForm">
-      <div class="form-grid">
-        <div><label for="galleryTitle">Gallery / Event Name *</label><input id="galleryTitle" required maxlength="120" placeholder="Varsity Basketball vs. Central"></div>
-        <div><label for="galleryDate">Event Date</label><input id="galleryDate" type="date"></div>
-        <div><label for="galleryPrice">Price Per Photo ($) *</label><input id="galleryPrice" type="number" min="0" step="0.01" required placeholder="5.00"></div>
-        <div class="full"><label for="galleryDescription">Description</label><textarea id="galleryDescription" placeholder="A short description of this event..."></textarea></div>
+  <div class="tabs">
+    <button class="tab active" data-tab="settings">Settings</button>
+    <button class="tab" data-tab="galleries">Galleries</button>
+    <button class="tab" data-tab="orders">Customer Orders</button>
+    <button class="tab" data-tab="images">Website Images</button>
+  </div>
+
+  <section class="tab-panel active" id="settings">
+    <div class="panel">
+      <h2>Website Development Mode</h2>
+      <p class="muted">When enabled, visitors see the maintenance screen instead of the regular website.</p>
+      <div class="setting-row">
+        <div>
+          <strong id="devStatus">Checking status...</strong>
+          <p class="small">This setting is stored in Supabase.</p>
+        </div>
+        <label style="display:flex;align-items:center;gap:10px;margin:0">
+          <input class="toggle" type="checkbox" id="devToggle">
+          Development Mode
+        </label>
       </div>
-      <button class="primary" type="submit" id="createGalleryButton">Create Gallery</button>
-    </form>
-    <div id="createGalleryMessage" class="notice hidden"></div>
-  </div>
+      <p id="devMessage" role="status"></p>
+    </div>
 
-  <div class="panel">
-    <h2>Bulk Upload Photos</h2>
-    <p>Choose one gallery, then select all its watermarked previews and all matching original photos. Filenames must match, ignoring the extension. Every uploaded photo receives the gallery's per-photo price.</p>
-    <form id="uploadForm">
-      <label for="uploadGallery">Gallery *</label>
-      <select id="uploadGallery" required><option value="">Choose a gallery...</option></select>
-      <label for="previewFiles">Watermarked Preview Photos *</label>
-      <input id="previewFiles" type="file" accept="image/*" multiple required>
-      <label for="originalFiles">Original Full-Resolution Photos *</label>
-      <input id="originalFiles" type="file" accept="image/*" multiple required>
-      <div id="matchMessage" class="notice hidden"></div>
-      <button class="primary" type="submit" id="uploadButton">Upload All Photos</button>
-    </form>
-    <div id="uploadMessage" class="notice hidden"></div>
-  </div>
+    <div class="panel">
+      <h2>Copyright Protection</h2>
+      <p class="muted">
+        All photographs and visual content are copyrighted property of
+        BC Photography Kansas. Unauthorized copying, downloading,
+        reproduction, screenshots, reposting, redistribution, modification,
+        or commercial use without written permission is prohibited.
+      </p>
+      <p class="small">© BC Photography Kansas. All Rights Reserved.</p>
+    </div>
+  </section>
 
-  <h2>Your Galleries</h2>
-  <div id="galleryList"><div class="empty">Loading galleries...</div></div>
-</section>
+  <section class="tab-panel" id="galleries">
+    <div class="panel">
+      <h2>Create Gallery</h2>
+      <form id="galleryForm">
+        <label>Gallery title</label>
+        <input id="galleryTitle" maxlength="150" required>
+        <label>Description</label>
+        <textarea id="galleryDescription" maxlength="2000"></textarea>
+        <label>Event date</label>
+        <input id="eventDate" type="date">
+        <label>Gallery visibility</label>
+        <select id="galleryPrivacy">
+          <option value="public">Public — displayed on the website</option>
+          <option value="private">Private — excluded from public listings</option>
+        </select>
+        <button type="submit" id="createGalleryButton">CREATE GALLERY</button>
+      </form>
+      <p id="galleryMessage" role="status"></p>
+    </div>
 
-<section class="section" id="orders">
-  <div class="panel gallery-row">
-    <div><h2>Customer Orders</h2><p>Customer contact information, selected photos, and order totals.</p></div>
-    <button class="secondary" id="refreshOrders">Refresh Orders</button>
-  </div>
-  <div id="orderList"><div class="empty">Loading orders...</div></div>
-</section>
+    <div class="panel">
+      <h2>Bulk Photo Upload</h2>
+      <p class="muted">Select multiple photos together. This uploads one set of images, not separate preview and original files.</p>
+      <form id="photoForm">
+        <label>Select public gallery</label>
+        <select id="gallerySelect" required></select>
+        <label>Select photographs</label>
+        <input id="photoFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple required>
+        <p class="small">JPEG, PNG or WebP. Maximum 20 MB per image.</p>
+        <button type="submit" id="uploadButton">UPLOAD PHOTOGRAPHS</button>
+      </form>
+      <p id="uploadMessage" role="status"></p>
+    </div>
 
-<section class="section" id="images">
-  <div class="panel">
-    <h2>Homepage Images</h2>
-    <p>Upload replacement images for the homepage About section and hero background.</p>
-    <div id="imageSettings"><div class="empty">Loading images...</div></div>
+    <div class="panel">
+      <h2>Your Galleries</h2>
+      <div id="galleryList">Loading...</div>
+    </div>
+  </section>
+
+  <section class="tab-panel" id="orders">
+    <div class="panel">
+      <h2>Customer Orders</h2>
+      <p class="muted">Customer submissions and selected photographs.</p>
+      <button id="refreshOrders" class="secondary">REFRESH ORDERS</button>
+      <div id="orderList">Loading orders...</div>
+    </div>
+  </section>
+
+  <section class="tab-panel" id="images">
+    <div class="panel">
+      <h2>Website Images</h2>
+      <p class="muted">Update the homepage hero and About image.</p>
+      <form id="imageForm">
+        <label>Image location</label>
+        <select id="imageKey">
+          <option value="homepage_hero">Homepage Hero</option>
+          <option value="about_image">About Image</option>
+        </select>
+        <label>Choose replacement image</label>
+        <input id="websiteImage" type="file" accept="image/jpeg,image/png,image/webp" required>
+        <button type="submit" id="imageButton">UPDATE WEBSITE IMAGE</button>
+      </form>
+      <p id="imageMessage" role="status"></p>
+    </div>
+  </section>
+
+  <div class="copyright">
+    © BC Photography Kansas — All Rights Reserved.<br>
+    Unauthorized use of photographs is prohibited.<br>
+    bc.photography.kansas@gmail.com · (507) 329-1839
   </div>
-</section>
 </main>
 
 <script>
-const db=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY);
-let galleries=[];
-const $=id=>document.getElementById(id);
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function money(c){return new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format((Number(c)||0)/100);}
-function msg(id,text,type=""){const el=$(id);el.textContent=text;el.className="notice"+(type?" "+type:"");el.classList.remove("hidden");}
-function hide(id){$(id).classList.add("hidden");}
-function cleanName(name){return name.split("/").pop().replace(/\.[^/.]+$/,"").trim().toLowerCase();}
-function storageName(file){const ext=file.name.includes(".")?file.name.split(".").pop().toLowerCase():"jpg";return crypto.randomUUID()+"."+ext;}
+"use strict";
 
-async function checkAdmin(){
+const db = window.supabase.createClient(
+  window.SUPABASE_URL,
+  window.SUPABASE_PUBLISHABLE_KEY
+);
+
+let currentUser = null;
+let galleryCache = [];
+
+const $ = id => document.getElementById(id);
+
+function message(id,text,error=false){
+  const el=$(id);
+  el.textContent=text;
+  el.className=error?"bad":"good";
+}
+
+function make(tag,text,className){
+  const el=document.createElement(tag);
+  if(text!==undefined) el.textContent=text;
+  if(className) el.className=className;
+  return el;
+}
+
+async function requireAdmin(){
   const {data,error}=await db.auth.getSession();
-  if(error||!data.session){location.href="login.html";return false;}
-  const user=data.session.user;
-  const {data:admin,error:adminError}=await db.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();
-  if(adminError||!admin){await db.auth.signOut();alert("This account does not have administrator access.");location.href="login.html";return false;}
+  currentUser=data?.session?.user;
+
+  if(error||!currentUser){
+    location.replace("login.html");
+    return false;
+  }
+
+  const {data:admin,error:adminError}=await db
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id",currentUser.id)
+    .maybeSingle();
+
+  if(adminError||!admin){
+    await db.auth.signOut();
+    location.replace("login.html");
+    return false;
+  }
   return true;
 }
 
+document.querySelectorAll(".tab").forEach(button=>{
+  button.addEventListener("click",()=>{
+    document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
+    document.querySelectorAll(".tab-panel").forEach(p=>p.classList.remove("active"));
+    button.classList.add("active");
+    $(button.dataset.tab).classList.add("active");
+  });
+});
+
+$("logout").addEventListener("click",async()=>{
+  await db.auth.signOut();
+  location.replace("login.html");
+});
+
+/* DEVELOPMENT MODE */
+
+async function loadDevelopmentMode(){
+  const {data,error}=await db.from("site_settings")
+    .select("setting_value")
+    .eq("setting_key","development_mode")
+    .maybeSingle();
+
+  if(error||!data){
+    message("devMessage","Could not load Development Mode: "+(error?.message||"Setting missing"),true);
+    $("devStatus").textContent="Status unavailable";
+    $("devToggle").disabled=true;
+    return;
+  }
+
+  $("devToggle").checked=data.setting_value===true;
+  $("devStatus").textContent=$("devToggle").checked?"DEVELOPMENT MODE IS ON":"DEVELOPMENT MODE IS OFF";
+}
+
+$("devToggle").addEventListener("change",async()=>{
+  const toggle=$("devToggle");
+  const nextValue=toggle.checked;
+  toggle.disabled=true;
+
+  const {error}=await db.from("site_settings")
+    .update({setting_value:nextValue,updated_at:new Date().toISOString()})
+    .eq("setting_key","development_mode");
+
+  if(error){
+    toggle.checked=!nextValue;
+    message("devMessage","Could not update setting: "+error.message,true);
+  }else{
+    $("devStatus").textContent=nextValue?"DEVELOPMENT MODE IS ON":"DEVELOPMENT MODE IS OFF";
+    message("devMessage",nextValue?"Development Mode enabled.":"Development Mode disabled.");
+  }
+  toggle.disabled=false;
+});
+
+/* GALLERIES */
+
 async function loadGalleries(){
   const {data,error}=await db.from("galleries")
-    .select("id,title,description,event_date,price_cents,is_published,created_at")
+    .select("id,title,description,event_date,price_cents,is_published,is_private,created_at")
     .order("created_at",{ascending:false});
-  if(error)throw error;
-  galleries=data||[];
-  $("uploadGallery").innerHTML='<option value="">Choose a gallery...</option>'+galleries.map(g=>`<option value="${g.id}">${esc(g.title)} — ${money(g.price_cents)} per photo</option>`).join("");
-  renderGalleries();
+
+  if(error){
+    $("galleryList").textContent="Gallery loading failed: "+error.message;
+    return;
+  }
+
+  galleryCache=data||[];
+  const select=$("gallerySelect");
+  select.replaceChildren(make("option","Choose a public gallery"));
+  galleryCache.filter(g=>!g.is_private).forEach(g=>{
+    const option=make("option",g.title);
+    option.value=g.id;
+    select.appendChild(option);
+  });
+
+  const list=$("galleryList");
+  list.replaceChildren();
+
+  if(!galleryCache.length){
+    list.textContent="No galleries created yet.";
+    return;
+  }
+
+  galleryCache.forEach(g=>{
+    const item=make("div",undefined,"item");
+    item.appendChild(make("strong",g.title));
+    item.appendChild(make("p",
+      `${g.is_private?"PRIVATE":"PUBLIC"} · ${g.is_published?"PUBLISHED":"UNPUBLISHED"}`,
+      "status"
+    ));
+
+    const toggle=make("button",g.is_published?"UNPUBLISH":"PUBLISH","secondary");
+    toggle.addEventListener("click",async()=>{
+      toggle.disabled=true;
+      const {error}=await db.from("galleries")
+        .update({is_published:!g.is_published})
+        .eq("id",g.id);
+      if(error) alert("Update failed: "+error.message);
+      await loadGalleries();
+    });
+
+    const privacy=make("button",g.is_private?"MAKE PUBLIC":"MAKE PRIVATE","secondary");
+    privacy.addEventListener("click",async()=>{
+      if(!g.is_private && !confirm("Make this gallery private? Existing image URLs may remain publicly accessible until private photo storage is migrated."))return;
+      privacy.disabled=true;
+      const {error}=await db.from("galleries")
+        .update({is_private:!g.is_private})
+        .eq("id",g.id);
+      if(error) alert("Update failed: "+error.message);
+      await loadGalleries();
+    });
+
+    item.append(toggle,privacy);
+
+    if(g.is_private){
+      item.appendChild(make("p","Private gallery links and secure photo delivery are not enabled yet. Do not share this gallery until private storage is configured.","bad"));
+    }else{
+      const link=`${location.origin}${location.pathname.replace(/admin\.html$/,"")}gallery.html?id=${encodeURIComponent(g.id)}`;
+      const line=make("div",undefined,"copyline");
+      const field=make("input");
+      field.value=link;
+      field.readOnly=true;
+      const copy=make("button","COPY LINK","secondary");
+      copy.addEventListener("click",async()=>{
+        try{await navigator.clipboard.writeText(link);copy.textContent="COPIED";}
+        catch{field.select();document.execCommand("copy");copy.textContent="COPIED";}
+      });
+      line.append(field,copy);
+      item.appendChild(line);
+    }
+
+    list.appendChild(item);
+  });
 }
 
-function renderGalleries(){
-  if(!galleries.length){$("galleryList").innerHTML='<div class="empty">No galleries yet. Create one above.</div>';return;}
-  $("galleryList").innerHTML=galleries.map(g=>`
-    <article class="card">
-      <div class="gallery-row">
-        <div>
-          <span class="status ${g.is_published?"published":""}">${g.is_published?"Published":"Unpublished"}</span>
-          <h3>${esc(g.title)}</h3>
-          <div class="meta">${g.event_date?new Date(g.event_date+"T12:00:00").toLocaleDateString():"No event date"}<br>${money(g.price_cents)} per photo</div>
-          ${g.description?`<p>${esc(g.description)}</p>`:""}
-        </div>
-        <div class="actions">
-          <button class="${g.is_published?"secondary":"good"}" onclick="toggleGallery('${g.id}',${!g.is_published})">${g.is_published?"Unpublish":"Publish"}</button>
-          <button class="secondary" onclick="copyLink('${g.id}')">Copy Gallery Link</button>
-        </div>
-      </div>
-    </article>`).join("");
-}
+$("galleryForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const button=$("createGalleryButton");
+  button.disabled=true;
 
-async function toggleGallery(id,publish){
-  const {error}=await db.from("galleries").update({is_published:publish}).eq("id",id);
-  if(error){alert(error.message);return;}
-  await loadGalleries();
-}
-
-function copyLink(id){
-  const link=location.origin+location.pathname.replace(/admin\.html.*$/i,"")+"gallery.html?id="+encodeURIComponent(id);
-  navigator.clipboard.writeText(link).then(()=>alert("Gallery link copied!")).catch(()=>prompt("Copy this link:",link));
-}
-
-$("createGalleryForm").addEventListener("submit",async e=>{
-  e.preventDefault();hide("createGalleryMessage");
-  const price=Number($("galleryPrice").value);
-  if(!Number.isFinite(price)||price<0){msg("createGalleryMessage","Enter a valid per-photo price.","error");return;}
-  const button=$("createGalleryButton");button.disabled=true;button.textContent="Creating...";
+  const isPrivate=$("galleryPrivacy").value==="private";
   const {error}=await db.from("galleries").insert({
     title:$("galleryTitle").value.trim(),
     description:$("galleryDescription").value.trim(),
-    event_date:$("galleryDate").value||null,
-    price_cents:Math.round(price*100),
-    is_published:false
+    event_date:$("eventDate").value||null,
+    is_published:true,
+    is_private:isPrivate
   });
-  button.disabled=false;button.textContent="Create Gallery";
-  if(error){msg("createGalleryMessage","Could not create gallery: "+error.message,"error");return;}
-  $("createGalleryForm").reset();
-  msg("createGalleryMessage","Gallery created. It is currently unpublished.","good");
-  await loadGalleries();
+
+  if(error){
+    message("galleryMessage","Gallery creation failed: "+error.message,true);
+  }else{
+    event.target.reset();
+    message("galleryMessage",isPrivate
+      ?"Private gallery created. Photo uploads remain disabled until private image delivery is secured."
+      :"Public gallery created successfully.");
+    await loadGalleries();
+  }
+  button.disabled=false;
 });
 
-function inspectMatches(){
-  const previews=Array.from($("previewFiles").files||[]);
-  const originals=Array.from($("originalFiles").files||[]);
-  if(!previews.length&&!originals.length){hide("matchMessage");return;}
-  const p=new Map(),o=new Map();
-  previews.forEach(f=>{const k=cleanName(f.name);p.set(k,(p.get(k)||0)+1);});
-  originals.forEach(f=>{const k=cleanName(f.name);o.set(k,(o.get(k)||0)+1);});
-  const problems=[];
-  for(const [k,n] of p){if(n!==1||o.get(k)!==1)problems.push("Preview: "+k);}
-  for(const [k,n] of o){if(n!==1||p.get(k)!==1)problems.push("Original: "+k);}
-  if(problems.length||previews.length!==originals.length){
-    msg("matchMessage","Files do not all match. Fix these before uploading:\n"+problems.join("\n"),"error");
-  }else if(previews.length){
-    msg("matchMessage",`${previews.length} preview/original pairs matched. Ready to upload.`,"good");
+/* BULK PHOTO UPLOAD — PUBLIC GALLERIES ONLY */
+
+$("photoForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  const galleryId=$("gallerySelect").value;
+  const files=Array.from($("photoFiles").files||[]);
+  const gallery=galleryCache.find(g=>g.id===galleryId);
+  const button=$("uploadButton");
+
+  if(!gallery||gallery.is_private||!files.length){
+    message("uploadMessage","Choose a public gallery and at least one image.",true);
+    return;
   }
-}
-$("previewFiles").addEventListener("change",inspectMatches);
-$("originalFiles").addEventListener("change",inspectMatches);
 
-$("uploadForm").addEventListener("submit",async e=>{
-  e.preventDefault();hide("uploadMessage");
-  const galleryId=$("uploadGallery").value;
-  const previews=Array.from($("previewFiles").files||[]);
-  const originals=Array.from($("originalFiles").files||[]);
-  const gallery=galleries.find(g=>g.id===galleryId);
-  if(!gallery||!previews.length||!originals.length){msg("uploadMessage","Choose a gallery and both sets of photos.","error");return;}
-  const originalMap=new Map();
-  originals.forEach(f=>{const k=cleanName(f.name);originalMap.set(k,(originalMap.get(k)||[]).concat(f));});
-  const previewMap=new Map();
-  previews.forEach(f=>{const k=cleanName(f.name);previewMap.set(k,(previewMap.get(k)||[]).concat(f));});
-  let valid=previews.length===originals.length;
-  for(const [k,files] of previewMap)if(files.length!==1||originalMap.get(k)?.length!==1)valid=false;
-  for(const [k,files] of originalMap)if(files.length!==1||previewMap.get(k)?.length!==1)valid=false;
-  if(!valid){msg("uploadMessage","Upload stopped: every preview must have exactly one original with the same filename, excluding its extension.","error");return;}
+  const allowed=["image/jpeg","image/png","image/webp"];
+  for(const file of files){
+    if(!allowed.includes(file.type)||file.size>20*1024*1024){
+      message("uploadMessage","Each file must be JPEG, PNG, or WebP and under 20 MB.",true);
+      return;
+    }
+  }
 
-  const button=$("uploadButton");button.disabled=true;
+  button.disabled=true;
   let completed=0;
-  try{
-    for(const preview of previews){
-      button.textContent=`Uploading ${completed+1} of ${previews.length}...`;
-      const original=originalMap.get(cleanName(preview.name))[0];
-      const previewPath=galleryId+"/"+storageName(preview);
-      const originalPath=galleryId+"/"+storageName(original);
+  let failures=[];
 
-      const up1=await db.storage.from("photo-previews").upload(previewPath,preview,{cacheControl:"3600",upsert:false,contentType:preview.type||"image/jpeg"});
-      if(up1.error)throw new Error("Preview upload failed ("+preview.name+"): "+up1.error.message);
+  for(const file of files){
+    const extension=file.name.split(".").pop().toLowerCase();
+    const path=`${galleryId}/${crypto.randomUUID()}.${extension}`;
 
-      const up2=await db.storage.from("photo-originals").upload(originalPath,original,{cacheControl:"3600",upsert:false,contentType:original.type||"image/jpeg"});
-      if(up2.error){await db.storage.from("photo-previews").remove([previewPath]);throw new Error("Original upload failed ("+original.name+"): "+up2.error.message);}
+    const {error:uploadError}=await db.storage
+      .from("photo-previews")
+      .upload(path,file,{contentType:file.type,upsert:false});
 
-      const {data:publicData}=db.storage.from("photo-previews").getPublicUrl(previewPath);
-      const {error:insertError}=await db.from("photos").insert({
-        gallery_id:galleryId,
-        filename:original.name,
-        preview_url:publicData.publicUrl,
-        storage_path:originalPath,
-        price_cents:Number(gallery.price_cents)||0,
-        is_published:true
-      });
-      if(insertError){
-        await db.storage.from("photo-previews").remove([previewPath]);
-        await db.storage.from("photo-originals").remove([originalPath]);
-        throw new Error("Could not save "+original.name+": "+insertError.message);
-      }
+    if(uploadError){
+      failures.push(`${file.name}: ${uploadError.message}`);
+      continue;
+    }
+
+    const {data:urlData}=db.storage.from("photo-previews").getPublicUrl(path);
+    const {error:insertError}=await db.from("photos").insert({
+      gallery_id:galleryId,
+      filename:file.name,
+      preview_url:urlData.publicUrl,
+      storage_path:null,
+      price_cents:Number(gallery.price_cents)||0,
+      is_published:true
+    });
+
+    if(insertError){
+      await db.storage.from("photo-previews").remove([path]);
+      failures.push(`${file.name}: ${insertError.message}`);
+    }else{
       completed++;
     }
-    $("uploadForm").reset();hide("matchMessage");
-    msg("uploadMessage",`Successfully uploaded ${completed} photos. Each is priced at ${money(gallery.price_cents)}.`,"good");
-  }catch(error){
-    msg("uploadMessage",`Upload stopped after ${completed} photo(s).\n${error.message}\nPhotos already uploaded were kept.`,"error");
-  }finally{
-    button.disabled=false;button.textContent="Upload All Photos";
   }
+
+  message("uploadMessage",
+    `${completed} of ${files.length} photographs uploaded.`+
+    (failures.length?" Some uploads failed: "+failures.join(" | "):""),
+    failures.length>0
+  );
+
+  if(completed) event.target.reset();
+  button.disabled=false;
 });
 
+/* CUSTOMER ORDERS */
+
 async function loadOrders(){
-  $("orderList").innerHTML='<div class="empty">Loading orders...</div>';
-  const {data,error}=await db.from("orders").select(`
-    id,customer_name,customer_email,customer_phone,notes,total_cents,status,created_at,
-    galleries(title),
-    order_items(id,price_cents,photos(filename,preview_url))
-  `).order("created_at",{ascending:false});
-  if(error){$("orderList").innerHTML=`<div class="notice error">Could not load orders: ${esc(error.message)}</div>`;return;}
-  if(!data?.length){$("orderList").innerHTML='<div class="empty">No customer orders yet.</div>';return;}
-  $("orderList").innerHTML=data.map(o=>{
-    const items=o.order_items||[];
-    return `<article class="card">
-      <div class="gallery-row">
-        <div><span class="status ${esc(o.status)}">${esc(o.status)}</span>
-          <h3>${esc(o.customer_name)}</h3>
-          <div class="meta">${esc(o.galleries?.title||"Gallery")}<br>${new Date(o.created_at).toLocaleString()}</div>
-        </div>
-        <div><strong style="font-size:21px">${money(o.total_cents)}</strong><div class="meta">${items.length} photos</div></div>
-      </div>
-      <div class="meta" style="margin-top:12px">
-        Email: <a style="color:#e0ad55" href="mailto:${encodeURIComponent(o.customer_email||"")}">${esc(o.customer_email)}</a><br>
-        Phone: <a style="color:#e0ad55" href="tel:${encodeURIComponent(o.customer_phone||"")}">${esc(o.customer_phone||"Not provided")}</a>
-        ${o.notes?"<br><br>Notes: "+esc(o.notes):""}
-      </div>
-      <div class="order-photos">${items.map(i=>`<div class="order-photo">${i.photos?.preview_url?`<img src="${esc(i.photos.preview_url)}" alt="">`:""}${esc(i.photos?.filename||"Photo")}<br>${money(i.price_cents)}</div>`).join("")}</div>
-      <div class="actions"><select style="max-width:180px" onchange="updateStatus('${o.id}',this.value)">
-        ${["pending","paid","fulfilled","cancelled"].map(s=>`<option value="${s}" ${o.status===s?"selected":""}>${s}</option>`).join("")}
-      </select><button class="secondary" onclick="location.href='mailto:${encodeURIComponent(o.customer_email||"")}'">Email Customer</button></div>
-    </article>`;
-  }).join("");
+  const list=$("orderList");
+  list.textContent="Loading orders...";
+
+  const {data:orders,error}=await db.from("orders")
+    .select("*,galleries(title),order_items(id,photo_id,photos(filename,preview_url))")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    list.textContent="Could not load orders: "+error.message;
+    return;
+  }
+
+  list.replaceChildren();
+
+  if(!orders?.length){
+    list.textContent="No customer orders yet.";
+    return;
+  }
+
+  orders.forEach(order=>{
+    const card=make("div",undefined,"order-card");
+    card.appendChild(make("h3",`Order ${order.id}`));
+    card.appendChild(make("p",`Customer: ${order.customer_name||"Not provided"}`));
+    card.appendChild(make("p",`Email: ${order.customer_email||"Not provided"}`));
+    card.appendChild(make("p",`Phone: ${order.customer_phone||"Not provided"}`));
+    card.appendChild(make("p",`Gallery: ${order.galleries?.title||"Unknown"}`));
+    card.appendChild(make("p",`Total: $${(Number(order.total_cents||0)/100).toFixed(2)}`));
+    card.appendChild(make("p",`Notes: ${order.notes||"None"}`));
+
+    const photos=make("div");
+    (order.order_items||[]).forEach(item=>{
+      photos.appendChild(make("p",item.photos?.filename||item.photo_id||"Selected photo"));
+    });
+    card.appendChild(photos);
+
+    const status=make("p",`Status: ${order.status||"New"}`);
+    card.appendChild(status);
+
+    const select=make("select");
+    ["new","pending","processing","completed","cancelled"].forEach(value=>{
+      const option=make("option",value.toUpperCase());
+      option.value=value;
+      option.selected=order.status===value;
+      select.appendChild(option);
+    });
+
+    const save=make("button","UPDATE STATUS","secondary");
+    save.addEventListener("click",async()=>{
+      save.disabled=true;
+      const {error}=await db.from("orders")
+        .update({status:select.value})
+        .eq("id",order.id);
+      if(error) alert("Status update failed: "+error.message);
+      else status.textContent="Status: "+select.value;
+      save.disabled=false;
+    });
+
+    const email=make("a","EMAIL CUSTOMER");
+    email.href=`mailto:${encodeURIComponent(order.customer_email||"")}`;
+    email.className="button";
+    email.style.display="inline-block";
+    email.style.marginTop="8px";
+
+    card.append(select,save,email);
+    list.appendChild(card);
+  });
 }
 
-async function updateStatus(id,status){
-  const {error}=await db.from("orders").update({status}).eq("id",id);
-  if(error){alert("Could not update status: "+error.message);return;}
-  await loadOrders();
-}
-
-async function loadImages(){
-  const {data,error}=await db.from("site_images").select("image_key,image_url");
-  if(error){$("imageSettings").innerHTML=`<div class="notice error">${esc(error.message)}</div>`;return;}
-  const saved=Object.fromEntries((data||[]).map(x=>[x.image_key,x.image_url]));
-  const settings=[
-    {key:"homepage_hero",title:"Homepage Hero Image",description:"The large background image at the top of the homepage."},
-    {key:"about_image",title:"About Section Image",description:"The image in the About section."}
-  ];
-  $("imageSettings").innerHTML=settings.map(s=>`
-    <div class="image-setting">
-      <img src="${esc(saved[s.key]||"")}" alt="${esc(s.title)}" onerror="this.style.opacity='.2'">
-      <div><h3>${esc(s.title)}</h3><p>${esc(s.description)}</p>
-        <label for="file-${s.key}">Choose replacement image</label>
-        <input id="file-${s.key}" type="file" accept="image/*">
-        <button class="primary" onclick="saveImage('${s.key}')">Save Image</button>
-        <div id="image-msg-${s.key}" class="notice hidden"></div>
-      </div>
-    </div>`).join("");
-}
-
-async function saveImage(key){
-  const file=$("file-"+key).files?.[0];
-  const id="image-msg-"+key;
-  if(!file){msg(id,"Choose an image first.","error");return;}
-  msg(id,"Uploading...");
-  const path="website/"+key+"-"+storageName(file);
-  const {error:uploadError}=await db.storage.from("photo-previews").upload(path,file,{cacheControl:"3600",upsert:false,contentType:file.type||"image/jpeg"});
-  if(uploadError){msg(id,uploadError.message,"error");return;}
-  const {data}=db.storage.from("photo-previews").getPublicUrl(path);
-  const {error}=await db.from("site_images").upsert({image_key:key,image_url:data.publicUrl,updated_at:new Date().toISOString()},{onConflict:"image_key"});
-  if(error){msg(id,"Image uploaded, but its setting could not be saved: "+error.message,"error");return;}
-  msg(id,"Image saved!","good");await loadImages();
-}
-
-document.querySelectorAll(".tab").forEach(tab=>tab.addEventListener("click",()=>{
-  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
-  document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));
-  tab.classList.add("active");$(tab.dataset.tab).classList.add("active");
-  if(tab.dataset.tab==="orders")loadOrders();
-  if(tab.dataset.tab==="images")loadImages();
-}));
 $("refreshOrders").addEventListener("click",loadOrders);
-$("logoutButton").addEventListener("click",async()=>{await db.auth.signOut();location.href="login.html";});
 
-async function start(){
-  if(!await checkAdmin())return;
-  try{await loadGalleries();}catch(e){msg("globalMessage","Could not load galleries: "+e.message,"error");}
-}
-start();
+/* WEBSITE IMAGES */
+
+$("imageForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  const file=$("websiteImage").files[0];
+  const key=$("imageKey").value;
+  const button=$("imageButton");
+
+  if(!file||!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>20*1024*1024){
+    message("imageMessage","Choose a JPEG, PNG, or WebP image under 20 MB.",true);
+    return;
+  }
+
+  button.disabled=true;
+  const path=`website/${key}-${crypto.randomUUID()}.${file.name.split(".").pop().toLowerCase()}`;
+
+  const {error:uploadError}=await db.storage
+    .from("photo-previews")
+    .upload(path,file,{contentType:file.type});
+
+  if(uploadError){
+    message("imageMessage",uploadError.message,true);
+    button.disabled=false;
+    return;
+  }
+
+  const {data:urlData}=db.storage.from("photo-previews").getPublicUrl(path);
+
+  const {error:saveError}=await db.from("site_images").upsert({
+    image_key:key,
+    image_url:urlData.publicUrl
+  },{onConflict:"image_key"});
+
+  if(saveError){
+    await db.storage.from("photo-previews").remove([path]);
+    message("imageMessage",saveError.message,true);
+  }else{
+    event.target.reset();
+    message("imageMessage","Website image updated successfully.");
+  }
+
+  button.disabled=false;
+});
+
+/* INITIALIZE */
+
+(async()=>{
+  if(!await requireAdmin())return;
+  await Promise.all([
+    loadDevelopmentMode(),
+    loadGalleries(),
+    loadOrders()
+  ]);
+})();
 </script>
 </body>
 </html>

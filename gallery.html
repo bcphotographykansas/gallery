@@ -2,144 +2,564 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Event Gallery | BC Photography</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#17191c;color:#fff;font-family:Arial,sans-serif}
-header{padding:18px 6%;border-bottom:1px solid #383c43;display:flex;justify-content:space-between;align-items:center}
-header a{color:white;text-decoration:none}.brand{font-weight:bold;letter-spacing:2px}
-main{width:min(1150px,92%);margin:35px auto 70px}
-h1{font-size:clamp(28px,5vw,44px);margin:0 0 8px}
-.muted{color:#aaa;line-height:1.6}
-.price{font-size:17px;margin:15px 0 25px}
-.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:25px 0 40px}
-.photo{background:#22252a;border:1px solid #393d44;padding:9px;border-radius:7px;cursor:pointer}
-.photo img{width:100%;height:240px;object-fit:cover;display:block;border-radius:4px}
-.photo.selected{outline:3px solid #d8d8d8}
-.photo-bottom{display:flex;justify-content:space-between;align-items:center;padding:10px 2px 2px;font-size:13px}
-.photo input{width:18px;height:18px;accent-color:#fff}
-.panel{background:#22252a;border:1px solid #393d44;border-radius:9px;padding:22px;margin-top:25px}
-label{display:block;margin:14px 0 7px;font-size:13px;color:#ccc}
-input,textarea{width:100%;padding:13px;background:#17191c;border:1px solid #484d55;border-radius:5px;color:white;font:inherit}
-textarea{min-height:90px}
-button{background:white;color:#17191c;padding:14px 20px;border:0;border-radius:5px;font-weight:bold;cursor:pointer;margin-top:18px}
-button:disabled{opacity:.5;cursor:wait}
-.total{font-size:23px;font-weight:bold;margin:15px 0}
-.message{padding:12px;background:#30333b;border-radius:5px;margin-top:15px;white-space:pre-wrap}
-.error{background:#512b2b;color:#ffd0d0}.success{background:#1e4935;color:#c8f4d9}
-@media(max-width:800px){.photo-grid{grid-template-columns:repeat(2,1fr)}.photo img{height:190px}}
-@media(max-width:480px){.photo-grid{grid-template-columns:1fr}.photo img{height:250px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Photo Gallery | BC Photography</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090909;
+      --panel: #151515;
+      --panel2: #202020;
+      --text: #f5f5f5;
+      --muted: #aaa;
+      --accent: #d7ad62;
+      --danger: #ff7777;
+      --border: #303030;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    a { color: var(--accent); }
+
+    header {
+      padding: 22px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    header img {
+      max-width: 170px;
+      max-height: 65px;
+      object-fit: contain;
+    }
+
+    header a {
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    main {
+      width: min(1200px, 92%);
+      margin: 35px auto;
+    }
+
+    h1 { margin-bottom: 8px; }
+
+    .muted { color: var(--muted); }
+
+    .notice {
+      border: 1px solid #705a36;
+      background: #211b12;
+      color: #f0d7aa;
+      padding: 14px;
+      border-radius: 8px;
+      margin: 20px 0;
+      line-height: 1.6;
+      font-size: 13px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin: 22px 0;
+    }
+
+    .photos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .photo {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .photo img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      background: #222;
+    }
+
+    .photo-info {
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .photo-info label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #444;
+      background: #101010;
+      color: white;
+      border-radius: 7px;
+      margin-top: 7px;
+      font: inherit;
+    }
+
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: var(--accent);
+    }
+
+    .field { margin: 15px 0; }
+
+    button {
+      padding: 13px 20px;
+      background: var(--accent);
+      color: #111;
+      border: 0;
+      border-radius: 7px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    button:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+
+    .secondary {
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      color: white;
+    }
+
+    .total {
+      font-size: 23px;
+      font-weight: bold;
+      margin: 18px 0;
+    }
+
+    .error { color: var(--danger); }
+    .success { color: #8de0a2; }
+
+    #status {
+      margin-top: 15px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 25px 5%;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    @media(max-width: 600px) {
+      header { padding: 16px 4%; }
+      header img { max-width: 125px; }
+      main { margin-top: 22px; }
+      .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .photo-info { padding: 9px; }
+    }
+  </style>
 </head>
+
 <body>
-<header><a class="brand" href="index.html">BC PHOTOGRAPHY</a><a href="index.html">← Back to website</a></header>
+<header>
+  <a href="index.html" aria-label="BC Photography home">
+    <img src="assets/logo.png" alt="BC Photography">
+  </a>
+  <a href="index.html">Back to Home</a>
+</header>
+
 <main>
-  <div id="galleryContent"><p class="muted">Loading gallery...</p></div>
-  <div id="photoGrid" class="photo-grid"></div>
-  <section class="panel" id="orderPanel" hidden>
-    <h2>Your Order</h2>
-    <p class="muted">Your total is calculated using the number of photos you select.</p>
-    <div class="total" id="orderTotal">$0.00</div>
-    <p class="muted" id="selectionCount">0 photos selected</p>
-    <form id="orderForm">
-      <label for="customerName">Your Name *</label>
-      <input id="customerName" required maxlength="120" autocomplete="name">
-      <label for="customerEmail">Email Address *</label>
-      <input id="customerEmail" type="email" required autocomplete="email">
-      <label for="customerPhone">Phone Number *</label>
-      <input id="customerPhone" type="tel" required autocomplete="tel">
-      <label for="customerNotes">Additional Notes (optional)</label>
-      <textarea id="customerNotes" placeholder="Anything else I should know?"></textarea>
-      <button type="submit" id="submitButton">Submit Order</button>
+  <section id="loading">
+    <h1>Loading gallery...</h1>
+    <p class="muted">Please wait.</p>
+  </section>
+
+  <section id="galleryContent" hidden>
+    <h1 id="galleryTitle">Photo Gallery</h1>
+    <p id="galleryDescription" class="muted"></p>
+    <p id="galleryDate" class="muted"></p>
+
+    <div class="notice">
+      <strong> COPYRIGHT NOTICE — BC PHOTOGRAPHY KANSAS</strong><br>
+      All photographs and images are copyrighted property of BC Photography Kansas.
+      Unauthorized copying, downloading, reposting, redistribution, modification,
+      or commercial use is prohibited. Gallery access does not transfer ownership
+      or usage rights. © BC Photography Kansas. All Rights Reserved.
+    </div>
+
+    <div class="panel">
+      <h2>Select Your Photos</h2>
+      <p class="muted">
+        Select the photographs you would like to include in your order.
+      </p>
+      <div id="photos" class="photos"></div>
+      <p id="photoCount" class="muted">0 photos selected</p>
+      <div class="total" id="total">$0.00</div>
+    </div>
+
+    <form id="orderForm" class="panel">
+      <h2>Submit Your Order</h2>
+
+      <div class="field">
+        <label for="customerName">Full Name *</label>
+        <input id="customerName" name="customerName" maxlength="120" required autocomplete="name">
+      </div>
+
+      <div class="field">
+        <label for="customerEmail">Email Address *</label>
+        <input id="customerEmail" name="customerEmail" type="email" maxlength="254" required autocomplete="email">
+      </div>
+
+      <div class="field">
+        <label for="customerPhone">Phone Number *</label>
+        <input id="customerPhone" name="customerPhone" type="tel" maxlength="30" required autocomplete="tel">
+      </div>
+
+      <div class="field">
+        <label for="notes">Additional Notes (optional)</label>
+        <textarea id="notes" name="notes" rows="4" maxlength="2000"></textarea>
+      </div>
+
+      <p class="muted">
+        By submitting, you confirm that your selected photos and contact
+        information are correct. Any photo usage rights are limited to the
+        terms expressly granted by BC Photography Kansas.
+      </p>
+
+      <button id="submitButton" type="submit">Submit Order</button>
+      <div id="status" role="status" aria-live="polite"></div>
     </form>
-    <div id="orderMessage" class="message" hidden></div>
+  </section>
+
+  <section id="failure" hidden class="panel">
+    <h1>Gallery Unavailable</h1>
+    <p id="failureMessage">
+      This gallery could not be loaded. It may be unavailable or the link may be incorrect.
+    </p>
+    <a href="index.html">Return to homepage</a>
   </section>
 </main>
+
+<footer>
+  © BC Photography Kansas. All Rights Reserved.<br>
+  All photographs, gallery content, and visual materials are protected by copyright.<br>
+  Unauthorized copying, redistribution, or commercial use is prohibited.<br>
+  Contact: <a href="mailto:bc.photography.kansas@gmail.com">bc.photography.kansas@gmail.com</a>
+  |
+  <a href="tel:+15073291839">(507) 329-1839</a>
+</footer>
+
 <script>
-const db=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY);
-const galleryId=new URLSearchParams(location.search).get("id");
-let gallery=null,photos=[],selected=new Set();
+(() => {
+  "use strict";
 
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function money(cents){return new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format((Number(cents)||0)/100);}
-function showMessage(message,type=""){const el=document.getElementById("orderMessage");el.textContent=message;el.className="message "+type;el.hidden=false;}
+  const loading = document.getElementById("loading");
+  const content = document.getElementById("galleryContent");
+  const failure = document.getElementById("failure");
+  const failureMessage = document.getElementById("failureMessage");
+  const photosContainer = document.getElementById("photos");
+  const photoCount = document.getElementById("photoCount");
+  const totalDisplay = document.getElementById("total");
+  const submitButton = document.getElementById("submitButton");
+  const status = document.getElementById("status");
+  const form = document.getElementById("orderForm");
 
-function updateTotal(){
-  const count=selected.size;
-  const total=count*(Number(gallery?.price_cents)||0);
-  document.getElementById("orderTotal").textContent=money(total);
-  document.getElementById("selectionCount").textContent=`${count} photo${count===1?"":"s"} selected · ${money(gallery.price_cents)} each`;
-  document.getElementById("orderPanel").hidden=count===0;
-}
+  let db;
+  let gallery;
+  let photos = [];
+  let selectedPhotos = new Set();
+  let submitting = false;
 
-function renderPhotos(){
-  const grid=document.getElementById("photoGrid");
-  if(!photos.length){grid.innerHTML='<p class="muted">There are no published photos in this gallery yet.</p>';return;}
-  grid.innerHTML=photos.map(p=>`
-    <label class="photo ${selected.has(p.id)?"selected":""}" for="photo-${p.id}">
-      <img src="${esc(p.preview_url)}" alt="${esc(p.filename)}">
-      <div class="photo-bottom">
-        <span>${esc(p.filename)}</span>
-        <input id="photo-${p.id}" type="checkbox" ${selected.has(p.id)?"checked":""}>
-      </div>
-      <div class="photo-bottom"><span>${money(gallery.price_cents)}</span><span>Select photo</span></div>
-    </label>`).join("");
+  function showFailure(message) {
+    loading.hidden = true;
+    content.hidden = true;
+    failure.hidden = false;
+    failureMessage.textContent = message;
+  }
 
-  photos.forEach(p=>{
-    const checkbox=document.getElementById("photo-"+p.id);
-    checkbox.addEventListener("change",()=>{
-      if(checkbox.checked)selected.add(p.id);else selected.delete(p.id);
-      renderPhotos();updateTotal();
+  function validImageUrl(value) {
+    try {
+      const url = new URL(value);
+      return url.protocol === "https:" ? url.href : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function dollars(cents) {
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD"
+    }).format(cents / 100);
+  }
+
+  function updateTotal() {
+    const count = selectedPhotos.size;
+    photoCount.textContent = `${count} photo${count === 1 ? "" : "s"} selected`;
+
+    // Preserve the existing gallery-wide pricing model.
+    const total = count > 0 ? Number(gallery.price_cents) : 0;
+    totalDisplay.textContent = dollars(total);
+  }
+
+  function createPhotoCard(photo) {
+    const card = document.createElement("article");
+    card.className = "photo";
+
+    const imageUrl = validImageUrl(photo.preview_url);
+
+    if (!imageUrl) {
+      const unavailable = document.createElement("div");
+      unavailable.textContent = "Image unavailable";
+      unavailable.style.padding = "50px 10px";
+      unavailable.style.textAlign = "center";
+      card.appendChild(unavailable);
+    } else {
+      const image = document.createElement("img");
+      image.src = imageUrl;
+      image.alt = "Copyrighted photograph by BC Photography Kansas";
+      image.loading = "lazy";
+      image.referrerPolicy = "no-referrer";
+      image.draggable = false;
+      card.appendChild(image);
+
+      // Prevent casual right-click saving. This cannot prevent screenshots.
+      image.addEventListener("contextmenu", event => event.preventDefault());
+    }
+
+    const info = document.createElement("div");
+    info.className = "photo-info";
+
+    const label = document.createElement("label");
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.value = photo.id;
+    checkbox.checked = selectedPhotos.has(photo.id);
+
+    checkbox.addEventListener("change", () => {
+      if (checkbox.checked) selectedPhotos.add(photo.id);
+      else selectedPhotos.delete(photo.id);
+      updateTotal();
     });
+
+    const text = document.createElement("span");
+    text.textContent = "Select photo";
+
+    label.append(checkbox, text);
+    info.appendChild(label);
+    card.appendChild(info);
+
+    return card;
+  }
+
+  async function initialize() {
+    try {
+      if (
+        !window.SUPABASE_URL ||
+        !window.SUPABASE_PUBLISHABLE_KEY ||
+        !window.supabase
+      ) {
+        throw new Error("Website configuration could not be loaded.");
+      }
+
+      db = window.supabase.createClient(
+        window.SUPABASE_URL,
+        window.SUPABASE_PUBLISHABLE_KEY,
+        {
+          auth: {
+            persistSession: false,
+            autoRefreshToken: false,
+            detectSessionInUrl: false
+          }
+        }
+      );
+
+      const params = new URLSearchParams(window.location.search);
+      const galleryId = params.get("gallery");
+
+      if (
+        !galleryId ||
+        !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(galleryId)
+      ) {
+        throw new Error("The gallery link is invalid.");
+      }
+
+      // RLS must independently prevent private/unpublished gallery access.
+      const { data: galleryData, error: galleryError } = await db
+        .from("galleries")
+        .select("id,title,description,event_date,price_cents,is_published,is_private")
+        .eq("id", galleryId)
+        .eq("is_published", true)
+        .eq("is_private", false)
+        .maybeSingle();
+
+      if (galleryError) throw galleryError;
+      if (!galleryData) {
+        throw new Error("This gallery is unavailable or is not public.");
+      }
+
+      gallery = galleryData;
+
+      const { data: photoData, error: photoError } = await db
+        .from("photos")
+        .select("id,filename,preview_url,price_cents")
+        .eq("gallery_id", galleryId)
+        .eq("is_published", true)
+        .order("created_at", { ascending: true });
+
+      if (photoError) throw photoError;
+
+      photos = photoData || [];
+
+      document.getElementById("galleryTitle").textContent =
+        gallery.title || "Photo Gallery";
+
+      document.getElementById("galleryDescription").textContent =
+        gallery.description || "";
+
+      document.getElementById("galleryDate").textContent =
+        gallery.event_date
+          ? new Date(gallery.event_date + "T00:00:00").toLocaleDateString()
+          : "";
+
+      photosContainer.replaceChildren(
+        ...photos.map(createPhotoCard)
+      );
+
+      if (!photos.length) {
+        const empty = document.createElement("p");
+        empty.className = "muted";
+        empty.textContent = "There are currently no published photos in this gallery.";
+        photosContainer.appendChild(empty);
+      }
+
+      updateTotal();
+      loading.hidden = true;
+      content.hidden = false;
+
+    } catch (error) {
+      console.error("Gallery loading error:", error);
+      showFailure(
+        error.message || "The gallery could not be loaded."
+      );
+    }
+  }
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if (submitting) return;
+
+    if (!gallery || selectedPhotos.size === 0) {
+      status.className = "error";
+      status.textContent = "Please select at least one photo.";
+      return;
+    }
+
+    const customerName = document.getElementById("customerName").value.trim();
+    const customerEmail = document.getElementById("customerEmail").value.trim();
+    const customerPhone = document.getElementById("customerPhone").value.trim();
+    const notes = document.getElementById("notes").value.trim();
+
+    if (!customerName || !customerEmail || !customerPhone) {
+      status.className = "error";
+      status.textContent = "Please complete your name, email, and phone number.";
+      return;
+    }
+
+    if (customerName.length > 120 || customerEmail.length > 254 ||
+        customerPhone.length > 30 || notes.length > 2000) {
+      status.className = "error";
+      status.textContent = "One or more fields are too long.";
+      return;
+    }
+
+    submitting = true;
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting...";
+    status.className = "muted";
+    status.textContent = "Submitting your order. Please do not close this page.";
+
+    try {
+      const { data, error } = await db.functions.invoke("submit-order", {
+        body: {
+          customer_name: customerName,
+          customer_email: customerEmail,
+          customer_phone: customerPhone,
+          notes,
+          photo_ids: Array.from(selectedPhotos)
+        }
+      });
+
+      if (error) throw error;
+
+      if (!data || data.error) {
+        throw new Error(data?.error || "The order could not be submitted.");
+      }
+
+      status.className = "success";
+      status.textContent =
+        "Your order was submitted successfully. Thank you! BC Photography Kansas will contact you using the information provided.";
+
+      form.reset();
+      selectedPhotos.clear();
+
+      photosContainer.replaceChildren(
+        ...photos.map(createPhotoCard)
+      );
+
+      updateTotal();
+
+    } catch (error) {
+      console.error("Order submission error:", error);
+      status.className = "error";
+      status.textContent =
+        error.message || "Order submission failed. Please try again.";
+    } finally {
+      submitting = false;
+      submitButton.disabled = false;
+      submitButton.textContent = "Submit Order";
+    }
   });
-}
 
-async function loadGallery(){
-  if(!galleryId){document.getElementById("galleryContent").innerHTML="<h1>Gallery not found</h1>";return;}
-  const {data:g,error}=await db.from("galleries")
-    .select("id,title,description,event_date,price_cents")
-    .eq("id",galleryId).eq("is_published",true).single();
-  if(error||!g){document.getElementById("galleryContent").innerHTML="<h1>Gallery unavailable</h1><p class='muted'>This gallery may not be published yet.</p>";return;}
-  gallery=g;
-  document.title=g.title+" | BC Photography";
-  const date=g.event_date?new Date(g.event_date+"T12:00:00").toLocaleDateString():"";
-  document.getElementById("galleryContent").innerHTML=`
-    <h1>${esc(g.title)}</h1>
-    <p class="muted">${esc(date)} ${g.description?"· "+esc(g.description):""}</p>
-    <div class="price">${money(g.price_cents)} <strong>per photo</strong></div>
-    <p class="muted">Select the photos you would like to order. Your total updates automatically.</p>`;
-  const {data:p,error:photoError}=await db.from("photos")
-    .select("id,filename,preview_url,price_cents")
-    .eq("gallery_id",galleryId).eq("is_published",true)
-    .order("created_at",{ascending:true});
-  if(photoError){document.getElementById("photoGrid").textContent="Could not load photos: "+photoError.message;return;}
-  photos=p||[];
-  renderPhotos();
-}
-
-document.getElementById("orderForm").addEventListener("submit",async event=>{
-  event.preventDefault();
-  if(!selected.size){showMessage("Please select at least one photo.","error");return;}
-  const button=document.getElementById("submitButton");
-  button.disabled=true;button.textContent="Submitting...";
-  document.getElementById("orderMessage").hidden=true;
-  const {data,error}=await db.functions.invoke("submit-order",{body:{
-    customer_name:document.getElementById("customerName").value.trim(),
-    customer_email:document.getElementById("customerEmail").value.trim(),
-    customer_phone:document.getElementById("customerPhone").value.trim(),
-    notes:document.getElementById("customerNotes").value.trim(),
-    photo_ids:Array.from(selected)
-  }});
-  button.disabled=false;button.textContent="Submit Order";
-  if(error||!data?.success){showMessage(data?.error||error?.message||"Your order could not be submitted. Please try again.","error");return;}
-  showMessage(`Your order was submitted successfully!\nOrder total: ${money(data.total_cents)}\nOrder number: ${data.order_id}\n${data.email_sent?"A notification email was sent.":"Your order was saved, but the notification email could not be sent."}`,"success");
-  selected.clear();renderPhotos();updateTotal();event.target.reset();
-});
-
-loadGallery();
+  initialize();
+})();
 </script>
 </body>
 </html>
