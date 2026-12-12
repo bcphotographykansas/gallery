@@ -24,122 +24,57 @@
 
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-  background:var(--background);
-  color:var(--white);
-  font-family:Arial,Helvetica,sans-serif;
-  line-height:1.6;
-}
+body{background:var(--background);color:var(--white);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer}
 
-/* DEVELOPMENT MODE VISIBILITY */
+/* DEVELOPMENT MODE — HIDDEN UNLESS ENABLED */
 
 #maintenance {
   display:none;
-}
-
-body.mode-checking #website,
-body.mode-checking #maintenance {
-  display:none !important;
-}
-
-body.development-mode #website {
-  display:none !important;
-}
-
-body.development-mode #maintenance {
-  display:flex;
-}
-
-/* DEVELOPMENT MODE DESIGN */
-
-#maintenance {
   min-height:100vh;
   width:100%;
-  padding:55px 24px 25px;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
+  padding:55px 24px 30px;
+  background:#17191c;
+  color:#fff;
   text-align:center;
-  position:relative;
-  background:
-    radial-gradient(ellipse at 50% 30%,rgba(255,255,255,.055),transparent 55%),
-    #17191c;
-}
-
-.maintenance-main {
-  width:100%;
-  max-width:680px;
-  display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  flex:1;
-  padding:30px 0 55px;
 }
 
-.maintenance-logo {
-  width:190px;
-  height:190px;
-  max-width:65vw;
-  object-fit:contain;
+#maintenance .maintenance-logo {
   display:block;
+  width:170px;
+  height:170px;
+  object-fit:contain;
   background:#fff;
   border-radius:8px;
-  margin-bottom:38px;
-  box-shadow:0 15px 45px rgba(0,0,0,.3);
+  margin-bottom:32px;
 }
 
-.maintenance-eyebrow {
-  color:#aeb1b7;
-  font-size:11px;
-  letter-spacing:5px;
+#maintenance h1 {
+  font-size:clamp(32px,6vw,54px);
+  line-height:1.15;
+  letter-spacing:1px;
   text-transform:uppercase;
-  margin-bottom:13px;
+  margin-bottom:15px;
 }
 
-.maintenance-main h1 {
-  font-size:clamp(34px,6vw,58px);
-  line-height:1.08;
-  letter-spacing:-1.5px;
-  text-transform:uppercase;
-  margin-bottom:20px;
-}
-
-.maintenance-divider {
-  width:55px;
-  height:2px;
-  background:#fff;
-  margin:0 auto 23px;
-}
-
-.maintenance-message {
-  color:#c4c6ca;
+#maintenance .maintenance-message {
+  max-width:520px;
+  color:#bfc1c5;
   font-size:16px;
-  line-height:1.8;
-  max-width:480px;
-}
-
-.maintenance-bottom {
-  width:100%;
-  max-width:900px;
-  border-top:1px solid rgba(255,255,255,.13);
-  padding-top:24px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:13px;
+  margin-bottom:25px;
 }
 
 .maintenance-contact {
   display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  align-items:center;
-  gap:10px 25px;
-  color:#c5c7cb;
-  font-size:13px;
+  flex-direction:column;
+  gap:5px;
+  margin-bottom:25px;
+  font-size:14px;
+  color:#ccc;
 }
 
 .maintenance-contact a:hover {
@@ -147,37 +82,43 @@ body.development-mode #maintenance {
   text-decoration:underline;
 }
 
-.maintenance-contact-label {
-  color:#fff;
-  font-weight:700;
-}
-
 .maintenance-admin {
   display:inline-block;
-  color:#92959b;
+  padding:8px 15px;
+  border:1px solid #777;
+  border-radius:4px;
+  color:#aaa;
   font-size:10px;
   letter-spacing:1.5px;
   text-transform:uppercase;
-  padding:5px 12px;
-  border:1px solid rgba(255,255,255,.17);
-  border-radius:3px;
   transition:.2s;
 }
 
 .maintenance-admin:hover {
-  color:#fff;
+  color:#17191c;
+  background:#fff;
   border-color:#fff;
 }
 
-.maintenance-copyright {
-  color:#777b82;
-  font-size:10px;
-  line-height:1.7;
-  max-width:700px;
-  text-align:center;
+.copyright-notice {
+  width:100%;
+  max-width:650px;
+  border-top:1px solid rgba(255,255,255,.12);
+  padding-top:17px;
+  margin-top:55px;
+  color:#858990;
+  font-size:11px;
+  line-height:1.8;
+  letter-spacing:.2px;
 }
 
-/* NORMAL WEBSITE HEADER */
+.copyright-notice strong {
+  display:block;
+  color:#aaa;
+  margin-bottom:4px;
+}
+
+/* HEADER */
 
 header{
   min-height:88px;
@@ -193,23 +134,12 @@ header{
 }
 
 .brand{display:flex;align-items:center;gap:14px}
-.brand img{
-  width:62px;
-  height:62px;
-  object-fit:contain;
-  background:white;
-  border-radius:5px;
-}
+.brand img{width:62px;height:62px;object-fit:contain;background:white;border-radius:5px}
 .brand-name{font-weight:800;letter-spacing:2px;font-size:15px}
 .brand-subtitle{color:var(--muted);font-size:10px;letter-spacing:4px}
 
 nav{display:flex;align-items:center;gap:34px}
-nav a{
-  font-size:12px;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
-  color:#d0d0d0;
-}
+nav a{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#d0d0d0}
 nav a:hover{color:white}
 .nav-button{border:1px solid white;padding:11px 19px}
 .menu-button{display:none;background:none;color:white;border:0;font-size:26px}
@@ -228,27 +158,11 @@ nav a:hover{color:white}
 }
 
 .hero-content{max-width:720px}
-.eyebrow,.section-label{
-  color:#bfc1c5;
-  font-size:11px;
-  letter-spacing:4px;
-  text-transform:uppercase;
-  margin-bottom:18px;
-}
-.hero h1{
-  font-size:clamp(42px,7vw,82px);
-  line-height:1.04;
-  letter-spacing:-2px;
-  text-transform:uppercase;
-  margin-bottom:25px;
-}
+.eyebrow,.section-label{color:#bfc1c5;font-size:11px;letter-spacing:4px;text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-size:clamp(42px,7vw,82px);line-height:1.04;letter-spacing:-2px;text-transform:uppercase;margin-bottom:25px}
 .hero h1 span{color:#bfc1c5}
-.hero-description{
-  color:#d0d0d0;
-  max-width:500px;
-  font-size:16px;
-  margin-bottom:32px;
-}
+.hero-description{color:#d0d0d0;max-width:500px;font-size:16px;margin-bottom:32px}
+
 .primary-button{
   display:inline-block;
   padding:15px 25px;
@@ -260,10 +174,8 @@ nav a:hover{color:white}
   text-transform:uppercase;
   transition:.2s;
 }
-.primary-button:hover{
-  background:#c9c9c9;
-  transform:translateY(-2px);
-}
+
+.primary-button:hover{background:#c9c9c9;transform:translateY(-2px)}
 
 /* GALLERIES */
 
@@ -283,11 +195,7 @@ nav a:hover{color:white}
   line-height:1.1;
 }
 
-.section-link{
-  color:#c5c5c5;
-  font-size:12px;
-  letter-spacing:1px;
-}
+.section-link{color:#c5c5c5;font-size:12px;letter-spacing:1px}
 
 .gallery-row{
   display:flex;
@@ -302,10 +210,7 @@ nav a:hover{color:white}
 
 .gallery-row::-webkit-scrollbar{height:7px}
 .gallery-row::-webkit-scrollbar-track{background:#24272c}
-.gallery-row::-webkit-scrollbar-thumb{
-  background:#666;
-  border-radius:10px;
-}
+.gallery-row::-webkit-scrollbar-thumb{background:#666;border-radius:10px}
 
 .gallery-card{
   flex:0 0 320px;
@@ -317,42 +222,14 @@ nav a:hover{color:white}
 
 .gallery-card:hover{transform:translateY(-4px)}
 
-.gallery-image{
-  height:220px;
-  background:#30343a;
-  overflow:hidden;
-}
-
-.gallery-image img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-}
-
+.gallery-image{height:220px;background:#30343a;overflow:hidden}
+.gallery-image img{width:100%;height:100%;object-fit:cover;display:block}
 .gallery-info{padding:23px}
-
-.gallery-category{
-  color:#aeb1b7;
-  font-size:10px;
-  letter-spacing:2px;
-  text-transform:uppercase;
-  margin-bottom:9px;
-}
-
+.gallery-category{color:#aeb1b7;font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:9px}
 .gallery-info h3{font-size:22px;margin-bottom:7px}
 .gallery-info p{color:var(--muted);font-size:13px;margin-bottom:13px}
 .gallery-price{color:white;font-size:13px;margin-bottom:17px}
-
-.gallery-action{
-  display:inline-block;
-  border-bottom:1px solid white;
-  padding-bottom:5px;
-  font-size:11px;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
-}
-
+.gallery-action{display:inline-block;border-bottom:1px solid white;padding-bottom:5px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
 .gallery-status{color:var(--muted);font-size:14px;padding:25px 0}
 
 /* ABOUT */
@@ -366,38 +243,16 @@ nav a:hover{color:white}
   border-bottom:1px solid var(--border);
 }
 
-.about-image{
-  width:100%;
-  height:430px;
-  object-fit:cover;
-  background:#30343a;
-}
-
+.about-image{width:100%;height:430px;object-fit:cover;background:#30343a}
 .about-copy h2{margin-bottom:23px}
 .about-copy p{color:var(--muted);font-size:14px;margin-bottom:17px}
 
 /* CONTACT */
 
-.contact{
-  text-align:center;
-  padding:100px 20px;
-}
-
-.contact h2{
-  font-size:clamp(32px,5vw,52px);
-  text-transform:uppercase;
-  margin-bottom:15px;
-}
-
+.contact{text-align:center;padding:100px 20px}
+.contact h2{font-size:clamp(32px,5vw,52px);text-transform:uppercase;margin-bottom:15px}
 .contact p{color:var(--muted);font-size:14px}
-
-.contact-details{
-  margin-top:28px;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-}
-
+.contact-details{margin-top:28px;display:flex;flex-direction:column;gap:10px}
 .contact-details a{color:#ddd;font-size:14px}
 .contact-details a:hover{text-decoration:underline}
 
@@ -429,21 +284,13 @@ footer{
   transition:.2s;
 }
 
-.admin-login:hover{
-  background:white;
-  color:#17191c;
-  border-color:white;
-}
+.admin-login:hover{background:white;color:#17191c;border-color:white}
 
-.copyright-notice{
-  width:100%;
+footer .copyright-notice {
+  max-width:100%;
+  margin-top:10px;
   text-align:center;
-  line-height:1.8;
-  color:#858990;
-  font-size:10px;
-  letter-spacing:0;
-  padding-top:15px;
-  border-top:1px solid var(--border);
+  flex-basis:100%;
 }
 
 /* MOBILE */
@@ -453,7 +300,6 @@ footer{
   .brand img{width:49px;height:49px}
   .brand-name{font-size:12px}
   .brand-subtitle{font-size:9px}
-
   .menu-button{display:block}
 
   nav{
@@ -470,87 +316,52 @@ footer{
   }
 
   nav.open{display:flex}
-
-  .hero{
-    min-height:570px;
-    padding:70px 7%;
-    background-position:center;
-  }
-
+  .hero{min-height:570px;padding:70px 7%;background-position:center}
   .section{padding:70px 6%}
-
-  .section-heading{
-    align-items:flex-start;
-    flex-direction:column;
-  }
-
+  .section-heading{align-items:flex-start;flex-direction:column}
   .gallery-card{flex-basis:285px}
   .gallery-image{height:200px}
-
   .about{grid-template-columns:1fr;gap:30px}
   .about-image{height:300px}
+  footer{flex-direction:column;text-align:center}
 
-  footer{
-    flex-direction:column;
-    text-align:center;
-  }
-
-  #maintenance{padding:35px 20px 20px}
-  .maintenance-main{padding:20px 0 35px}
-  .maintenance-logo{
-    width:145px;
-    height:145px;
-    margin-bottom:28px;
-  }
-  .maintenance-main h1{font-size:36px}
-  .maintenance-message{font-size:14px}
-  .maintenance-contact{
-    flex-direction:column;
-    gap:7px;
-  }
+  #maintenance{padding:40px 22px 25px}
+  #maintenance .maintenance-logo{width:135px;height:135px;margin-bottom:25px}
+  #maintenance .maintenance-message{font-size:14px}
+  #maintenance .copyright-notice{margin-top:40px}
 }
 </style>
 </head>
 
-<body class="mode-checking">
+<body>
 
-<!-- MAINTENANCE SCREEN: HIDDEN UNLESS DEVELOPMENT MODE IS ENABLED -->
-
+<!-- MAINTENANCE SCREEN: HIDDEN UNTIL DEVELOPMENT MODE IS ENABLED -->
 <div id="maintenance">
-  <main class="maintenance-main">
-    <img class="maintenance-logo" src="assets/logo.png" alt="BC Photography logo">
+  <img class="maintenance-logo" src="assets/logo.png" alt="BC Photography logo">
 
-    <div class="maintenance-eyebrow">BC Photography Kansas</div>
+  <h1>Under Development</h1>
 
-    <h1>Under Development</h1>
+  <p class="maintenance-message">
+    We're currently making improvements to the BC Photography website.
+    Please check back soon.
+  </p>
 
-    <div class="maintenance-divider"></div>
+  <div class="maintenance-contact">
+    <strong>Questions? Contact BC Photography</strong>
+    <a href="mailto:bc.photography.kansas@gmail.com">bc.photography.kansas@gmail.com</a>
+    <a href="tel:+15073291839">(507) 329-1839</a>
+  </div>
 
-    <p class="maintenance-message">
-      We're currently making improvements to the BC Photography website.
-      Please check back soon.
-    </p>
-  </main>
+  <a class="maintenance-admin" href="login.html">Admin Login</a>
 
-  <div class="maintenance-bottom">
-    <div class="maintenance-contact">
-      <span class="maintenance-contact-label">Questions? Contact BC Photography</span>
-      <a href="mailto:bc.photography.kansas@gmail.com">bc.photography.kansas@gmail.com</a>
-      <a href="tel:+15073291839">(507) 329-1839</a>
-    </div>
-
-    <a class="maintenance-admin" href="login.html">Admin Login</a>
-
-    <div class="maintenance-copyright">
-      <strong>© <span class="current-year"></span> BC Photography Kansas. All Rights Reserved.</strong>
-      <div>All photographs, images, and website content are the property of BC Photography unless otherwise stated.</div>
-      <div>Unauthorized reproduction, redistribution, editing, or commercial use is prohibited without prior written permission.</div>
-    </div>
+  <div class="copyright-notice">
+    <strong>© <span class="current-year"></span> BC Photography Kansas. All Rights Reserved.</strong>
+    All photographs, images, and website content are the property of BC Photography unless otherwise stated.
+    Unauthorized reproduction, redistribution, editing, or commercial use is prohibited without prior written permission.
   </div>
 </div>
 
 <!-- NORMAL WEBSITE -->
-
 <div id="website">
 
 <header>
@@ -629,9 +440,10 @@ footer{
 
   <div class="copyright-notice">
     <strong>© <span class="current-year"></span> BC Photography Kansas. All Rights Reserved.</strong>
-    <div>All photographs, images, and website content are the property of BC Photography unless otherwise stated.</div>
-    <div>Unauthorized copying, downloading, reproduction, redistribution, editing, or commercial use is prohibited without prior written permission.</div>
-    <div>For licensing or permission: <a href="mailto:bc.photography.kansas@gmail.com">bc.photography.kansas@gmail.com</a></div>
+    All photographs, images, and website content are the property of BC Photography unless otherwise stated.
+    Unauthorized copying, downloading, reproduction, redistribution, editing, or commercial use is prohibited without prior written permission.
+    For licensing or permission:
+    <a href="mailto:bc.photography.kansas@gmail.com">bc.photography.kansas@gmail.com</a>
   </div>
 </footer>
 
@@ -645,15 +457,11 @@ const db = window.supabase.createClient(
   window.SUPABASE_PUBLISHABLE_KEY
 );
 
-/* COPYRIGHT YEARS */
-
 document.querySelectorAll(".current-year").forEach(el => {
   el.textContent = new Date().getFullYear();
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
-
-/* MOBILE NAVIGATION */
 
 const menuButton = document.getElementById("menuButton");
 const navigation = document.getElementById("navigation");
@@ -669,6 +477,13 @@ navigation.querySelectorAll("a").forEach(link => {
 /* DEVELOPMENT MODE */
 
 async function checkDevelopmentMode() {
+  const website = document.getElementById("website");
+  const maintenance = document.getElementById("maintenance");
+
+  // Always start with the maintenance screen hidden.
+  maintenance.style.display = "none";
+  website.style.display = "block";
+
   try {
     const { data, error } = await db
       .from("site_settings")
@@ -681,15 +496,17 @@ async function checkDevelopmentMode() {
     const enabled = data?.setting_value === true;
 
     if (enabled) {
-      document.body.classList.add("development-mode");
+      website.style.display = "none";
+      maintenance.style.display = "flex";
       document.title = "Under Development | BC Photography Kansas";
+      return true;
     }
-
   } catch (error) {
     console.error("Development mode check failed:", error);
-  } finally {
-    document.body.classList.remove("mode-checking");
   }
+
+  document.title = "BC Photography Kansas | Sports Photography";
+  return false;
 }
 
 /* LOAD SAVED WEBSITE IMAGES */
@@ -716,7 +533,6 @@ async function loadWebsiteImages() {
     if (saved.about_image) {
       document.getElementById("aboutImage").src = saved.about_image;
     }
-
   } catch (error) {
     console.error("Website image loading failed:", error);
   }
@@ -788,7 +604,6 @@ async function loadHomepageGalleries() {
       price.className = "gallery-price";
 
       const cents = Number(gallery.price_cents || 0);
-
       price.textContent = cents > 0
         ? `Gallery price: $${(cents / 100).toFixed(2)}`
         : "View gallery";
@@ -814,7 +629,6 @@ async function loadHomepageGalleries() {
       card.append(imageWrap, info);
       row.appendChild(card);
     }
-
   } catch (error) {
     console.error("Gallery loading failed:", error);
     row.innerHTML = '<p class="gallery-status">Galleries could not load right now. Please refresh the page.</p>';
@@ -824,9 +638,9 @@ async function loadHomepageGalleries() {
 /* INITIALIZE */
 
 async function initializeHomepage() {
-  await checkDevelopmentMode();
+  const developmentEnabled = await checkDevelopmentMode();
 
-  if (document.body.classList.contains("development-mode")) {
+  if (developmentEnabled) {
     return;
   }
 
@@ -838,6 +652,5 @@ async function initializeHomepage() {
 
 initializeHomepage();
 </script>
-
 </body>
 </html>
