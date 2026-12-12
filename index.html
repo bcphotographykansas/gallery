@@ -1,4 +1,4 @@
-
+   /* © 2026 Brendan Crooks. All Rights Reserved. Unauthorized copying, modification, or redistribution is prohibited. */
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -57,83 +57,258 @@ nav a:hover{color:white}
 .primary-button{display:inline-block;padding:15px 25px;background:white;color:#17191c;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;transition:.2s}
 .primary-button:hover{background:#c9c9c9;transform:translateY(-2px)}
 
-.section{padding:100px 7%}
-.section-heading{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:35px}
-.section-heading h2,.about-copy h2{font-size:clamp(32px,4vw,48px);text-transform:uppercase;line-height:1.1}
-.section-link{color:#c5c5c5;font-size:12px;letter-spacing:1px}
-.gallery-row{display:flex;gap:22px;overflow-x:auto;overflow-y:hidden;padding:5px 2px 22px;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#666 #24272c}
-.gallery-row::-webkit-scrollbar{height:7px}
-.gallery-row::-webkit-scrollbar-track{background:#24272c}
-.gallery-row::-webkit-scrollbar-thumb{background:#666;border-radius:10px}
-.gallery-card{flex:0 0 320px;max-width:85vw;background:var(--surface);border:1px solid var(--border);transition:transform .2s}
-.gallery-card:hover{transform:translateY(-4px)}
-.gallery-image{height:220px;background:#30343a;overflow:hidden}
-.gallery-image img{width:100%;height:100%;object-fit:cover;display:block}
-.gallery-info{padding:23px}
-.gallery-category{color:#aeb1b7;font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:9px}
-.gallery-info h3{font-size:22px;margin-bottom:7px}
-.gallery-info p{color:var(--muted);font-size:13px;margin-bottom:13px}
-.gallery-price{color:white;font-size:13px;margin-bottom:17px}
-.gallery-action{display:inline-block;border-bottom:1px solid white;padding-bottom:5px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
-.gallery-status{color:var(--muted);font-size:14px;padding:25px 0}
+.section { padding: 100px 7%; }
 
-.about{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:65px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.about-image{width:100%;height:430px;object-fit:cover;background:#30343a}
-.about-copy h2{margin-bottom:23px}
-.about-copy p{color:var(--muted);font-size:14px;margin-bottom:17px}
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 25px;
+  margin-bottom: 35px;
+}
 
-.contact{text-align:center;padding:100px 20px}
-.contact h2{font-size:clamp(32px,5vw,52px);text-transform:uppercase;margin-bottom:15px}
-.contact p{color:var(--muted);font-size:14px}
-.contact-details{margin-top:28px;display:flex;flex-direction:column;gap:10px}
-.contact-details a{color:#ddd;font-size:14px}
-.contact-details a:hover{text-decoration:underline}
+.section-heading h2, .about-copy h2 {
+  font-size: clamp(32px, 4vw, 48px);
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.section-link {
+  color: #c5c5c5;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.gallery-row {
+  display: flex;
+  gap: 22px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 5px 2px 22px;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #666 #24272c;
+}
+
+.gallery-row::-webkit-scrollbar { height: 7px; }
+.gallery-row::-webkit-scrollbar-track { background: #24272c; }
+.gallery-row::-webkit-scrollbar-thumb {
+  background: #666;
+  border-radius: 10px;
+}
+
+.gallery-card {
+  flex: 0 0 320px;
+  max-width: 85vw;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: transform .2s;
+}
+
+.gallery-card:hover { transform: translateY(-4px); }
+
+.gallery-image {
+  height: 220px;
+  background: #30343a;
+  overflow: hidden;
+}
+
+.gallery-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-info { padding: 23px; }
+
+.gallery-category {
+  color: #aeb1b7;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 9px;
+}
+
+.gallery-info h3 {
+  font-size: 22px;
+  margin-bottom: 7px;
+}
+
+.gallery-info p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 13px;
+}
+
+.gallery-price {
+  color: white;
+  font-size: 13px;
+  margin-bottom: 17px;
+}
+
+.gallery-action {
+  display: inline-block;
+  border-bottom: 1px solid white;
+  padding-bottom: 5px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.gallery-status {
+  color: var(--muted);
+  font-size: 14px;
+  padding: 25px 0;
+}
+
+/* ABOUT */
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 65px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.about-image {
+  width: 100%;
+  height: 430px;
+  object-fit: cover;
+  background: #30343a;
+}
+
+.about-copy h2 { margin-bottom: 23px; }
+
+.about-copy p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 17px;
+}
+
+/* CONTACT */
+
+.contact {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.contact h2 {
+  font-size: clamp(32px, 5vw, 52px);
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.contact p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.contact-details {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-details a {
+  color: #ddd;
+  font-size: 14px;
+}
+
+.contact-details a:hover { text-decoration: underline; }
+
+/* FOOTER AND ADMIN LOGIN */
 
 footer{
   border-top:1px solid var(--border);padding:30px 8%;
   display:flex;justify-content:space-between;align-items:center;
   gap:20px;flex-wrap:wrap;color:var(--muted);font-size:11px;letter-spacing:1px;
 }
-.admin-login{display:inline-block;padding:9px 15px;border:1px solid #777;border-radius:4px;color:white;font-size:10px;letter-spacing:1px}
-.admin-login:hover{background:white;color:#17191c}
 
-.copyright-notice{
-  width:100%;text-align:center;padding:25px 18px;
-  border-top:1px solid var(--border);color:#92969d;
-  font-size:12px;line-height:1.8;
+.admin-login {
+  display: inline-block;
+  padding: 11px 20px;
+  border: 1px solid #888;
+  border-radius: 4px;
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: .2s;
 }
-.copyright-notice strong{color:#ddd;font-size:13px}
-.copyright-notice a{text-decoration:underline;color:#ddd}
 
-#maintenance{
-  min-height:100vh;display:none;flex-direction:column;
-  align-items:center;justify-content:center;text-align:center;
-  padding:35px 22px;background:#17191c;
+.admin-login:hover {
+  background: white;
+  color: #17191c;
+  border-color: white;
 }
-#maintenance img{width:130px;height:130px;object-fit:contain;background:white;border-radius:8px;margin-bottom:30px}
-#maintenance h1{font-size:clamp(30px,6vw,54px);letter-spacing:2px;text-transform:uppercase;margin-bottom:15px}
-#maintenance .maintenance-message{max-width:600px;color:#b7bbc1;font-size:16px;margin-bottom:35px}
-.maintenance-contact{color:#aeb1b7;font-size:13px;line-height:2}
-.maintenance-contact a{text-decoration:underline}
-.maintenance-admin{position:fixed;bottom:15px;right:18px;font-size:10px;color:#777;border:1px solid #444;padding:6px 10px}
-.maintenance-admin:hover{color:white;border-color:white}
 
-@media(max-width:800px){
-  header{min-height:76px;padding:0 5%}
-  .brand img{width:49px;height:49px}
-  .brand-name{font-size:12px}
-  .brand-subtitle{font-size:9px}
-  .menu-button{display:block}
-  nav{display:none;position:absolute;top:76px;left:0;width:100%;padding:25px;background:#202328;flex-direction:column;align-items:flex-start;gap:22px}
-  nav.open{display:flex}
-  .hero{min-height:570px;padding:70px 7%;background-position:center}
-  .section{padding:70px 6%}
-  .section-heading{align-items:flex-start;flex-direction:column}
-  .gallery-card{flex-basis:285px}
-  .gallery-image{height:200px}
-  .about{grid-template-columns:1fr;gap:30px}
-  .about-image{height:300px}
-  footer{flex-direction:column;text-align:center}
+/* MOBILE */
+
+@media (max-width: 800px) {
+  header {
+    height: 76px;
+    padding: 0 5%;
+  }
+
+  .brand img {
+    width: 49px;
+    height: 49px;
+  }
+
+  .brand-name { font-size: 12px; }
+  .brand-subtitle { font-size: 9px; }
+
+  .menu-button {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    background: #202328;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+  }
+
+  nav.open { display: flex; }
+
+  .hero {
+    min-height: 570px;
+    padding: 70px 7%;
+    background-position: center;
+  }
+
+  .section { padding: 70px 6%; }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .gallery-card { flex-basis: 285px; }
+  .gallery-image { height: 200px; }
+
+  .about {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .about-image { height: 300px; }
+
+  footer {
+    flex-direction: column;
+    text-align: center;
+  }
 }
 </style>
 </head>
@@ -229,7 +404,8 @@ footer{
 </main>
 
 <footer>
-  <div>© <span class="current-year"></span> BC Photography Kansas</div>
+  <div>© <span id="year"></span> BC Photography Kansas</div>
+
   <div>EVERY PLAY. EVERY MOMENT. CAPTURED.</div>
   <a href="login.html" class="admin-login">ADMIN LOGIN</a>
 
