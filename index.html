@@ -1,4 +1,5 @@
-   /* © 2026 Brendan Crooks. All Rights Reserved. Unauthorized copying, modification, or redistribution is prohibited. */
+
+<!-- © 2026 Brendan Crooks. All Rights Reserved. Unauthorized copying, modification, or redistribution is prohibited. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,320 +21,535 @@
   --muted:#a8abb1;
   --border:rgba(255,255,255,.12);
 }
+
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--background);color:var(--white);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+body{
+  background:var(--background);
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.6;
+}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer}
 
-header{
-  min-height:88px;padding:12px 7%;display:flex;
-  justify-content:space-between;align-items:center;
-  background:rgba(23,25,28,.97);border-bottom:1px solid var(--border);
-  position:sticky;top:0;z-index:100;
+/* DEVELOPMENT MODE VISIBILITY */
+
+#maintenance {
+  display:none;
 }
+
+body.mode-checking #website,
+body.mode-checking #maintenance {
+  display:none !important;
+}
+
+body.development-mode #website {
+  display:none !important;
+}
+
+body.development-mode #maintenance {
+  display:flex;
+}
+
+/* DEVELOPMENT MODE DESIGN */
+
+#maintenance {
+  min-height:100vh;
+  width:100%;
+  padding:55px 24px 25px;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  position:relative;
+  background:
+    radial-gradient(ellipse at 50% 30%,rgba(255,255,255,.055),transparent 55%),
+    #17191c;
+}
+
+.maintenance-main {
+  width:100%;
+  max-width:680px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  flex:1;
+  padding:30px 0 55px;
+}
+
+.maintenance-logo {
+  width:190px;
+  height:190px;
+  max-width:65vw;
+  object-fit:contain;
+  display:block;
+  background:#fff;
+  border-radius:8px;
+  margin-bottom:38px;
+  box-shadow:0 15px 45px rgba(0,0,0,.3);
+}
+
+.maintenance-eyebrow {
+  color:#aeb1b7;
+  font-size:11px;
+  letter-spacing:5px;
+  text-transform:uppercase;
+  margin-bottom:13px;
+}
+
+.maintenance-main h1 {
+  font-size:clamp(34px,6vw,58px);
+  line-height:1.08;
+  letter-spacing:-1.5px;
+  text-transform:uppercase;
+  margin-bottom:20px;
+}
+
+.maintenance-divider {
+  width:55px;
+  height:2px;
+  background:#fff;
+  margin:0 auto 23px;
+}
+
+.maintenance-message {
+  color:#c4c6ca;
+  font-size:16px;
+  line-height:1.8;
+  max-width:480px;
+}
+
+.maintenance-bottom {
+  width:100%;
+  max-width:900px;
+  border-top:1px solid rgba(255,255,255,.13);
+  padding-top:24px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:13px;
+}
+
+.maintenance-contact {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:10px 25px;
+  color:#c5c7cb;
+  font-size:13px;
+}
+
+.maintenance-contact a:hover {
+  color:#fff;
+  text-decoration:underline;
+}
+
+.maintenance-contact-label {
+  color:#fff;
+  font-weight:700;
+}
+
+.maintenance-admin {
+  display:inline-block;
+  color:#92959b;
+  font-size:10px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  padding:5px 12px;
+  border:1px solid rgba(255,255,255,.17);
+  border-radius:3px;
+  transition:.2s;
+}
+
+.maintenance-admin:hover {
+  color:#fff;
+  border-color:#fff;
+}
+
+.maintenance-copyright {
+  color:#777b82;
+  font-size:10px;
+  line-height:1.7;
+  max-width:700px;
+  text-align:center;
+}
+
+/* NORMAL WEBSITE HEADER */
+
+header{
+  min-height:88px;
+  padding:12px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(23,25,28,.97);
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
 .brand{display:flex;align-items:center;gap:14px}
-.brand img{width:62px;height:62px;object-fit:contain;background:white;border-radius:5px}
+.brand img{
+  width:62px;
+  height:62px;
+  object-fit:contain;
+  background:white;
+  border-radius:5px;
+}
 .brand-name{font-weight:800;letter-spacing:2px;font-size:15px}
 .brand-subtitle{color:var(--muted);font-size:10px;letter-spacing:4px}
+
 nav{display:flex;align-items:center;gap:34px}
-nav a{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#d0d0d0}
+nav a{
+  font-size:12px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:#d0d0d0;
+}
 nav a:hover{color:white}
 .nav-button{border:1px solid white;padding:11px 19px}
 .menu-button{display:none;background:none;color:white;border:0;font-size:26px}
 
+/* HERO */
+
 .hero{
-  min-height:650px;position:relative;display:flex;align-items:center;
+  min-height:650px;
+  position:relative;
+  display:flex;
+  align-items:center;
   padding:90px 10%;
   background:
   linear-gradient(90deg,rgba(12,14,17,.96),rgba(12,14,17,.72) 48%,rgba(12,14,17,.18)),
   url("https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&w=2000&q=85") center 45%/cover;
 }
+
 .hero-content{max-width:720px}
-.eyebrow,.section-label{color:#bfc1c5;font-size:11px;letter-spacing:4px;text-transform:uppercase;margin-bottom:18px}
-.hero h1{font-size:clamp(42px,7vw,82px);line-height:1.04;letter-spacing:-2px;text-transform:uppercase;margin-bottom:25px}
+.eyebrow,.section-label{
+  color:#bfc1c5;
+  font-size:11px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  margin-bottom:18px;
+}
+.hero h1{
+  font-size:clamp(42px,7vw,82px);
+  line-height:1.04;
+  letter-spacing:-2px;
+  text-transform:uppercase;
+  margin-bottom:25px;
+}
 .hero h1 span{color:#bfc1c5}
-.hero-description{color:#d0d0d0;max-width:500px;font-size:16px;margin-bottom:32px}
-.primary-button{display:inline-block;padding:15px 25px;background:white;color:#17191c;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;transition:.2s}
-.primary-button:hover{background:#c9c9c9;transform:translateY(-2px)}
-
-.section { padding: 100px 7%; }
-
-.section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 25px;
-  margin-bottom: 35px;
+.hero-description{
+  color:#d0d0d0;
+  max-width:500px;
+  font-size:16px;
+  margin-bottom:32px;
+}
+.primary-button{
+  display:inline-block;
+  padding:15px 25px;
+  background:white;
+  color:#17191c;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  transition:.2s;
+}
+.primary-button:hover{
+  background:#c9c9c9;
+  transform:translateY(-2px);
 }
 
-.section-heading h2, .about-copy h2 {
-  font-size: clamp(32px, 4vw, 48px);
-  text-transform: uppercase;
-  line-height: 1.1;
+/* GALLERIES */
+
+.section{padding:100px 7%}
+
+.section-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:25px;
+  margin-bottom:35px;
 }
 
-.section-link {
-  color: #c5c5c5;
-  font-size: 12px;
-  letter-spacing: 1px;
+.section-heading h2,.about-copy h2{
+  font-size:clamp(32px,4vw,48px);
+  text-transform:uppercase;
+  line-height:1.1;
 }
 
-.gallery-row {
-  display: flex;
-  gap: 22px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  padding: 5px 2px 22px;
-  scroll-behavior: smooth;
-  scrollbar-width: thin;
-  scrollbar-color: #666 #24272c;
+.section-link{
+  color:#c5c5c5;
+  font-size:12px;
+  letter-spacing:1px;
 }
 
-.gallery-row::-webkit-scrollbar { height: 7px; }
-.gallery-row::-webkit-scrollbar-track { background: #24272c; }
-.gallery-row::-webkit-scrollbar-thumb {
-  background: #666;
-  border-radius: 10px;
+.gallery-row{
+  display:flex;
+  gap:22px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:5px 2px 22px;
+  scroll-behavior:smooth;
+  scrollbar-width:thin;
+  scrollbar-color:#666 #24272c;
 }
 
-.gallery-card {
-  flex: 0 0 320px;
-  max-width: 85vw;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  transition: transform .2s;
+.gallery-row::-webkit-scrollbar{height:7px}
+.gallery-row::-webkit-scrollbar-track{background:#24272c}
+.gallery-row::-webkit-scrollbar-thumb{
+  background:#666;
+  border-radius:10px;
 }
 
-.gallery-card:hover { transform: translateY(-4px); }
-
-.gallery-image {
-  height: 220px;
-  background: #30343a;
-  overflow: hidden;
+.gallery-card{
+  flex:0 0 320px;
+  max-width:85vw;
+  background:var(--surface);
+  border:1px solid var(--border);
+  transition:transform .2s;
 }
 
-.gallery-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+.gallery-card:hover{transform:translateY(-4px)}
+
+.gallery-image{
+  height:220px;
+  background:#30343a;
+  overflow:hidden;
 }
 
-.gallery-info { padding: 23px; }
-
-.gallery-category {
-  color: #aeb1b7;
-  font-size: 10px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 9px;
+.gallery-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
 }
 
-.gallery-info h3 {
-  font-size: 22px;
-  margin-bottom: 7px;
+.gallery-info{padding:23px}
+
+.gallery-category{
+  color:#aeb1b7;
+  font-size:10px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:9px;
 }
 
-.gallery-info p {
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 13px;
+.gallery-info h3{font-size:22px;margin-bottom:7px}
+.gallery-info p{color:var(--muted);font-size:13px;margin-bottom:13px}
+.gallery-price{color:white;font-size:13px;margin-bottom:17px}
+
+.gallery-action{
+  display:inline-block;
+  border-bottom:1px solid white;
+  padding-bottom:5px;
+  font-size:11px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
 }
 
-.gallery-price {
-  color: white;
-  font-size: 13px;
-  margin-bottom: 17px;
-}
-
-.gallery-action {
-  display: inline-block;
-  border-bottom: 1px solid white;
-  padding-bottom: 5px;
-  font-size: 11px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-}
-
-.gallery-status {
-  color: var(--muted);
-  font-size: 14px;
-  padding: 25px 0;
-}
+.gallery-status{color:var(--muted);font-size:14px;padding:25px 0}
 
 /* ABOUT */
 
-.about {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 65px;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+.about{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:65px;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
 }
 
-.about-image {
-  width: 100%;
-  height: 430px;
-  object-fit: cover;
-  background: #30343a;
+.about-image{
+  width:100%;
+  height:430px;
+  object-fit:cover;
+  background:#30343a;
 }
 
-.about-copy h2 { margin-bottom: 23px; }
-
-.about-copy p {
-  color: var(--muted);
-  font-size: 14px;
-  margin-bottom: 17px;
-}
+.about-copy h2{margin-bottom:23px}
+.about-copy p{color:var(--muted);font-size:14px;margin-bottom:17px}
 
 /* CONTACT */
 
-.contact {
-  text-align: center;
-  padding: 100px 20px;
+.contact{
+  text-align:center;
+  padding:100px 20px;
 }
 
-.contact h2 {
-  font-size: clamp(32px, 5vw, 52px);
-  text-transform: uppercase;
-  margin-bottom: 15px;
+.contact h2{
+  font-size:clamp(32px,5vw,52px);
+  text-transform:uppercase;
+  margin-bottom:15px;
 }
 
-.contact p {
-  color: var(--muted);
-  font-size: 14px;
+.contact p{color:var(--muted);font-size:14px}
+
+.contact-details{
+  margin-top:28px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
 }
 
-.contact-details {
-  margin-top: 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
+.contact-details a{color:#ddd;font-size:14px}
+.contact-details a:hover{text-decoration:underline}
 
-.contact-details a {
-  color: #ddd;
-  font-size: 14px;
-}
-
-.contact-details a:hover { text-decoration: underline; }
-
-/* FOOTER AND ADMIN LOGIN */
+/* FOOTER */
 
 footer{
-  border-top:1px solid var(--border);padding:30px 8%;
-  display:flex;justify-content:space-between;align-items:center;
-  gap:20px;flex-wrap:wrap;color:var(--muted);font-size:11px;letter-spacing:1px;
+  border-top:1px solid var(--border);
+  padding:30px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:1px;
 }
 
-.admin-login {
-  display: inline-block;
-  padding: 11px 20px;
-  border: 1px solid #888;
-  border-radius: 4px;
-  color: white;
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  transition: .2s;
+.admin-login{
+  display:inline-block;
+  padding:11px 20px;
+  border:1px solid #888;
+  border-radius:4px;
+  color:white;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  transition:.2s;
 }
 
-.admin-login:hover {
-  background: white;
-  color: #17191c;
-  border-color: white;
+.admin-login:hover{
+  background:white;
+  color:#17191c;
+  border-color:white;
+}
+
+.copyright-notice{
+  width:100%;
+  text-align:center;
+  line-height:1.8;
+  color:#858990;
+  font-size:10px;
+  letter-spacing:0;
+  padding-top:15px;
+  border-top:1px solid var(--border);
 }
 
 /* MOBILE */
 
-@media (max-width: 800px) {
-  header {
-    height: 76px;
-    padding: 0 5%;
+@media(max-width:800px){
+  header{height:76px;padding:0 5%}
+  .brand img{width:49px;height:49px}
+  .brand-name{font-size:12px}
+  .brand-subtitle{font-size:9px}
+
+  .menu-button{display:block}
+
+  nav{
+    display:none;
+    position:absolute;
+    top:76px;
+    left:0;
+    width:100%;
+    padding:25px;
+    background:#202328;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:22px;
   }
 
-  .brand img {
-    width: 49px;
-    height: 49px;
+  nav.open{display:flex}
+
+  .hero{
+    min-height:570px;
+    padding:70px 7%;
+    background-position:center;
   }
 
-  .brand-name { font-size: 12px; }
-  .brand-subtitle { font-size: 9px; }
+  .section{padding:70px 6%}
 
-  .menu-button {
-    display: block;
+  .section-heading{
+    align-items:flex-start;
+    flex-direction:column;
   }
 
-  nav {
-    display: none;
-    position: absolute;
-    top: 76px;
-    left: 0;
-    width: 100%;
-    padding: 25px;
-    background: #202328;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 22px;
+  .gallery-card{flex-basis:285px}
+  .gallery-image{height:200px}
+
+  .about{grid-template-columns:1fr;gap:30px}
+  .about-image{height:300px}
+
+  footer{
+    flex-direction:column;
+    text-align:center;
   }
 
-  nav.open { display: flex; }
-
-  .hero {
-    min-height: 570px;
-    padding: 70px 7%;
-    background-position: center;
+  #maintenance{padding:35px 20px 20px}
+  .maintenance-main{padding:20px 0 35px}
+  .maintenance-logo{
+    width:145px;
+    height:145px;
+    margin-bottom:28px;
   }
-
-  .section { padding: 70px 6%; }
-
-  .section-heading {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .gallery-card { flex-basis: 285px; }
-  .gallery-image { height: 200px; }
-
-  .about {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-
-  .about-image { height: 300px; }
-
-  footer {
-    flex-direction: column;
-    text-align: center;
+  .maintenance-main h1{font-size:36px}
+  .maintenance-message{font-size:14px}
+  .maintenance-contact{
+    flex-direction:column;
+    gap:7px;
   }
 }
 </style>
 </head>
 
-<body>
+<body class="mode-checking">
+
+<!-- MAINTENANCE SCREEN: HIDDEN UNLESS DEVELOPMENT MODE IS ENABLED -->
 
 <div id="maintenance">
-  <img src="assets/logo.png" alt="BC Photography logo">
-  <h1>Under Development</h1>
-  <p class="maintenance-message">
-    We're currently making improvements to the BC Photography website.
-    Please check back soon.
-  </p>
-  <div class="maintenance-contact">
-    <div>Questions? Contact BC Photography</div>
-    <div><a href="mailto:bc.photography.kansas@gmail.com">bc.photography.kansas@gmail.com</a></div>
-    <div><a href="tel:+15073291839">(507) 329-1839</a></div>
-  </div>
-  <a class="maintenance-admin" href="login.html">Admin Login</a>
-  <div class="copyright-notice">
-    <strong>© <span class="current-year"></span> BC Photography Kansas. All Rights Reserved.</strong>
-    <div>All photographs, images, and website content are the property of BC Photography unless otherwise stated.</div>
-    <div>Unauthorized reproduction, redistribution, editing, or commercial use is prohibited without prior written permission.</div>
+  <main class="maintenance-main">
+    <img class="maintenance-logo" src="assets/logo.png" alt="BC Photography logo">
+
+    <div class="maintenance-eyebrow">BC Photography Kansas</div>
+
+    <h1>Under Development</h1>
+
+    <div class="maintenance-divider"></div>
+
+    <p class="maintenance-message">
+      We're currently making improvements to the BC Photography website.
+      Please check back soon.
+    </p>
+  </main>
+
+  <div class="maintenance-bottom">
+    <div class="maintenance-contact">
+      <span class="maintenance-contact-label">Questions? Contact BC Photography</span>
+      <a href="mailto:bc.photography.kansas@gmail.com">bc.photography.kansas@gmail.com</a>
+      <a href="tel:+15073291839">(507) 329-1839</a>
+    </div>
+
+    <a class="maintenance-admin" href="login.html">Admin Login</a>
+
+    <div class="maintenance-copyright">
+      <strong>© <span class="current-year"></span> BC Photography Kansas. All Rights Reserved.</strong>
+      <div>All photographs, images, and website content are the property of BC Photography unless otherwise stated.</div>
+      <div>Unauthorized reproduction, redistribution, editing, or commercial use is prohibited without prior written permission.</div>
+    </div>
   </div>
 </div>
+
+<!-- NORMAL WEBSITE -->
 
 <div id="website">
 
@@ -374,6 +590,7 @@ footer{
       </div>
       <p class="section-link">Scroll to explore →</p>
     </div>
+
     <div class="gallery-row" id="galleryRow">
       <p class="gallery-status">Loading galleries...</p>
     </div>
@@ -383,6 +600,7 @@ footer{
     <img class="about-image" id="aboutImage"
       src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1100&q=85"
       alt="Sports photography">
+
     <div class="about-copy">
       <div class="section-label">Behind the camera</div>
       <h2>More than just a photograph.</h2>
@@ -396,6 +614,7 @@ footer{
     <div class="section-label">Get in touch</div>
     <h2>Looking for your photos?</h2>
     <p>Check out the available event galleries above.</p>
+
     <div class="contact-details">
       <a href="mailto:bc.photography.kansas@gmail.com">bc.photography.kansas@gmail.com</a>
       <a href="tel:+15073291839">(507) 329-1839</a>
@@ -405,7 +624,6 @@ footer{
 
 <footer>
   <div>© <span id="year"></span> BC Photography Kansas</div>
-
   <div>EVERY PLAY. EVERY MOMENT. CAPTURED.</div>
   <a href="login.html" class="admin-login">ADMIN LOGIN</a>
 
@@ -416,6 +634,7 @@ footer{
     <div>For licensing or permission: <a href="mailto:bc.photography.kansas@gmail.com">bc.photography.kansas@gmail.com</a></div>
   </div>
 </footer>
+
 </div>
 
 <script>
@@ -426,9 +645,15 @@ const db = window.supabase.createClient(
   window.SUPABASE_PUBLISHABLE_KEY
 );
 
+/* COPYRIGHT YEARS */
+
 document.querySelectorAll(".current-year").forEach(el => {
   el.textContent = new Date().getFullYear();
 });
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* MOBILE NAVIGATION */
 
 const menuButton = document.getElementById("menuButton");
 const navigation = document.getElementById("navigation");
@@ -442,6 +667,7 @@ navigation.querySelectorAll("a").forEach(link => {
 });
 
 /* DEVELOPMENT MODE */
+
 async function checkDevelopmentMode() {
   try {
     const { data, error } = await db
@@ -455,16 +681,19 @@ async function checkDevelopmentMode() {
     const enabled = data?.setting_value === true;
 
     if (enabled) {
-      document.getElementById("website").style.display = "none";
-      document.getElementById("maintenance").style.display = "flex";
-      document.title = "Under Development | BC Photography";
+      document.body.classList.add("development-mode");
+      document.title = "Under Development | BC Photography Kansas";
     }
+
   } catch (error) {
     console.error("Development mode check failed:", error);
+  } finally {
+    document.body.classList.remove("mode-checking");
   }
 }
 
 /* LOAD SAVED WEBSITE IMAGES */
+
 async function loadWebsiteImages() {
   try {
     const { data, error } = await db
@@ -475,7 +704,9 @@ async function loadWebsiteImages() {
     if (error) throw error;
 
     const saved = {};
-    (data || []).forEach(item => saved[item.image_key] = item.image_url);
+    (data || []).forEach(item => {
+      saved[item.image_key] = item.image_url;
+    });
 
     if (saved.homepage_hero) {
       document.querySelector(".hero").style.backgroundImage =
@@ -485,12 +716,14 @@ async function loadWebsiteImages() {
     if (saved.about_image) {
       document.getElementById("aboutImage").src = saved.about_image;
     }
+
   } catch (error) {
     console.error("Website image loading failed:", error);
   }
 }
 
 /* LOAD PUBLIC GALLERIES ONLY */
+
 async function loadHomepageGalleries() {
   const row = document.getElementById("galleryRow");
 
@@ -553,7 +786,9 @@ async function loadHomepageGalleries() {
 
       const price = document.createElement("div");
       price.className = "gallery-price";
+
       const cents = Number(gallery.price_cents || 0);
+
       price.textContent = cents > 0
         ? `Gallery price: $${(cents / 100).toFixed(2)}`
         : "View gallery";
@@ -568,6 +803,7 @@ async function loadHomepageGalleries() {
       if (gallery.event_date) {
         const date = document.createElement("p");
         const parsed = new Date(gallery.event_date + "T12:00:00");
+
         if (!Number.isNaN(parsed.getTime())) {
           date.textContent = parsed.toLocaleDateString();
           info.appendChild(date);
@@ -578,16 +814,19 @@ async function loadHomepageGalleries() {
       card.append(imageWrap, info);
       row.appendChild(card);
     }
+
   } catch (error) {
     console.error("Gallery loading failed:", error);
     row.innerHTML = '<p class="gallery-status">Galleries could not load right now. Please refresh the page.</p>';
   }
 }
 
+/* INITIALIZE */
+
 async function initializeHomepage() {
   await checkDevelopmentMode();
 
-  if (document.getElementById("maintenance").style.display === "flex") {
+  if (document.body.classList.contains("development-mode")) {
     return;
   }
 
@@ -599,5 +838,6 @@ async function initializeHomepage() {
 
 initializeHomepage();
 </script>
+
 </body>
 </html>
