@@ -5,9 +5,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>BC Photography | Admin Dashboard</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#17191c;color:#fff;font-family:Arial,sans-serif}
@@ -35,7 +37,6 @@ button:disabled{opacity:.5;cursor:wait}
 .status{color:#aaa;font-size:13px;margin:6px 0}
 .good{color:#9be3a5}
 .bad{color:#ff9b9b}
-#message{margin-top:12px;min-height:20px}
 .setting-row{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .toggle{width:22px;height:22px;accent-color:#fff}
 .small{font-size:12px;color:#aaa}
@@ -44,6 +45,7 @@ button:disabled{opacity:.5;cursor:wait}
 .order-card{background:#191b1f;border:1px solid #41454c;border-radius:7px;padding:16px;margin:12px 0}
 .order-card p{margin:6px 0;color:#ccc;font-size:13px}
 .copyright{border-top:1px solid #555;padding:20px;margin-top:35px;text-align:center;color:#bbb;font-size:12px}
+[hidden]{display:none!important}
 @media(max-width:650px){
  main{padding:12px}
  header{padding:12px 5%}
@@ -53,6 +55,7 @@ button:disabled{opacity:.5;cursor:wait}
 }
 </style>
 </head>
+
 <body>
 <header>
   <img src="assets/logo.png" alt="BC Photography Kansas">
@@ -70,6 +73,7 @@ button:disabled{opacity:.5;cursor:wait}
     <button class="tab" data-tab="images">Website Images</button>
   </div>
 
+  <!-- SETTINGS -->
   <section class="tab-panel active" id="settings">
     <div class="panel">
       <h2>Website Development Mode</h2>
@@ -95,27 +99,28 @@ button:disabled{opacity:.5;cursor:wait}
         reproduction, screenshots, reposting, redistribution, modification,
         or commercial use without written permission is prohibited.
       </p>
-      <p class="small">© BC Photography Kansas. All Rights Reserved.</p>
+      <p class="small">© 2026 BC Photography Kansas. All Rights Reserved.</p>
     </div>
   </section>
 
+  <!-- GALLERIES -->
   <section class="tab-panel" id="galleries">
     <div class="panel">
       <h2>Create Gallery</h2>
       <form id="galleryForm">
-        <label>Gallery title</label>
+        <label for="galleryTitle">Gallery title</label>
         <input id="galleryTitle" maxlength="150" required>
 
-        <label>Description</label>
+        <label for="galleryDescription">Description</label>
         <textarea id="galleryDescription" maxlength="2000"></textarea>
 
-        <label>Event date</label>
+        <label for="eventDate">Event date</label>
         <input id="eventDate" type="date">
 
-        <label>Gallery visibility</label>
+        <label for="galleryPrivacy">Gallery visibility</label>
         <select id="galleryPrivacy">
           <option value="public">Public — displayed on the website</option>
-          <option value="private">Private — link access only</option>
+          <option value="private">Private — unlisted direct-download gallery</option>
         </select>
 
         <button type="submit" id="createGalleryButton">CREATE GALLERY</button>
@@ -125,17 +130,29 @@ button:disabled{opacity:.5;cursor:wait}
 
     <div class="panel">
       <h2>Bulk Photo Upload</h2>
-      <p class="muted">Select multiple photos together. Uploads work for both public and private galleries.</p>
+      <p class="muted">Upload multiple photographs into any gallery.</p>
+
       <form id="photoForm">
-        <label>Select gallery</label>
+        <label for="gallerySelect">Select gallery</label>
         <select id="gallerySelect" required></select>
 
-        <label>Select photographs</label>
-        <input id="photoFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple required>
+        <div id="priceField">
+          <label for="photoPrice">Price per photo ($)</label>
+          <input id="photoPrice" type="number" min="0" max="9999.99" step="0.01" value="5.00">
+          <p class="small">This price is applied to every photograph in this upload batch.</p>
+        </div>
 
+        <div id="privateUploadNotice" class="small" hidden>
+          Private gallery photographs are free direct downloads. No order form or per-photo price is used.
+        </div>
+
+        <label for="photoFiles">Select photographs</label>
+        <input id="photoFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple required>
         <p class="small">JPEG, PNG or WebP. Maximum 20 MB per image.</p>
+
         <button type="submit" id="uploadButton">UPLOAD PHOTOGRAPHS</button>
       </form>
+
       <p id="uploadMessage" role="status"></p>
     </div>
 
@@ -145,6 +162,7 @@ button:disabled{opacity:.5;cursor:wait}
     </div>
   </section>
 
+  <!-- ORDERS -->
   <section class="tab-panel" id="orders">
     <div class="panel">
       <h2>Customer Orders</h2>
@@ -154,18 +172,20 @@ button:disabled{opacity:.5;cursor:wait}
     </div>
   </section>
 
+  <!-- WEBSITE IMAGES -->
   <section class="tab-panel" id="images">
     <div class="panel">
       <h2>Website Images</h2>
       <p class="muted">Update the homepage hero and About image.</p>
+
       <form id="imageForm">
-        <label>Image location</label>
+        <label for="imageKey">Image location</label>
         <select id="imageKey">
           <option value="homepage_hero">Homepage Hero</option>
           <option value="about_image">About Image</option>
         </select>
 
-        <label>Choose replacement image</label>
+        <label for="websiteImage">Choose replacement image</label>
         <input id="websiteImage" type="file" accept="image/jpeg,image/png,image/webp" required>
 
         <button type="submit" id="imageButton">UPDATE WEBSITE IMAGE</button>
@@ -175,7 +195,7 @@ button:disabled{opacity:.5;cursor:wait}
   </section>
 
   <div class="copyright">
-    © BC Photography Kansas — All Rights Reserved.<br>
+    © 2026 BC Photography Kansas — All Rights Reserved.<br>
     Unauthorized use of photographs is prohibited.<br>
     bc.photography.kansas@gmail.com · (507) 329-1839
   </div>
@@ -184,15 +204,15 @@ button:disabled{opacity:.5;cursor:wait}
 <script>
 "use strict";
 
-const db = window.supabase.createClient(
+const db=window.supabase.createClient(
   window.SUPABASE_URL,
   window.SUPABASE_PUBLISHABLE_KEY
 );
 
-let currentUser = null;
-let galleryCache = [];
+let currentUser=null;
+let galleryCache=[];
 
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
 
 function message(id,text,error=false){
   const el=$(id);
@@ -202,27 +222,15 @@ function message(id,text,error=false){
 
 function make(tag,text,className){
   const el=document.createElement(tag);
-  if(text!==undefined) el.textContent=text;
-  if(className) el.className=className;
+  if(text!==undefined)el.textContent=text;
+  if(className)el.className=className;
   return el;
 }
 
-function galleryLink(galleryId){
+function galleryLink(id){
   const url=new URL("gallery.html",location.href);
-  url.searchParams.set("id",galleryId);
+  url.searchParams.set("id",id);
   return url.href;
-}
-
-async function copyGalleryLink(link,button,field){
-  try{
-    await navigator.clipboard.writeText(link);
-    button.textContent="COPIED";
-  }catch(error){
-    field.focus();
-    field.select();
-    const copied=document.execCommand("copy");
-    button.textContent=copied?"COPIED":"SELECT LINK";
-  }
 }
 
 async function requireAdmin(){
@@ -249,7 +257,7 @@ async function requireAdmin(){
   return true;
 }
 
-/* TABS */
+/* NAVIGATION */
 
 document.querySelectorAll(".tab").forEach(button=>{
   button.addEventListener("click",()=>{
@@ -313,7 +321,19 @@ $("devToggle").addEventListener("change",async()=>{
   toggle.disabled=false;
 });
 
-/* GALLERIES */
+/* UPLOAD PRICE VISIBILITY */
+
+function updateUploadPriceVisibility(){
+  const gallery=galleryCache.find(g=>g.id===$("gallerySelect").value);
+  const isPrivate=!!gallery?.is_private;
+
+  $("priceField").hidden=isPrivate;
+  $("privateUploadNotice").hidden=!isPrivate;
+}
+
+$("gallerySelect").addEventListener("change",updateUploadPriceVisibility);
+
+/* GALLERY MANAGEMENT */
 
 async function loadGalleries(){
   const {data,error}=await db.from("galleries")
@@ -327,10 +347,14 @@ async function loadGalleries(){
 
   galleryCache=data||[];
 
-  /* BOTH PUBLIC AND PRIVATE GALLERIES ARE AVAILABLE FOR UPLOAD */
   const select=$("gallerySelect");
-  select.replaceChildren(make("option","Choose a gallery"));
-  select.options[0].value="";
+  const previousValue=select.value;
+
+  select.replaceChildren();
+
+  const placeholder=make("option","Choose a gallery");
+  placeholder.value="";
+  select.appendChild(placeholder);
 
   galleryCache.forEach(g=>{
     const option=make(
@@ -340,6 +364,12 @@ async function loadGalleries(){
     option.value=g.id;
     select.appendChild(option);
   });
+
+  if(galleryCache.some(g=>g.id===previousValue)){
+    select.value=previousValue;
+  }
+
+  updateUploadPriceVisibility();
 
   const list=$("galleryList");
   list.replaceChildren();
@@ -353,10 +383,9 @@ async function loadGalleries(){
     const item=make("div",undefined,"item");
 
     item.appendChild(make("strong",g.title));
-
     item.appendChild(make(
       "p",
-      `${g.is_private?"PRIVATE — LINK ACCESS":"PUBLIC"} · ${g.is_published?"PUBLISHED":"UNPUBLISHED"}`,
+      `${g.is_private?"PRIVATE":"PUBLIC"} · ${g.is_published?"PUBLISHED":"UNPUBLISHED"}`,
       "status"
     ));
 
@@ -389,11 +418,9 @@ async function loadGalleries(){
     );
 
     privacy.addEventListener("click",async()=>{
-      if(!g.is_private && !confirm(
-        "Make this gallery private? It will disappear from the public gallery listing. Anyone with its link can still access it."
-      )){
-        return;
-      }
+      if(!g.is_private&&!confirm(
+        "Make this gallery unlisted? It will disappear from the homepage. Anyone with its link can still view and download the photos."
+      ))return;
 
       privacy.disabled=true;
 
@@ -412,21 +439,26 @@ async function loadGalleries(){
 
     item.append(toggle,privacy);
 
-    /* GENERATE A SHAREABLE LINK FOR EVERY PUBLISHED GALLERY */
     if(g.is_published){
       const link=galleryLink(g.id);
-
       const line=make("div",undefined,"copyline");
+
       const field=make("input");
-      field.type="text";
       field.value=link;
       field.readOnly=true;
       field.setAttribute("aria-label","Gallery share link");
 
       const copy=make("button","COPY LINK","secondary");
 
-      copy.addEventListener("click",()=>{
-        copyGalleryLink(link,copy,field);
+      copy.addEventListener("click",async()=>{
+        try{
+          await navigator.clipboard.writeText(link);
+          copy.textContent="COPIED";
+        }catch{
+          field.select();
+          const copied=document.execCommand("copy");
+          copy.textContent=copied?"COPIED":"SELECT LINK";
+        }
       });
 
       line.append(field,copy);
@@ -435,7 +467,7 @@ async function loadGalleries(){
       if(g.is_private){
         item.appendChild(make(
           "p",
-          "UNLISTED LINK: This gallery is hidden from the public gallery listing. Anyone who has this URL can view it.",
+          "UNLISTED LINK — anyone with this URL can view and download the gallery photos directly.",
           "small"
         ));
       }
@@ -461,53 +493,31 @@ $("galleryForm").addEventListener("submit",async event=>{
 
   const isPrivate=$("galleryPrivacy").value==="private";
 
-  const {data,error}=await db.from("galleries").insert({
+  const {error}=await db.from("galleries").insert({
     title:$("galleryTitle").value.trim(),
     description:$("galleryDescription").value.trim(),
     event_date:$("eventDate").value||null,
     is_published:true,
     is_private:isPrivate
-  }).select("id").single();
+  });
 
   if(error){
     message("galleryMessage","Gallery creation failed: "+error.message,true);
   }else{
     event.target.reset();
-
-    const link=galleryLink(data.id);
-
     message(
       "galleryMessage",
       isPrivate
-        ?"Private gallery created. Its share link is available below."
+        ?"Private gallery created. Its share link is now available below."
         :"Public gallery created successfully."
     );
-
     await loadGalleries();
-
-    if(isPrivate){
-      const notice=make("div");
-      notice.appendChild(make("p","Your new private gallery link:"));
-      const line=make("div",undefined,"copyline");
-      const field=make("input");
-      field.value=link;
-      field.readOnly=true;
-
-      const copy=make("button","COPY LINK","secondary");
-      copy.addEventListener("click",()=>{
-        copyGalleryLink(link,copy,field);
-      });
-
-      line.append(field,copy);
-      notice.appendChild(line);
-      $("galleryMessage").appendChild(notice);
-    }
   }
 
   button.disabled=false;
 });
 
-/* BULK PHOTO UPLOAD — PUBLIC AND PRIVATE GALLERIES */
+/* BULK UPLOAD */
 
 $("photoForm").addEventListener("submit",async event=>{
   event.preventDefault();
@@ -520,6 +530,29 @@ $("photoForm").addEventListener("submit",async event=>{
   if(!gallery||!files.length){
     message("uploadMessage","Choose a gallery and at least one image.",true);
     return;
+  }
+
+  let priceCents=0;
+
+  if(!gallery.is_private){
+    const priceText=$("photoPrice").value;
+    const priceNumber=Number(priceText);
+
+    if(
+      priceText.trim()===""||
+      !Number.isFinite(priceNumber)||
+      priceNumber<0||
+      priceNumber>9999.99
+    ){
+      message(
+        "uploadMessage",
+        "Enter a valid price per photo between $0.00 and $9,999.99.",
+        true
+      );
+      return;
+    }
+
+    priceCents=Math.round(priceNumber*100);
   }
 
   const allowed=["image/jpeg","image/png","image/webp"];
@@ -536,6 +569,8 @@ $("photoForm").addEventListener("submit",async event=>{
   }
 
   button.disabled=true;
+  button.textContent="UPLOADING...";
+
   let completed=0;
   const failures=[];
 
@@ -564,7 +599,7 @@ $("photoForm").addEventListener("submit",async event=>{
       filename:file.name,
       preview_url:urlData.publicUrl,
       storage_path:null,
-      price_cents:Number(gallery.price_cents)||0,
+      price_cents:priceCents,
       is_published:true
     });
 
@@ -576,20 +611,26 @@ $("photoForm").addEventListener("submit",async event=>{
     }
   }
 
+  const priceMessage=gallery.is_private
+    ?" Private gallery photos are available for direct download."
+    :` Price per photo: $${(priceCents/100).toFixed(2)}.`;
+
   message(
     "uploadMessage",
     `${completed} of ${files.length} photographs uploaded.`+
-    (failures.length
-      ?" Some uploads failed: "+failures.join(" | ")
-      :""),
+    priceMessage+
+    (failures.length?" Upload errors: "+failures.join(" | "):""),
     failures.length>0
   );
 
-  if(completed){
+  if(completed>0){
     $("photoFiles").value="";
   }
 
   button.disabled=false;
+  button.textContent="UPLOAD PHOTOGRAPHS";
+
+  await loadGalleries();
 });
 
 /* CUSTOMER ORDERS */
@@ -599,7 +640,7 @@ async function loadOrders(){
   list.textContent="Loading orders...";
 
   const {data:orders,error}=await db.from("orders")
-    .select("*,galleries(title),order_items(id,photo_id,photos(filename,preview_url))")
+    .select("*,galleries(title),order_items(id,photo_id,price_cents,photos(filename,preview_url))")
     .order("created_at",{ascending:false});
 
   if(error){
@@ -628,9 +669,11 @@ async function loadOrders(){
     const photos=make("div");
 
     (order.order_items||[]).forEach(item=>{
+      const price=Number(item.price_cents||0);
+
       photos.appendChild(make(
         "p",
-        item.photos?.filename||item.photo_id||"Selected photo"
+        `${item.photos?.filename||item.photo_id||"Selected photo"} — $${(price/100).toFixed(2)}`
       ));
     });
 
@@ -702,6 +745,7 @@ $("imageForm").addEventListener("submit",async event=>{
   }
 
   button.disabled=true;
+  button.textContent="UPDATING...";
 
   const path=`website/${key}-${crypto.randomUUID()}.${file.name.split(".").pop().toLowerCase()}`;
 
@@ -712,6 +756,7 @@ $("imageForm").addEventListener("submit",async event=>{
   if(uploadError){
     message("imageMessage",uploadError.message,true);
     button.disabled=false;
+    button.textContent="UPDATE WEBSITE IMAGE";
     return;
   }
 
@@ -733,6 +778,7 @@ $("imageForm").addEventListener("submit",async event=>{
   }
 
   button.disabled=false;
+  button.textContent="UPDATE WEBSITE IMAGE";
 });
 
 /* INITIALIZE */
