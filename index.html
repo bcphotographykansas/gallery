@@ -1,12 +1,10 @@
-
-<!-- © 2026 Brendan Crooks. All Rights Reserved. Unauthorized copying, modification, or redistribution is prohibited. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#17191c">
-<meta name="description" content="BC Photography Kansas — Every Play. Every Moment. Captured.">
+<meta name="description" content="BC Photography Kansas — More Than a Photo. A Story.">
 <meta name="robots" content="index, follow">
 <title>BC Photography Kansas | Sports Photography</title>
 
@@ -21,233 +19,131 @@
   --muted:#a8abb1;
   --border:rgba(255,255,255,.12);
 }
-
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:var(--background);color:var(--white);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer}
 
-/* DEVELOPMENT MODE — HIDDEN UNLESS ENABLED */
-
-#maintenance {
-  display:none;
-  min-height:100vh;
-  width:100%;
-  padding:55px 24px 30px;
-  background:#17191c;
-  color:#fff;
-  text-align:center;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
+#maintenance{
+  display:none;min-height:100vh;width:100%;padding:55px 24px 30px;
+  background:#17191c;color:#fff;text-align:center;
+  flex-direction:column;align-items:center;justify-content:center;
 }
-
-#maintenance .maintenance-logo {
-  display:block;
-  width:170px;
-  height:170px;
-  object-fit:contain;
-  background:#fff;
-  border-radius:8px;
-  margin-bottom:32px;
+#maintenance .maintenance-logo{
+  display:block;width:170px;height:170px;object-fit:contain;
+  background:#fff;border-radius:8px;margin-bottom:32px;
 }
-
-#maintenance h1 {
-  font-size:clamp(32px,6vw,54px);
-  line-height:1.15;
-  letter-spacing:1px;
-  text-transform:uppercase;
-  margin-bottom:15px;
+#maintenance h1{
+  font-size:clamp(32px,6vw,54px);line-height:1.15;
+  letter-spacing:1px;text-transform:uppercase;margin-bottom:15px;
 }
-
-#maintenance .maintenance-message {
-  max-width:520px;
-  color:#bfc1c5;
-  font-size:16px;
-  margin-bottom:25px;
+#maintenance .maintenance-message{
+  max-width:520px;color:#bfc1c5;font-size:16px;margin-bottom:25px;
 }
-
-.maintenance-contact {
-  display:flex;
-  flex-direction:column;
-  gap:5px;
-  margin-bottom:25px;
-  font-size:14px;
-  color:#ccc;
+.maintenance-contact{
+  display:flex;flex-direction:column;gap:5px;margin-bottom:25px;
+  font-size:14px;color:#ccc;
 }
-
-.maintenance-contact a:hover {
-  color:#fff;
-  text-decoration:underline;
+.maintenance-contact a:hover{color:#fff;text-decoration:underline}
+.maintenance-admin{
+  display:inline-block;padding:8px 15px;border:1px solid #777;
+  border-radius:4px;color:#aaa;font-size:10px;letter-spacing:1.5px;
+  text-transform:uppercase;transition:.2s;
 }
-
-.maintenance-admin {
-  display:inline-block;
-  padding:8px 15px;
-  border:1px solid #777;
-  border-radius:4px;
-  color:#aaa;
-  font-size:10px;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
-  transition:.2s;
+.maintenance-admin:hover{color:#17191c;background:#fff;border-color:#fff}
+.copyright-notice{
+  width:100%;max-width:650px;border-top:1px solid rgba(255,255,255,.12);
+  padding-top:17px;margin-top:55px;color:#858990;font-size:11px;
+  line-height:1.8;letter-spacing:.2px;
 }
-
-.maintenance-admin:hover {
-  color:#17191c;
-  background:#fff;
-  border-color:#fff;
-}
-
-.copyright-notice {
-  width:100%;
-  max-width:650px;
-  border-top:1px solid rgba(255,255,255,.12);
-  padding-top:17px;
-  margin-top:55px;
-  color:#858990;
-  font-size:11px;
-  line-height:1.8;
-  letter-spacing:.2px;
-}
-
-.copyright-notice strong {
-  display:block;
-  color:#aaa;
-  margin-bottom:4px;
-}
-
-/* HEADER */
+.copyright-notice strong{display:block;color:#aaa;margin-bottom:4px}
 
 header{
-  min-height:88px;
-  padding:12px 7%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  background:rgba(23,25,28,.97);
-  border-bottom:1px solid var(--border);
-  position:sticky;
-  top:0;
-  z-index:100;
+  min-height:88px;padding:12px 7%;display:flex;justify-content:space-between;
+  align-items:center;background:rgba(23,25,28,.97);
+  border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;
 }
-
 .brand{display:flex;align-items:center;gap:14px}
 .brand img{width:62px;height:62px;object-fit:contain;background:white;border-radius:5px}
 .brand-name{font-weight:800;letter-spacing:2px;font-size:15px}
 .brand-subtitle{color:var(--muted);font-size:10px;letter-spacing:4px}
-
 nav{display:flex;align-items:center;gap:34px}
 nav a{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#d0d0d0}
 nav a:hover{color:white}
 .nav-button{border:1px solid white;padding:11px 19px}
 .menu-button{display:none;background:none;color:white;border:0;font-size:26px}
 
-/* HERO */
-
 .hero{
-  min-height:650px;
-  position:relative;
-  display:flex;
-  align-items:center;
+  min-height:650px;position:relative;display:flex;align-items:center;
   padding:90px 10%;
   background:
   linear-gradient(90deg,rgba(12,14,17,.96),rgba(12,14,17,.72) 48%,rgba(12,14,17,.18)),
   url("https://images.unsplash.com/photo-1519861531473-9200262188bf?auto=format&fit=crop&w=2000&q=85") center 45%/cover;
 }
-
 .hero-content{max-width:720px}
-.eyebrow,.section-label{color:#bfc1c5;font-size:11px;letter-spacing:4px;text-transform:uppercase;margin-bottom:18px}
-.hero h1{font-size:clamp(42px,7vw,82px);line-height:1.04;letter-spacing:-2px;text-transform:uppercase;margin-bottom:25px}
-.hero h1 span{color:#bfc1c5}
-.hero-description{color:#d0d0d0;max-width:500px;font-size:16px;margin-bottom:32px}
-
-.primary-button{
-  display:inline-block;
-  padding:15px 25px;
-  background:white;
-  color:#17191c;
-  font-size:12px;
-  font-weight:800;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
-  transition:.2s;
+.eyebrow,.section-label{
+  color:#bfc1c5;font-size:11px;letter-spacing:4px;
+  text-transform:uppercase;margin-bottom:18px;
 }
-
-.primary-button:hover{background:#c9c9c9;transform:translateY(-2px)}
-
-/* GALLERIES */
+.hero h1{
+  font-size:clamp(42px,7vw,82px);line-height:1.04;
+  letter-spacing:-2px;text-transform:uppercase;margin-bottom:25px;
+}
+.hero h1 span{display:inline-block;color:#d2d4d7;margin-top:8px}
+.hero-description{color:#d0d0d0;max-width:500px;font-size:16px;margin-bottom:32px}
+.primary-button{
+  display:inline-block;padding:15px 25px;background:white;color:#17191c;
+  font-size:12px;font-weight:800;letter-spacing:1.5px;
+  text-transform:uppercase;transition:.2s;
+}
+.primary-button:hover{background:#d9d9d9;transform:translateY(-2px)}
 
 .section{padding:100px 7%}
-
 .section-heading{
-  display:flex;
-  justify-content:space-between;
-  align-items:end;
-  gap:25px;
-  margin-bottom:35px;
+  display:flex;justify-content:space-between;align-items:end;
+  gap:25px;margin-bottom:35px;
 }
-
 .section-heading h2,.about-copy h2{
-  font-size:clamp(32px,4vw,48px);
-  text-transform:uppercase;
-  line-height:1.1;
+  font-size:clamp(32px,4vw,48px);text-transform:uppercase;line-height:1.1;
 }
-
 .section-link{color:#c5c5c5;font-size:12px;letter-spacing:1px}
-
 .gallery-row{
-  display:flex;
-  gap:22px;
-  overflow-x:auto;
-  overflow-y:hidden;
-  padding:5px 2px 22px;
-  scroll-behavior:smooth;
-  scrollbar-width:thin;
-  scrollbar-color:#666 #24272c;
+  display:flex;gap:22px;overflow-x:auto;overflow-y:hidden;
+  padding:5px 2px 22px;scroll-behavior:smooth;
+  scrollbar-width:thin;scrollbar-color:#666 #24272c;
 }
-
 .gallery-row::-webkit-scrollbar{height:7px}
 .gallery-row::-webkit-scrollbar-track{background:#24272c}
 .gallery-row::-webkit-scrollbar-thumb{background:#666;border-radius:10px}
-
 .gallery-card{
-  flex:0 0 320px;
-  max-width:85vw;
-  background:var(--surface);
-  border:1px solid var(--border);
-  transition:transform .2s;
+  flex:0 0 320px;max-width:85vw;background:var(--surface);
+  border:1px solid var(--border);transition:transform .2s;
 }
-
 .gallery-card:hover{transform:translateY(-4px)}
-
 .gallery-image{height:220px;background:#30343a;overflow:hidden}
 .gallery-image img{width:100%;height:100%;object-fit:cover;display:block}
 .gallery-info{padding:23px}
-.gallery-category{color:#aeb1b7;font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:9px}
+.gallery-category{
+  color:#aeb1b7;font-size:10px;letter-spacing:2px;
+  text-transform:uppercase;margin-bottom:9px;
+}
 .gallery-info h3{font-size:22px;margin-bottom:7px}
 .gallery-info p{color:var(--muted);font-size:13px;margin-bottom:13px}
 .gallery-price{color:white;font-size:13px;margin-bottom:17px}
-.gallery-action{display:inline-block;border-bottom:1px solid white;padding-bottom:5px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+.gallery-action{
+  display:inline-block;border-bottom:1px solid white;padding-bottom:5px;
+  font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+}
 .gallery-status{color:var(--muted);font-size:14px;padding:25px 0}
 
-/* ABOUT */
-
 .about{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  align-items:center;
-  gap:65px;
-  border-top:1px solid var(--border);
-  border-bottom:1px solid var(--border);
+  display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:65px;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
 }
-
 .about-image{width:100%;height:430px;object-fit:cover;background:#30343a}
 .about-copy h2{margin-bottom:23px}
 .about-copy p{color:var(--muted);font-size:14px;margin-bottom:17px}
-
-/* CONTACT */
 
 .contact{text-align:center;padding:100px 20px}
 .contact h2{font-size:clamp(32px,5vw,52px);text-transform:uppercase;margin-bottom:15px}
@@ -256,44 +152,21 @@ nav a:hover{color:white}
 .contact-details a{color:#ddd;font-size:14px}
 .contact-details a:hover{text-decoration:underline}
 
-/* FOOTER */
-
 footer{
-  border-top:1px solid var(--border);
-  padding:30px 8%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:20px;
-  flex-wrap:wrap;
-  color:var(--muted);
-  font-size:11px;
-  letter-spacing:1px;
+  border-top:1px solid var(--border);padding:30px 8%;
+  display:flex;justify-content:space-between;align-items:center;
+  gap:20px;flex-wrap:wrap;color:var(--muted);font-size:11px;letter-spacing:1px;
 }
-
 .admin-login{
-  display:inline-block;
-  padding:11px 20px;
-  border:1px solid #888;
-  border-radius:4px;
-  color:white;
-  font-size:11px;
-  font-weight:bold;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
-  transition:.2s;
+  display:inline-block;padding:11px 20px;border:1px solid #888;
+  border-radius:4px;color:white;font-size:11px;font-weight:bold;
+  letter-spacing:1.5px;text-transform:uppercase;transition:.2s;
 }
-
 .admin-login:hover{background:white;color:#17191c;border-color:white}
-
-footer .copyright-notice {
-  max-width:100%;
-  margin-top:10px;
-  text-align:center;
-  flex-basis:100%;
+footer .copyright-notice{
+  max-width:100%;margin-top:10px;text-align:center;flex-basis:100%;
 }
-
-/* MOBILE */
+footer .copyright-notice a{color:#ddd}
 
 @media(max-width:800px){
   header{height:76px;padding:0 5%}
@@ -301,22 +174,15 @@ footer .copyright-notice {
   .brand-name{font-size:12px}
   .brand-subtitle{font-size:9px}
   .menu-button{display:block}
-
   nav{
-    display:none;
-    position:absolute;
-    top:76px;
-    left:0;
-    width:100%;
-    padding:25px;
-    background:#202328;
-    flex-direction:column;
-    align-items:flex-start;
-    gap:22px;
+    display:none;position:absolute;top:76px;left:0;width:100%;
+    padding:25px;background:#202328;flex-direction:column;
+    align-items:flex-start;gap:22px;
   }
-
   nav.open{display:flex}
   .hero{min-height:570px;padding:70px 7%;background-position:center}
+  .hero h1{font-size:clamp(38px,9vw,62px)}
+  .hero h1 span{font-size:.65em;letter-spacing:-.5px}
   .section{padding:70px 6%}
   .section-heading{align-items:flex-start;flex-direction:column}
   .gallery-card{flex-basis:285px}
@@ -324,36 +190,32 @@ footer .copyright-notice {
   .about{grid-template-columns:1fr;gap:30px}
   .about-image{height:300px}
   footer{flex-direction:column;text-align:center}
-
   #maintenance{padding:40px 22px 25px}
   #maintenance .maintenance-logo{width:135px;height:135px;margin-bottom:25px}
   #maintenance .maintenance-message{font-size:14px}
   #maintenance .copyright-notice{margin-top:40px}
 }
+@media(max-width:380px){
+  .hero h1{font-size:36px}
+  .hero h1 span{font-size:.62em}
+}
 </style>
 </head>
 
 <body>
-
-<!-- MAINTENANCE SCREEN: HIDDEN UNTIL DEVELOPMENT MODE IS ENABLED -->
 <div id="maintenance">
   <img class="maintenance-logo" src="assets/logo.png" alt="BC Photography logo">
-
   <h1>Under Development</h1>
-
   <p class="maintenance-message">
     We're currently making improvements to the BC Photography website.
     Please check back soon.
   </p>
-
   <div class="maintenance-contact">
     <strong>Questions? Contact BC Photography</strong>
     <a href="mailto:bc.photography.kansas@gmail.com">bc.photography.kansas@gmail.com</a>
     <a href="tel:+15073291839">(507) 329-1839</a>
   </div>
-
   <a class="maintenance-admin" href="login.html">Admin Login</a>
-
   <div class="copyright-notice">
     <strong>© <span class="current-year"></span> BC Photography Kansas. All Rights Reserved.</strong>
     All photographs, images, and website content are the property of BC Photography unless otherwise stated.
@@ -361,9 +223,7 @@ footer .copyright-notice {
   </div>
 </div>
 
-<!-- NORMAL WEBSITE -->
 <div id="website">
-
 <header>
   <a href="#" class="brand">
     <img src="assets/logo.png" alt="BC Photography logo">
@@ -372,9 +232,7 @@ footer .copyright-notice {
       <div class="brand-subtitle">KANSAS</div>
     </div>
   </a>
-
   <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
-
   <nav id="navigation">
     <a href="#">Home</a>
     <a href="#galleries">Galleries</a>
@@ -387,9 +245,9 @@ footer .copyright-notice {
   <section class="hero">
     <div class="hero-content">
       <div class="eyebrow">BC Photography Kansas</div>
-      <h1>BC PHOTOGRAPHY<br><span>Every Play. Every Moment. Captured.</span></h1>
+      <h1>BC PHOTOGRAPHY<br><span>More Than a Photo. A Story.</span></h1>
       <p class="hero-description">Capturing the moments, emotions, and stories that make sports unforgettable.</p>
-      <a href="#galleries" class="primary-button">Explore Galleries →</a>
+      <a href="#galleries" class="primary-button">Explore Galleries</a>
     </div>
   </section>
 
@@ -399,9 +257,8 @@ footer .copyright-notice {
         <div class="section-label">The latest work</div>
         <h2>Event Galleries</h2>
       </div>
-      <p class="section-link">Scroll to explore →</p>
+      <p class="section-link">Scroll to explore</p>
     </div>
-
     <div class="gallery-row" id="galleryRow">
       <p class="gallery-status">Loading galleries...</p>
     </div>
@@ -411,13 +268,12 @@ footer .copyright-notice {
     <img class="about-image" id="aboutImage"
       src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1100&q=85"
       alt="Sports photography">
-
     <div class="about-copy">
       <div class="section-label">Behind the camera</div>
       <h2>More than just a photograph.</h2>
       <p>Every game has a story. Every athlete has a moment worth remembering. My goal is to capture those moments and preserve them through photography.</p>
       <p>Welcome to BC Photography Kansas.</p>
-      <a href="#galleries" class="primary-button">View My Work →</a>
+      <a href="#galleries" class="primary-button">View My Work</a>
     </div>
   </section>
 
@@ -425,7 +281,6 @@ footer .copyright-notice {
     <div class="section-label">Get in touch</div>
     <h2>Looking for your photos?</h2>
     <p>Check out the available event galleries above.</p>
-
     <div class="contact-details">
       <a href="mailto:bc.photography.kansas@gmail.com">bc.photography.kansas@gmail.com</a>
       <a href="tel:+15073291839">(507) 329-1839</a>
@@ -435,9 +290,8 @@ footer .copyright-notice {
 
 <footer>
   <div>© <span id="year"></span> BC Photography Kansas</div>
-  <div>EVERY PLAY. EVERY MOMENT. CAPTURED.</div>
+  <div>MORE THAN A PHOTO. A STORY.</div>
   <a href="login.html" class="admin-login">ADMIN LOGIN</a>
-
   <div class="copyright-notice">
     <strong>© <span class="current-year"></span> BC Photography Kansas. All Rights Reserved.</strong>
     All photographs, images, and website content are the property of BC Photography unless otherwise stated.
@@ -446,7 +300,6 @@ footer .copyright-notice {
     <a href="mailto:bc.photography.kansas@gmail.com">bc.photography.kansas@gmail.com</a>
   </div>
 </footer>
-
 </div>
 
 <script>
@@ -460,7 +313,6 @@ const db = window.supabase.createClient(
 document.querySelectorAll(".current-year").forEach(el => {
   el.textContent = new Date().getFullYear();
 });
-
 document.getElementById("year").textContent = new Date().getFullYear();
 
 const menuButton = document.getElementById("menuButton");
@@ -469,18 +321,14 @@ const navigation = document.getElementById("navigation");
 menuButton.addEventListener("click", () => {
   navigation.classList.toggle("open");
 });
-
 navigation.querySelectorAll("a").forEach(link => {
   link.addEventListener("click", () => navigation.classList.remove("open"));
 });
-
-/* DEVELOPMENT MODE */
 
 async function checkDevelopmentMode() {
   const website = document.getElementById("website");
   const maintenance = document.getElementById("maintenance");
 
-  // Always start with the maintenance screen hidden.
   maintenance.style.display = "none";
   website.style.display = "block";
 
@@ -493,9 +341,7 @@ async function checkDevelopmentMode() {
 
     if (error) throw error;
 
-    const enabled = data?.setting_value === true;
-
-    if (enabled) {
+    if (data?.setting_value === true) {
       website.style.display = "none";
       maintenance.style.display = "flex";
       document.title = "Under Development | BC Photography Kansas";
@@ -508,8 +354,6 @@ async function checkDevelopmentMode() {
   document.title = "BC Photography Kansas | Sports Photography";
   return false;
 }
-
-/* LOAD SAVED WEBSITE IMAGES */
 
 async function loadWebsiteImages() {
   try {
@@ -537,8 +381,6 @@ async function loadWebsiteImages() {
     console.error("Website image loading failed:", error);
   }
 }
-
-/* LOAD PUBLIC GALLERIES ONLY */
 
 async function loadHomepageGalleries() {
   const row = document.getElementById("galleryRow");
@@ -611,14 +453,13 @@ async function loadHomepageGalleries() {
       const link = document.createElement("a");
       link.className = "gallery-action";
       link.href = `gallery.html?id=${encodeURIComponent(gallery.id)}`;
-      link.textContent = "View Gallery →";
+      link.textContent = "View Gallery";
 
       info.append(category, title);
 
       if (gallery.event_date) {
         const date = document.createElement("p");
         const parsed = new Date(gallery.event_date + "T12:00:00");
-
         if (!Number.isNaN(parsed.getTime())) {
           date.textContent = parsed.toLocaleDateString();
           info.appendChild(date);
@@ -635,14 +476,9 @@ async function loadHomepageGalleries() {
   }
 }
 
-/* INITIALIZE */
-
 async function initializeHomepage() {
   const developmentEnabled = await checkDevelopmentMode();
-
-  if (developmentEnabled) {
-    return;
-  }
+  if (developmentEnabled) return;
 
   await Promise.all([
     loadWebsiteImages(),

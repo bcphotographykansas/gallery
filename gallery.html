@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,56 +8,125 @@
 <title>Photo Gallery | BC Photography</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
+
 <style>
-:root{color-scheme:dark;--bg:#090909;--panel:#151515;--text:#f5f5f5;--muted:#aaa;--accent:#d7ad62;--danger:#ff7777;--border:#303030}
+:root{
+  color-scheme:dark;
+  --bg:#111315;
+  --panel:#1b1e22;
+  --text:#f5f5f5;
+  --muted:#b0b3b8;
+  --border:#383c42;
+  --button:#f2f2f2;
+  --button-text:#17191c;
+  --danger:#ff8585;
+  --success:#a8ddb4;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
-a{color:var(--accent)}
-header{padding:22px 5%;display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--border)}
-header img{max-width:170px;max-height:65px;object-fit:contain}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;line-height:1.55;
+}
+a{color:#e1e1e1}
+header{
+  padding:18px 5%;display:flex;align-items:center;
+  justify-content:space-between;gap:18px;border-bottom:1px solid var(--border);
+}
+header img{max-width:155px;max-height:62px;object-fit:contain}
 header a{text-decoration:none;font-weight:bold}
-main{width:min(1200px,92%);margin:35px auto}
-h1{margin-bottom:8px}
+header a:last-child{font-size:13px}
+main{width:min(1200px,92%);margin:35px auto 50px}
+h1{margin:0 0 8px;font-size:clamp(28px,5vw,40px);line-height:1.2}
+h2{margin:0 0 8px;font-size:24px}
 .muted{color:var(--muted)}
-.notice{border:1px solid #705a36;background:#211b12;color:#f0d7aa;padding:14px;border-radius:8px;margin:20px 0;line-height:1.6;font-size:13px}
-.panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:22px;margin:22px 0}
-.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
-.photo{background:var(--panel);border:1px solid var(--border);border-radius:10px;overflow:hidden;min-width:0}
-.photo img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#222}
-.photo-info{padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.photo-info label{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px}
-.photo-price{font-weight:bold;color:var(--accent)}
-input,textarea{width:100%;padding:12px;border:1px solid #444;background:#101010;color:white;border-radius:7px;margin-top:7px;font:inherit}
-input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--accent)}
+.notice{
+  border:1px solid #555b63;background:#1a1d21;color:#e5e7e9;
+  padding:15px;border-radius:8px;margin:20px 0;line-height:1.7;font-size:13px;
+}
+.panel{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:12px;padding:22px;margin:22px 0;
+}
+.photos{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;
+}
+.photo{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:10px;overflow:hidden;min-width:0;
+}
+.photo img{
+  width:100%;aspect-ratio:4/3;object-fit:cover;
+  display:block;background:#222;
+}
+.photo-info{
+  padding:12px;display:flex;justify-content:space-between;
+  align-items:center;gap:10px;flex-wrap:wrap;
+}
+.photo-info label{
+  display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;
+}
+.photo-price{font-weight:bold;color:#fff}
+input,textarea{
+  width:100%;padding:12px;border:1px solid #555b63;
+  background:#101214;color:white;border-radius:7px;margin-top:7px;font:inherit;
+}
+input[type=checkbox]{
+  width:18px;height:18px;margin:0;accent-color:#fff;
+}
 .field{margin:15px 0}
-button{padding:13px 20px;background:var(--accent);color:#111;border:0;border-radius:7px;font-weight:bold;cursor:pointer;font-size:14px;min-height:44px}
+button{
+  padding:13px 20px;background:var(--button);color:var(--button-text);
+  border:0;border-radius:7px;font-weight:bold;cursor:pointer;
+  font-size:14px;min-height:46px;transition:background .15s;
+}
+button:hover:not(:disabled){background:#d7d7d7}
 button:disabled{opacity:.55;cursor:not-allowed}
 .total{font-size:23px;font-weight:bold;margin:18px 0}
 .error{color:var(--danger)}
-.success{color:#8de0a2}
-#status,#downloadStatus{margin-top:15px;line-height:1.6;overflow-wrap:anywhere}
-.private-label{display:inline-block;background:#302619;border:1px solid #705a36;color:#f0d7aa;padding:5px 10px;border-radius:5px;font-size:11px;letter-spacing:1px;margin-top:12px}
+.success{color:var(--success)}
+#status,#downloadStatus{
+  margin-top:15px;line-height:1.6;overflow-wrap:anywhere;
+}
+.private-label{
+  display:inline-block;background:#25292e;border:1px solid #555b63;
+  color:#e5e7e9;padding:5px 10px;border-radius:5px;
+  font-size:11px;letter-spacing:1px;margin-top:12px;
+}
 .download-button{display:block;width:100%;margin-top:10px}
-.download-all{width:100%;font-size:16px;padding:16px;margin:12px 0}
-.download-help{font-size:13px;line-height:1.6;color:var(--muted)}
-.download-progress{height:7px;background:#333;border-radius:10px;overflow:hidden;margin-top:12px}
-.download-progress div{height:100%;width:0;background:var(--accent);transition:width .2s}
-footer{border-top:1px solid var(--border);padding:25px 5%;text-align:center;color:var(--muted);font-size:12px;line-height:1.8}
+.download-all{width:100%;font-size:15px;padding:16px;margin:12px 0}
+.download-help{font-size:13px;line-height:1.65;color:var(--muted)}
+.download-progress{
+  height:7px;background:#333;border-radius:10px;overflow:hidden;margin-top:12px;
+}
+.download-progress div{
+  height:100%;width:0;background:#eee;transition:width .2s;
+}
+footer{
+  border-top:1px solid var(--border);padding:25px 5%;
+  text-align:center;color:var(--muted);font-size:12px;line-height:1.8;
+}
+footer a{color:#e1e1e1}
 [hidden]{display:none!important}
+
 @media(max-width:600px){
- header{padding:16px 4%}
- header img{max-width:125px}
- main{margin-top:22px}
- .photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .photo-info{padding:9px}
- .photo-info button{padding:12px 8px;font-size:12px}
- .panel{padding:15px}
+  header{padding:15px 4%}
+  header img{max-width:115px}
+  main{margin-top:22px}
+  .photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .photo-info{padding:9px}
+  .photo-info button{padding:12px 8px;font-size:12px}
+  .panel{padding:15px}
+  .notice{font-size:12px}
+  .download-all{font-size:14px}
 }
 </style>
 </head>
+
 <body>
 <header>
-  <a href="index.html" aria-label="BC Photography home"><img src="assets/logo.png" alt="BC Photography"></a>
+  <a href="index.html" aria-label="BC Photography home">
+    <img src="assets/logo.png" alt="BC Photography">
+  </a>
   <a href="index.html">Back to Home</a>
 </header>
 
@@ -72,7 +140,7 @@ footer{border-top:1px solid var(--border);padding:25px 5%;text-align:center;colo
     <h1 id="galleryTitle">Photo Gallery</h1>
     <p id="galleryDescription" class="muted"></p>
     <p id="galleryDate" class="muted"></p>
-    <span id="privateLabel" class="private-label" hidden>PRIVATE GALLERY · DIRECT DOWNLOADS</span>
+    <span id="privateLabel" class="private-label" hidden>PRIVATE GALLERY</span>
 
     <div class="notice">
       <strong>COPYRIGHT NOTICE — BC PHOTOGRAPHY KANSAS</strong><br>
@@ -84,14 +152,19 @@ footer{border-top:1px solid var(--border);padding:25px 5%;text-align:center;colo
 
     <div class="panel">
       <h2 id="photoSectionTitle">Select Your Photos</h2>
-      <p id="photoInstructions" class="muted">Select the photographs you would like to include in your order.</p>
+      <p id="photoInstructions" class="muted">
+        Select the photographs you would like to include in your order.
+      </p>
 
       <div id="bulkDownloadArea" hidden>
-        <button id="downloadAllButton" class="download-all" type="button">DOWNLOAD ALL PHOTOS</button>
+        <button id="downloadAllButton" class="download-all" type="button">
+          SAVE ALL PHOTOS
+        </button>
         <p class="download-help">
-          On phones: tap an individual photo's download button to open it, then use your browser's
-          Share or menu option and choose Save Image / Save to Photos. Bulk download prepares a ZIP
-          containing the entire gallery.
+          On supported phones, this opens your device's share menu. Choose
+          Save Image or Save to Photos when that option is available.
+          If your device cannot share the whole gallery at once, a ZIP download
+          will be prepared instead.
         </p>
         <div id="downloadProgress" class="download-progress" hidden>
           <div id="downloadProgressBar"></div>
@@ -99,10 +172,12 @@ footer{border-top:1px solid var(--border);padding:25px 5%;text-align:center;colo
       </div>
 
       <div id="photos" class="photos"></div>
+
       <div id="selectionSummary">
         <p id="photoCount" class="muted">0 photos selected</p>
         <div class="total" id="total">$0.00</div>
       </div>
+
       <p id="downloadStatus" role="status" aria-live="polite"></p>
     </div>
 
@@ -124,7 +199,11 @@ footer{border-top:1px solid var(--border);padding:25px 5%;text-align:center;colo
         <label for="notes">Additional Notes (optional)</label>
         <textarea id="notes" rows="4" maxlength="2000"></textarea>
       </div>
-      <p class="muted">By submitting, you confirm that your selected photos and contact information are correct. Usage rights remain subject to the terms expressly granted by BC Photography Kansas.</p>
+      <p class="muted">
+        By submitting, you confirm that your selected photos and contact information
+        are correct. Usage rights remain subject to the terms expressly granted by
+        BC Photography Kansas.
+      </p>
       <button id="submitButton" type="submit">Submit Order</button>
       <div id="status" role="status" aria-live="polite"></div>
     </form>
@@ -150,347 +229,474 @@ footer{border-top:1px solid var(--border);padding:25px 5%;text-align:center;colo
 "use strict";
 
 const $ = id => document.getElementById(id);
-let db, gallery, photos=[];
-const selectedPhotos=new Set();
-let submitting=false;
-let downloadingAll=false;
+let db, gallery, photos = [];
+const selectedPhotos = new Set();
+let submitting = false;
+let savingAll = false;
 
-function dollars(cents){
-  return new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format((Number(cents)||0)/100);
+function dollars(cents) {
+  return new Intl.NumberFormat("en-US", {
+    style:"currency",
+    currency:"USD"
+  }).format((Number(cents) || 0) / 100);
 }
 
-function showFailure(message){
-  $("loading").hidden=true;
-  $("galleryContent").hidden=true;
-  $("failure").hidden=false;
-  $("failureMessage").textContent=message;
+function showFailure(message) {
+  $("loading").hidden = true;
+  $("galleryContent").hidden = true;
+  $("failure").hidden = false;
+  $("failureMessage").textContent = message;
 }
 
-function safeImageUrl(value){
-  try{
-    const url=new URL(value);
-    return url.protocol==="https:"?url.href:null;
-  }catch{return null;}
+function safeImageUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" ? url.href : null;
+  } catch {
+    return null;
+  }
 }
 
-function updateTotal(){
-  const count=selectedPhotos.size;
-  $("photoCount").textContent=`${count} photo${count===1?"":"s"} selected`;
-  const total=photos
-    .filter(photo=>selectedPhotos.has(photo.id))
-    .reduce((sum,photo)=>sum+(Number(photo.price_cents)||0),0);
-  $("total").textContent=dollars(total);
+function cleanFilename(value) {
+  return (value || "BC-Photography-photo")
+    .replace(/[\\/:*?"<>|]/g, "_")
+    .replace(/[\r\n]/g, "")
+    .slice(0, 180);
 }
 
-function cleanFilename(value){
-  return (value||"BC-Photography-photo")
-    .replace(/[\\/:*?"<>|]/g,"_")
-    .replace(/[\r\n]/g,"")
-    .slice(0,180);
+function updateTotal() {
+  const count = selectedPhotos.size;
+  $("photoCount").textContent =
+    `${count} photo${count === 1 ? "" : "s"} selected`;
+
+  const total = photos
+    .filter(photo => selectedPhotos.has(photo.id))
+    .reduce((sum, photo) => sum + (Number(photo.price_cents) || 0), 0);
+
+  $("total").textContent = dollars(total);
 }
 
-async function downloadPhoto(photo,button){
-  const url=safeImageUrl(photo.preview_url);
-  if(!url){
-    $("downloadStatus").className="error";
-    $("downloadStatus").textContent="This photograph does not have a valid download URL.";
+function setDownloadMessage(message, type = "muted") {
+  $("downloadStatus").className = type;
+  $("downloadStatus").textContent = message;
+}
+
+async function fetchPhotoFile(photo) {
+  const url = safeImageUrl(photo.preview_url);
+  if (!url) throw new Error("This photograph does not have a valid image URL.");
+
+  const response = await fetch(url, { mode:"cors" });
+  if (!response.ok) throw new Error("The photograph could not be retrieved.");
+
+  const blob = await response.blob();
+  if (!blob.size) throw new Error("The photograph was empty.");
+
+  const extension = blob.type.includes("png") ? ".png" :
+                    blob.type.includes("webp") ? ".webp" : ".jpg";
+
+  let filename = cleanFilename(photo.filename);
+  if (!/\.(jpg|jpeg|png|webp)$/i.test(filename)) {
+    filename += extension;
+  }
+
+  return new File([blob], filename, {
+    type: blob.type || "image/jpeg",
+    lastModified: Date.now()
+  });
+}
+
+async function saveOnePhoto(photo, button) {
+  const url = safeImageUrl(photo.preview_url);
+  if (!url) {
+    setDownloadMessage("This photograph does not have a valid image URL.", "error");
     return;
   }
 
-  button.disabled=true;
-  button.textContent="PREPARING...";
+  button.disabled = true;
+  button.textContent = "PREPARING...";
 
-  try{
-    const response=await fetch(url);
-    if(!response.ok)throw new Error("The photo could not be downloaded.");
+  try {
+    const file = await fetchPhotoFile(photo);
 
-    const blob=await response.blob();
-    const objectUrl=URL.createObjectURL(blob);
-    const anchor=document.createElement("a");
-    anchor.href=objectUrl;
-    anchor.download=cleanFilename(photo.filename);
-    anchor.style.display="none";
-    document.body.appendChild(anchor);
-    anchor.click();
-    anchor.remove();
-
-    setTimeout(()=>URL.revokeObjectURL(objectUrl),60000);
-
-    $("downloadStatus").className="success";
-    $("downloadStatus").textContent="Download started. On a phone, check your browser's download menu or use the image's share option to save it to Photos.";
-  }catch(error){
-    console.error("Download error:",error);
-    // Fallback: open the image itself so mobile users can save it through the browser.
-    window.open(url,"_blank","noopener,noreferrer");
-    $("downloadStatus").className="success";
-    $("downloadStatus").textContent="The photo was opened in a new tab. Use your phone's Share or image menu and choose Save Image / Save to Photos.";
-  }finally{
-    button.disabled=false;
-    button.textContent="DOWNLOAD PHOTO";
-  }
-}
-
-async function downloadAllPhotos(){
-  if(downloadingAll)return;
-
-  const available=photos.filter(photo=>safeImageUrl(photo.preview_url));
-  if(!available.length){
-    $("downloadStatus").className="error";
-    $("downloadStatus").textContent="There are no downloadable photos in this gallery.";
-    return;
-  }
-
-  // ZIP creation is performed locally in the browser.
-  downloadingAll=true;
-  const button=$("downloadAllButton");
-  button.disabled=true;
-  button.textContent="PREPARING ZIP...";
-  $("downloadProgress").hidden=false;
-  $("downloadProgressBar").style.width="0%";
-  $("downloadStatus").className="muted";
-  $("downloadStatus").textContent="Preparing your gallery download. Please keep this page open.";
-
-  try{
-    if(!window.JSZip){
-      await new Promise((resolve,reject)=>{
-        const script=document.createElement("script");
-        script.src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js";
-        script.onload=resolve;
-        script.onerror=()=>reject(new Error("The bulk download library could not load. Please try again."));
-        document.head.appendChild(script);
+    if (navigator.share && navigator.canShare &&
+        navigator.canShare({ files:[file] })) {
+      await navigator.share({
+        files:[file],
+        title:"BC Photography Kansas"
       });
+
+      setDownloadMessage(
+        "Share menu opened. Choose Save Image or Save to Photos if your device offers it.",
+        "success"
+      );
+    } else {
+      // Fallback for browsers without file sharing.
+      window.open(url, "_blank", "noopener,noreferrer");
+      setDownloadMessage(
+        "The photo opened in a new tab. Use your device's image menu to save it.",
+        "success"
+      );
     }
-
-    const zip=new JSZip();
-    let completed=0;
-    const failures=[];
-
-    // Small batches prevent mobile devices from running out of memory.
-    const batchSize=4;
-    for(let i=0;i<available.length;i+=batchSize){
-      const batch=available.slice(i,i+batchSize);
-      const results=await Promise.all(batch.map(async(photo,index)=>{
-        try{
-          const response=await fetch(safeImageUrl(photo.preview_url));
-          if(!response.ok)throw new Error("Download failed");
-          const blob=await response.blob();
-          const name=cleanFilename(photo.filename)||`photo-${i+index+1}.jpg`;
-          zip.file(name,blob);
-        }catch(error){
-          failures.push(photo.filename||`Photo ${i+index+1}`);
-        }
-        completed++;
-        $("downloadProgressBar").style.width=Math.round(completed/available.length*70)+"%";
-      }));
+  } catch (error) {
+    if (error.name === "AbortError") {
+      setDownloadMessage("Sharing was cancelled.");
+    } else {
+      console.error("Photo saving error:", error);
+      // Opening the original image gives the customer a manual save option.
+      window.open(url, "_blank", "noopener,noreferrer");
+      setDownloadMessage(
+        "Your browser couldn't open the share menu. The photo was opened separately so you can save it from your device.",
+        "muted"
+      );
     }
-
-    if(!completed||Object.keys(zip.files).length===0){
-      throw new Error("No photos could be downloaded. Please try individual downloads.");
-    }
-
-    $("downloadStatus").textContent="Building ZIP file...";
-    const blob=await zip.generateAsync(
-      {type:"blob",compression:"STORE"},
-      metadata=>{
-        $("downloadProgressBar").style.width=(70+Math.round(metadata.percent*.3))+"%";
-      }
-    );
-
-    const objectUrl=URL.createObjectURL(blob);
-    const anchor=document.createElement("a");
-    anchor.href=objectUrl;
-    anchor.download=cleanFilename(gallery.title||"BC-Photography-Gallery")+".zip";
-    anchor.style.display="none";
-    document.body.appendChild(anchor);
-    anchor.click();
-    anchor.remove();
-    setTimeout(()=>URL.revokeObjectURL(objectUrl),120000);
-
-    $("downloadProgressBar").style.width="100%";
-    $("downloadStatus").className=failures.length?"error":"success";
-    $("downloadStatus").textContent=failures.length
-      ?`ZIP download started, but ${failures.length} photo(s) could not be included: ${failures.slice(0,5).join(", ")}.`
-      :"Your gallery ZIP download has started. On phones, open the ZIP from your downloads and extract it. Save individual images to Photos using your phone's share or image menu.";
-  }catch(error){
-    console.error("Bulk download error:",error);
-    $("downloadStatus").className="error";
-    $("downloadStatus").textContent=error.message||"Bulk download failed. Please try individual photos.";
-  }finally{
-    downloadingAll=false;
-    button.disabled=false;
-    button.textContent="DOWNLOAD ALL PHOTOS";
+  } finally {
+    button.disabled = false;
+    button.textContent = "SAVE TO PHOTOS";
   }
 }
 
-function createPhotoCard(photo){
-  const card=document.createElement("article");
-  card.className="photo";
+async function loadZipLibrary() {
+  if (window.JSZip) return;
 
-  const imageUrl=safeImageUrl(photo.preview_url);
-  if(imageUrl){
-    const image=document.createElement("img");
-    image.src=imageUrl;
-    image.alt="Copyrighted photograph by BC Photography Kansas";
-    image.loading="lazy";
-    image.referrerPolicy="no-referrer";
-    image.draggable=false;
-    image.addEventListener("contextmenu",e=>e.preventDefault());
+  await new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = "https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js";
+    script.onload = resolve;
+    script.onerror = () => reject(
+      new Error("The bulk-save library could not load. Please try again.")
+    );
+    document.head.appendChild(script);
+  });
+}
+
+async function downloadZipFallback(available) {
+  await loadZipLibrary();
+
+  const zip = new JSZip();
+  let completed = 0;
+  const failures = [];
+
+  $("downloadProgress").hidden = false;
+  $("downloadProgressBar").style.width = "0%";
+
+  for (let i = 0; i < available.length; i += 3) {
+    const batch = available.slice(i, i + 3);
+
+    await Promise.all(batch.map(async (photo, index) => {
+      try {
+        const file = await fetchPhotoFile(photo);
+        zip.file(file.name, file);
+      } catch (error) {
+        console.error("ZIP photo error:", error);
+        failures.push(photo.filename || `Photo ${i + index + 1}`);
+      }
+
+      completed++;
+      $("downloadProgressBar").style.width =
+        Math.round((completed / available.length) * 75) + "%";
+    }));
+  }
+
+  if (Object.keys(zip.files).length === 0) {
+    throw new Error("No photos could be prepared. Please try saving photos individually.");
+  }
+
+  setDownloadMessage("Preparing your gallery file...");
+
+  const blob = await zip.generateAsync(
+    { type:"blob", compression:"STORE" },
+    metadata => {
+      $("downloadProgressBar").style.width =
+        (75 + Math.round(metadata.percent * 0.25)) + "%";
+    }
+  );
+
+  const objectUrl = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = objectUrl;
+  anchor.download =
+    cleanFilename(gallery.title || "BC-Photography-Gallery") + ".zip";
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+
+  setTimeout(() => URL.revokeObjectURL(objectUrl), 120000);
+
+  $("downloadProgressBar").style.width = "100%";
+
+  if (failures.length) {
+    setDownloadMessage(
+      `The ZIP was prepared, but ${failures.length} photo(s) could not be included.`,
+      "error"
+    );
+  } else {
+    setDownloadMessage(
+      "Your gallery ZIP has been prepared. On phones, open the ZIP from your downloads and extract the photos.",
+      "success"
+    );
+  }
+}
+
+async function saveAllPhotos() {
+  if (savingAll) return;
+
+  const available = photos.filter(photo => safeImageUrl(photo.preview_url));
+
+  if (!available.length) {
+    setDownloadMessage("There are no available photos to save.", "error");
+    return;
+  }
+
+  savingAll = true;
+  const button = $("downloadAllButton");
+  button.disabled = true;
+  button.textContent = "PREPARING PHOTOS...";
+  setDownloadMessage("Preparing your gallery. Please keep this page open.");
+
+  try {
+    // Native file sharing is attempted first for phones and supported browsers.
+    if (navigator.share && navigator.canShare) {
+      const files = [];
+
+      for (let i = 0; i < available.length; i++) {
+        const file = await fetchPhotoFile(available[i]);
+        files.push(file);
+
+        $("downloadProgress").hidden = false;
+        $("downloadProgressBar").style.width =
+          Math.round(((i + 1) / available.length) * 65) + "%";
+      }
+
+      if (navigator.canShare({ files })) {
+        await navigator.share({
+          files,
+          title: gallery.title || "BC Photography Kansas"
+        });
+
+        $("downloadProgressBar").style.width = "100%";
+        setDownloadMessage(
+          "Share menu opened. Choose Save Image or Save to Photos if your device offers it.",
+          "success"
+        );
+        return;
+      }
+    }
+
+    // If the browser cannot share the whole group, prepare a ZIP instead.
+    await downloadZipFallback(available);
+
+  } catch (error) {
+    if (error.name === "AbortError") {
+      setDownloadMessage("Sharing was cancelled.");
+    } else {
+      console.error("Bulk save error:", error);
+
+      try {
+        await downloadZipFallback(available);
+      } catch (zipError) {
+        console.error("ZIP fallback error:", zipError);
+        setDownloadMessage(
+          zipError.message || "Bulk saving failed. Please save the photos individually.",
+          "error"
+        );
+      }
+    }
+  } finally {
+    savingAll = false;
+    button.disabled = false;
+    button.textContent = "SAVE ALL PHOTOS";
+  }
+}
+
+function createPhotoCard(photo) {
+  const card = document.createElement("article");
+  card.className = "photo";
+
+  const imageUrl = safeImageUrl(photo.preview_url);
+
+  if (imageUrl) {
+    const image = document.createElement("img");
+    image.src = imageUrl;
+    image.alt = "Copyrighted photograph by BC Photography Kansas";
+    image.loading = "lazy";
+    image.referrerPolicy = "no-referrer";
+    image.draggable = false;
+    image.addEventListener("contextmenu", event => event.preventDefault());
     card.appendChild(image);
-  }else{
-    const unavailable=document.createElement("div");
-    unavailable.textContent="Image unavailable";
-    unavailable.style.cssText="padding:50px 10px;text-align:center";
+  } else {
+    const unavailable = document.createElement("div");
+    unavailable.textContent = "Image unavailable";
+    unavailable.style.cssText = "padding:50px 10px;text-align:center";
     card.appendChild(unavailable);
   }
 
-  const info=document.createElement("div");
-  info.className="photo-info";
+  const info = document.createElement("div");
+  info.className = "photo-info";
 
-  if(gallery.is_private){
-    const download=document.createElement("button");
-    download.className="download-button";
-    download.textContent="DOWNLOAD PHOTO";
-    download.disabled=!imageUrl;
-    download.addEventListener("click",()=>downloadPhoto(photo,download));
-    info.appendChild(download);
-  }else{
-    const label=document.createElement("label");
-    const checkbox=document.createElement("input");
-    checkbox.type="checkbox";
-    checkbox.value=photo.id;
+  if (gallery.is_private) {
+    const saveButton = document.createElement("button");
+    saveButton.className = "download-button";
+    saveButton.textContent = "SAVE TO PHOTOS";
+    saveButton.disabled = !imageUrl;
+    saveButton.addEventListener("click", () => saveOnePhoto(photo, saveButton));
+    info.appendChild(saveButton);
+  } else {
+    const label = document.createElement("label");
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.value = photo.id;
 
-    checkbox.addEventListener("change",()=>{
-      if(checkbox.checked)selectedPhotos.add(photo.id);
+    checkbox.addEventListener("change", () => {
+      if (checkbox.checked) selectedPhotos.add(photo.id);
       else selectedPhotos.delete(photo.id);
       updateTotal();
     });
 
-    const text=document.createElement("span");
-    text.textContent="Select photo";
-    label.append(checkbox,text);
+    const text = document.createElement("span");
+    text.textContent = "Select photo";
+    label.append(checkbox, text);
 
-    const price=document.createElement("span");
-    price.className="photo-price";
-    price.textContent=dollars(photo.price_cents);
+    const price = document.createElement("span");
+    price.className = "photo-price";
+    price.textContent = dollars(photo.price_cents);
 
-    info.append(label,price);
+    info.append(label, price);
   }
 
   card.appendChild(info);
   return card;
 }
 
-async function initialize(){
-  try{
-    if(!window.SUPABASE_URL||!window.SUPABASE_PUBLISHABLE_KEY||!window.supabase){
+async function initialize() {
+  try {
+    if (!window.SUPABASE_URL ||
+        !window.SUPABASE_PUBLISHABLE_KEY ||
+        !window.supabase) {
       throw new Error("Website configuration could not be loaded.");
     }
 
-    db=window.supabase.createClient(
+    db = window.supabase.createClient(
       window.SUPABASE_URL,
       window.SUPABASE_PUBLISHABLE_KEY,
-      {auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}}
+      {
+        auth:{
+          persistSession:false,
+          autoRefreshToken:false,
+          detectSessionInUrl:false
+        }
+      }
     );
 
-    const params=new URLSearchParams(location.search);
-    const galleryId=params.get("id")||params.get("gallery");
+    const params = new URLSearchParams(location.search);
+    const galleryId = params.get("id") || params.get("gallery");
 
-    if(!galleryId||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(galleryId)){
+    if (!galleryId ||
+        !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(galleryId)) {
       throw new Error("The gallery link is invalid.");
     }
 
-    const {data:galleryData,error:galleryError}=await db.from("galleries")
+    const { data:galleryData, error:galleryError } = await db
+      .from("galleries")
       .select("id,title,description,event_date,is_published,is_private")
-      .eq("id",galleryId)
-      .eq("is_published",true)
+      .eq("id", galleryId)
+      .eq("is_published", true)
       .maybeSingle();
 
-    if(galleryError)throw galleryError;
-    if(!galleryData)throw new Error("This gallery is unavailable or has not been published.");
+    if (galleryError) throw galleryError;
+    if (!galleryData) {
+      throw new Error("This gallery is unavailable or has not been published.");
+    }
 
-    gallery=galleryData;
+    gallery = galleryData;
 
-    const {data:photoData,error:photoError}=await db.from("photos")
+    const { data:photoData, error:photoError } = await db
+      .from("photos")
       .select("id,filename,preview_url,price_cents")
-      .eq("gallery_id",galleryId)
-      .eq("is_published",true)
-      .order("created_at",{ascending:true});
+      .eq("gallery_id", galleryId)
+      .eq("is_published", true)
+      .order("created_at", { ascending:true });
 
-    if(photoError)throw photoError;
-    photos=photoData||[];
+    if (photoError) throw photoError;
+    photos = photoData || [];
 
-    $("galleryTitle").textContent=gallery.title||"Photo Gallery";
-    $("galleryDescription").textContent=gallery.description||"";
-    $("galleryDate").textContent=gallery.event_date
-      ?new Date(gallery.event_date+"T00:00:00").toLocaleDateString():"";
+    $("galleryTitle").textContent = gallery.title || "Photo Gallery";
+    $("galleryDescription").textContent = gallery.description || "";
+    $("galleryDate").textContent = gallery.event_date
+      ? new Date(gallery.event_date + "T00:00:00").toLocaleDateString()
+      : "";
 
-    $("privateLabel").hidden=!gallery.is_private;
+    $("privateLabel").hidden = !gallery.is_private;
 
-    if(gallery.is_private){
-      $("photoSectionTitle").textContent="Download Your Photos";
-      $("photoInstructions").textContent="Download individual photos or download the entire gallery at once.";
-      $("bulkDownloadArea").hidden=false;
-      $("selectionSummary").hidden=true;
-      $("orderForm").hidden=true;
-    }else{
-      $("photoSectionTitle").textContent="Select Your Photos";
-      $("photoInstructions").textContent="Select the photographs you would like to order. Each photo has its own price.";
-      $("bulkDownloadArea").hidden=true;
-      $("selectionSummary").hidden=false;
-      $("orderForm").hidden=false;
+    if (gallery.is_private) {
+      $("photoSectionTitle").textContent = "Save Your Photos";
+      $("photoInstructions").textContent =
+        "Save photos individually to your device, or try saving the entire gallery at once.";
+      $("bulkDownloadArea").hidden = false;
+      $("selectionSummary").hidden = true;
+      $("orderForm").hidden = true;
+    } else {
+      $("photoSectionTitle").textContent = "Select Your Photos";
+      $("photoInstructions").textContent =
+        "Select the photographs you would like to order. Each photo has its own price.";
+      $("bulkDownloadArea").hidden = true;
+      $("selectionSummary").hidden = false;
+      $("orderForm").hidden = false;
     }
 
     $("photos").replaceChildren(...photos.map(createPhotoCard));
 
-    if(!photos.length){
-      const empty=document.createElement("p");
-      empty.className="muted";
-      empty.textContent="There are currently no published photos in this gallery.";
+    if (!photos.length) {
+      const empty = document.createElement("p");
+      empty.className = "muted";
+      empty.textContent = "There are currently no published photos in this gallery.";
       $("photos").appendChild(empty);
-      $("downloadAllButton").disabled=true;
+      $("downloadAllButton").disabled = true;
     }
 
-    $("downloadAllButton").addEventListener("click",downloadAllPhotos);
+    $("downloadAllButton").addEventListener("click", saveAllPhotos);
 
     updateTotal();
-    $("loading").hidden=true;
-    $("galleryContent").hidden=false;
-  }catch(error){
-    console.error("Gallery loading error:",error);
-    showFailure(error.message||"The gallery could not be loaded.");
+    $("loading").hidden = true;
+    $("galleryContent").hidden = false;
+
+  } catch (error) {
+    console.error("Gallery loading error:", error);
+    showFailure(error.message || "The gallery could not be loaded.");
   }
 }
 
-$("orderForm").addEventListener("submit",async event=>{
+$("orderForm").addEventListener("submit", async event => {
   event.preventDefault();
-  if(gallery?.is_private)return;
-  if(submitting)return;
 
-  if(selectedPhotos.size===0){
-    $("status").className="error";
-    $("status").textContent="Please select at least one photo.";
+  if (gallery?.is_private) return;
+  if (submitting) return;
+
+  if (selectedPhotos.size === 0) {
+    $("status").className = "error";
+    $("status").textContent = "Please select at least one photo.";
     return;
   }
 
-  const customerName=$("customerName").value.trim();
-  const customerEmail=$("customerEmail").value.trim();
-  const customerPhone=$("customerPhone").value.trim();
-  const notes=$("notes").value.trim();
+  const customerName = $("customerName").value.trim();
+  const customerEmail = $("customerEmail").value.trim();
+  const customerPhone = $("customerPhone").value.trim();
+  const notes = $("notes").value.trim();
 
-  if(!customerName||!customerEmail||!customerPhone){
-    $("status").className="error";
-    $("status").textContent="Please complete your name, email, and phone number.";
+  if (!customerName || !customerEmail || !customerPhone) {
+    $("status").className = "error";
+    $("status").textContent =
+      "Please complete your name, email, and phone number.";
     return;
   }
 
-  submitting=true;
-  $("submitButton").disabled=true;
-  $("submitButton").textContent="Submitting...";
-  $("status").className="muted";
-  $("status").textContent="Submitting your order. Please wait.";
+  submitting = true;
+  $("submitButton").disabled = true;
+  $("submitButton").textContent = "Submitting...";
+  $("status").className = "muted";
+  $("status").textContent = "Submitting your order. Please wait.";
 
-  try{
-    const {data,error}=await db.functions.invoke("submit-order",{
+  try {
+    const { data, error } = await db.functions.invoke("submit-order", {
       body:{
         customer_name:customerName,
         customer_email:customerEmail,
@@ -500,24 +706,29 @@ $("orderForm").addEventListener("submit",async event=>{
       }
     });
 
-    if(error)throw error;
-    if(!data||data.error)throw new Error(data?.error||"The order could not be submitted.");
+    if (error) throw error;
+    if (!data || data.error) {
+      throw new Error(data?.error || "The order could not be submitted.");
+    }
 
-    $("status").className="success";
-    $("status").textContent=data.message||"Your order was submitted successfully. Thank you!";
+    $("status").className = "success";
+    $("status").textContent =
+      data.message || "Your order was submitted successfully. Thank you!";
 
     $("orderForm").reset();
     selectedPhotos.clear();
     $("photos").replaceChildren(...photos.map(createPhotoCard));
     updateTotal();
-  }catch(error){
-    console.error("Order submission error:",error);
-    $("status").className="error";
-    $("status").textContent=error.message||"Order submission failed. Please try again.";
-  }finally{
-    submitting=false;
-    $("submitButton").disabled=false;
-    $("submitButton").textContent="Submit Order";
+
+  } catch (error) {
+    console.error("Order submission error:", error);
+    $("status").className = "error";
+    $("status").textContent =
+      error.message || "Order submission failed. Please try again.";
+  } finally {
+    submitting = false;
+    $("submitButton").disabled = false;
+    $("submitButton").textContent = "Submit Order";
   }
 });
 
