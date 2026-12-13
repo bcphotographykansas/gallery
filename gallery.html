@@ -23,7 +23,7 @@ h1{margin-bottom:8px}
 .notice{border:1px solid #705a36;background:#211b12;color:#f0d7aa;padding:14px;border-radius:8px;margin:20px 0;line-height:1.6;font-size:13px}
 .panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:22px;margin:22px 0}
 .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
-.photo{background:var(--panel);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.photo{background:var(--panel);border:1px solid var(--border);border-radius:10px;overflow:hidden;min-width:0}
 .photo img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#222}
 .photo-info{padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .photo-info label{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px}
@@ -31,14 +31,18 @@ h1{margin-bottom:8px}
 input,textarea{width:100%;padding:12px;border:1px solid #444;background:#101010;color:white;border-radius:7px;margin-top:7px;font:inherit}
 input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--accent)}
 .field{margin:15px 0}
-button{padding:13px 20px;background:var(--accent);color:#111;border:0;border-radius:7px;font-weight:bold;cursor:pointer;font-size:14px}
+button{padding:13px 20px;background:var(--accent);color:#111;border:0;border-radius:7px;font-weight:bold;cursor:pointer;font-size:14px;min-height:44px}
 button:disabled{opacity:.55;cursor:not-allowed}
 .total{font-size:23px;font-weight:bold;margin:18px 0}
 .error{color:var(--danger)}
 .success{color:#8de0a2}
-#status{margin-top:15px;line-height:1.6;overflow-wrap:anywhere}
+#status,#downloadStatus{margin-top:15px;line-height:1.6;overflow-wrap:anywhere}
 .private-label{display:inline-block;background:#302619;border:1px solid #705a36;color:#f0d7aa;padding:5px 10px;border-radius:5px;font-size:11px;letter-spacing:1px;margin-top:12px}
 .download-button{display:block;width:100%;margin-top:10px}
+.download-all{width:100%;font-size:16px;padding:16px;margin:12px 0}
+.download-help{font-size:13px;line-height:1.6;color:var(--muted)}
+.download-progress{height:7px;background:#333;border-radius:10px;overflow:hidden;margin-top:12px}
+.download-progress div{height:100%;width:0;background:var(--accent);transition:width .2s}
 footer{border-top:1px solid var(--border);padding:25px 5%;text-align:center;color:var(--muted);font-size:12px;line-height:1.8}
 [hidden]{display:none!important}
 @media(max-width:600px){
@@ -47,6 +51,8 @@ footer{border-top:1px solid var(--border);padding:25px 5%;text-align:center;colo
  main{margin-top:22px}
  .photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .photo-info{padding:9px}
+ .photo-info button{padding:12px 8px;font-size:12px}
+ .panel{padding:15px}
 }
 </style>
 </head>
@@ -79,6 +85,19 @@ footer{border-top:1px solid var(--border);padding:25px 5%;text-align:center;colo
     <div class="panel">
       <h2 id="photoSectionTitle">Select Your Photos</h2>
       <p id="photoInstructions" class="muted">Select the photographs you would like to include in your order.</p>
+
+      <div id="bulkDownloadArea" hidden>
+        <button id="downloadAllButton" class="download-all" type="button">DOWNLOAD ALL PHOTOS</button>
+        <p class="download-help">
+          On phones: tap an individual photo's download button to open it, then use your browser's
+          Share or menu option and choose Save Image / Save to Photos. Bulk download prepares a ZIP
+          containing the entire gallery.
+        </p>
+        <div id="downloadProgress" class="download-progress" hidden>
+          <div id="downloadProgressBar"></div>
+        </div>
+      </div>
+
       <div id="photos" class="photos"></div>
       <div id="selectionSummary">
         <p id="photoCount" class="muted">0 photos selected</p>
@@ -134,6 +153,7 @@ const $ = id => document.getElementById(id);
 let db, gallery, photos=[];
 const selectedPhotos=new Set();
 let submitting=false;
+let downloadingAll=false;
 
 function dollars(cents){
   return new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format((Number(cents)||0)/100);
@@ -162,6 +182,13 @@ function updateTotal(){
   $("total").textContent=dollars(total);
 }
 
+function cleanFilename(value){
+  return (value||"BC-Photography-photo")
+    .replace(/[\\/:*?"<>|]/g,"_")
+    .replace(/[\r\n]/g,"")
+    .slice(0,180);
+}
+
 async function downloadPhoto(photo,button){
   const url=safeImageUrl(photo.preview_url);
   if(!url){
@@ -171,7 +198,7 @@ async function downloadPhoto(photo,button){
   }
 
   button.disabled=true;
-  button.textContent="Preparing download...";
+  button.textContent="PREPARING...";
 
   try{
     const response=await fetch(url);
@@ -180,25 +207,118 @@ async function downloadPhoto(photo,button){
     const blob=await response.blob();
     const objectUrl=URL.createObjectURL(blob);
     const anchor=document.createElement("a");
-    const filename=(photo.filename||"BC-Photography-photo").replace(/[\\/:*?"<>|]/g,"_");
-
     anchor.href=objectUrl;
-    anchor.download=filename;
+    anchor.download=cleanFilename(photo.filename);
+    anchor.style.display="none";
     document.body.appendChild(anchor);
     anchor.click();
     anchor.remove();
 
-    setTimeout(()=>URL.revokeObjectURL(objectUrl),30000);
+    setTimeout(()=>URL.revokeObjectURL(objectUrl),60000);
 
     $("downloadStatus").className="success";
-    $("downloadStatus").textContent="Download started.";
+    $("downloadStatus").textContent="Download started. On a phone, check your browser's download menu or use the image's share option to save it to Photos.";
   }catch(error){
     console.error("Download error:",error);
-    $("downloadStatus").className="error";
-    $("downloadStatus").textContent="Download failed. Please try again or open the photo and save it from your browser.";
+    // Fallback: open the image itself so mobile users can save it through the browser.
+    window.open(url,"_blank","noopener,noreferrer");
+    $("downloadStatus").className="success";
+    $("downloadStatus").textContent="The photo was opened in a new tab. Use your phone's Share or image menu and choose Save Image / Save to Photos.";
   }finally{
     button.disabled=false;
     button.textContent="DOWNLOAD PHOTO";
+  }
+}
+
+async function downloadAllPhotos(){
+  if(downloadingAll)return;
+
+  const available=photos.filter(photo=>safeImageUrl(photo.preview_url));
+  if(!available.length){
+    $("downloadStatus").className="error";
+    $("downloadStatus").textContent="There are no downloadable photos in this gallery.";
+    return;
+  }
+
+  // ZIP creation is performed locally in the browser.
+  downloadingAll=true;
+  const button=$("downloadAllButton");
+  button.disabled=true;
+  button.textContent="PREPARING ZIP...";
+  $("downloadProgress").hidden=false;
+  $("downloadProgressBar").style.width="0%";
+  $("downloadStatus").className="muted";
+  $("downloadStatus").textContent="Preparing your gallery download. Please keep this page open.";
+
+  try{
+    if(!window.JSZip){
+      await new Promise((resolve,reject)=>{
+        const script=document.createElement("script");
+        script.src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js";
+        script.onload=resolve;
+        script.onerror=()=>reject(new Error("The bulk download library could not load. Please try again."));
+        document.head.appendChild(script);
+      });
+    }
+
+    const zip=new JSZip();
+    let completed=0;
+    const failures=[];
+
+    // Small batches prevent mobile devices from running out of memory.
+    const batchSize=4;
+    for(let i=0;i<available.length;i+=batchSize){
+      const batch=available.slice(i,i+batchSize);
+      const results=await Promise.all(batch.map(async(photo,index)=>{
+        try{
+          const response=await fetch(safeImageUrl(photo.preview_url));
+          if(!response.ok)throw new Error("Download failed");
+          const blob=await response.blob();
+          const name=cleanFilename(photo.filename)||`photo-${i+index+1}.jpg`;
+          zip.file(name,blob);
+        }catch(error){
+          failures.push(photo.filename||`Photo ${i+index+1}`);
+        }
+        completed++;
+        $("downloadProgressBar").style.width=Math.round(completed/available.length*70)+"%";
+      }));
+    }
+
+    if(!completed||Object.keys(zip.files).length===0){
+      throw new Error("No photos could be downloaded. Please try individual downloads.");
+    }
+
+    $("downloadStatus").textContent="Building ZIP file...";
+    const blob=await zip.generateAsync(
+      {type:"blob",compression:"STORE"},
+      metadata=>{
+        $("downloadProgressBar").style.width=(70+Math.round(metadata.percent*.3))+"%";
+      }
+    );
+
+    const objectUrl=URL.createObjectURL(blob);
+    const anchor=document.createElement("a");
+    anchor.href=objectUrl;
+    anchor.download=cleanFilename(gallery.title||"BC-Photography-Gallery")+".zip";
+    anchor.style.display="none";
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    setTimeout(()=>URL.revokeObjectURL(objectUrl),120000);
+
+    $("downloadProgressBar").style.width="100%";
+    $("downloadStatus").className=failures.length?"error":"success";
+    $("downloadStatus").textContent=failures.length
+      ?`ZIP download started, but ${failures.length} photo(s) could not be included: ${failures.slice(0,5).join(", ")}.`
+      :"Your gallery ZIP download has started. On phones, open the ZIP from your downloads and extract it. Save individual images to Photos using your phone's share or image menu.";
+  }catch(error){
+    console.error("Bulk download error:",error);
+    $("downloadStatus").className="error";
+    $("downloadStatus").textContent=error.message||"Bulk download failed. Please try individual photos.";
+  }finally{
+    downloadingAll=false;
+    button.disabled=false;
+    button.textContent="DOWNLOAD ALL PHOTOS";
   }
 }
 
@@ -308,12 +428,14 @@ async function initialize(){
 
     if(gallery.is_private){
       $("photoSectionTitle").textContent="Download Your Photos";
-      $("photoInstructions").textContent="Choose DOWNLOAD PHOTO under each image to save it directly. No order form is required.";
+      $("photoInstructions").textContent="Download individual photos or download the entire gallery at once.";
+      $("bulkDownloadArea").hidden=false;
       $("selectionSummary").hidden=true;
       $("orderForm").hidden=true;
     }else{
       $("photoSectionTitle").textContent="Select Your Photos";
       $("photoInstructions").textContent="Select the photographs you would like to order. Each photo has its own price.";
+      $("bulkDownloadArea").hidden=true;
       $("selectionSummary").hidden=false;
       $("orderForm").hidden=false;
     }
@@ -325,7 +447,10 @@ async function initialize(){
       empty.className="muted";
       empty.textContent="There are currently no published photos in this gallery.";
       $("photos").appendChild(empty);
+      $("downloadAllButton").disabled=true;
     }
+
+    $("downloadAllButton").addEventListener("click",downloadAllPhotos);
 
     updateTotal();
     $("loading").hidden=true;
