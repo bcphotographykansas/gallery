@@ -1,4 +1,5 @@
--- © 2026 Brendan Crooks. All Rights Reserved. Unauthorized copying, modification, or redistribution is prohibited.
+
+<!-- © 2026 Brendan Crooks. All Rights Reserved. Unauthorized copying, modification, or redistribution is prohibited. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -38,12 +39,18 @@ button:disabled{opacity:.5;cursor:wait}
 .setting-row{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .toggle{width:22px;height:22px;accent-color:#fff}
 .small{font-size:12px;color:#aaa}
-.copyline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.copyline{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
 .copyline input{flex:1;min-width:200px}
 .order-card{background:#191b1f;border:1px solid #41454c;border-radius:7px;padding:16px;margin:12px 0}
 .order-card p{margin:6px 0;color:#ccc;font-size:13px}
 .copyright{border-top:1px solid #555;padding:20px;margin-top:35px;text-align:center;color:#bbb;font-size:12px}
-@media(max-width:650px){main{padding:12px}header{padding:12px 5%}.panel{padding:17px}.tabs{display:grid;grid-template-columns:1fr 1fr}.tab{margin:0}}
+@media(max-width:650px){
+ main{padding:12px}
+ header{padding:12px 5%}
+ .panel{padding:17px}
+ .tabs{display:grid;grid-template-columns:1fr 1fr}
+ .tab{margin:0}
+}
 </style>
 </head>
 <body>
@@ -98,15 +105,19 @@ button:disabled{opacity:.5;cursor:wait}
       <form id="galleryForm">
         <label>Gallery title</label>
         <input id="galleryTitle" maxlength="150" required>
+
         <label>Description</label>
         <textarea id="galleryDescription" maxlength="2000"></textarea>
+
         <label>Event date</label>
         <input id="eventDate" type="date">
+
         <label>Gallery visibility</label>
         <select id="galleryPrivacy">
           <option value="public">Public — displayed on the website</option>
-          <option value="private">Private — excluded from public listings</option>
+          <option value="private">Private — link access only</option>
         </select>
+
         <button type="submit" id="createGalleryButton">CREATE GALLERY</button>
       </form>
       <p id="galleryMessage" role="status"></p>
@@ -114,12 +125,14 @@ button:disabled{opacity:.5;cursor:wait}
 
     <div class="panel">
       <h2>Bulk Photo Upload</h2>
-      <p class="muted">Select multiple photos together. This uploads one set of images, not separate preview and original files.</p>
+      <p class="muted">Select multiple photos together. Uploads work for both public and private galleries.</p>
       <form id="photoForm">
-        <label>Select public gallery</label>
+        <label>Select gallery</label>
         <select id="gallerySelect" required></select>
+
         <label>Select photographs</label>
         <input id="photoFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple required>
+
         <p class="small">JPEG, PNG or WebP. Maximum 20 MB per image.</p>
         <button type="submit" id="uploadButton">UPLOAD PHOTOGRAPHS</button>
       </form>
@@ -151,8 +164,10 @@ button:disabled{opacity:.5;cursor:wait}
           <option value="homepage_hero">Homepage Hero</option>
           <option value="about_image">About Image</option>
         </select>
+
         <label>Choose replacement image</label>
         <input id="websiteImage" type="file" accept="image/jpeg,image/png,image/webp" required>
+
         <button type="submit" id="imageButton">UPDATE WEBSITE IMAGE</button>
       </form>
       <p id="imageMessage" role="status"></p>
@@ -192,6 +207,24 @@ function make(tag,text,className){
   return el;
 }
 
+function galleryLink(galleryId){
+  const url=new URL("gallery.html",location.href);
+  url.searchParams.set("id",galleryId);
+  return url.href;
+}
+
+async function copyGalleryLink(link,button,field){
+  try{
+    await navigator.clipboard.writeText(link);
+    button.textContent="COPIED";
+  }catch(error){
+    field.focus();
+    field.select();
+    const copied=document.execCommand("copy");
+    button.textContent=copied?"COPIED":"SELECT LINK";
+  }
+}
+
 async function requireAdmin(){
   const {data,error}=await db.auth.getSession();
   currentUser=data?.session?.user;
@@ -212,8 +245,11 @@ async function requireAdmin(){
     location.replace("login.html");
     return false;
   }
+
   return true;
 }
+
+/* TABS */
 
 document.querySelectorAll(".tab").forEach(button=>{
   button.addEventListener("click",()=>{
@@ -245,7 +281,9 @@ async function loadDevelopmentMode(){
   }
 
   $("devToggle").checked=data.setting_value===true;
-  $("devStatus").textContent=$("devToggle").checked?"DEVELOPMENT MODE IS ON":"DEVELOPMENT MODE IS OFF";
+  $("devStatus").textContent=$("devToggle").checked
+    ?"DEVELOPMENT MODE IS ON"
+    :"DEVELOPMENT MODE IS OFF";
 }
 
 $("devToggle").addEventListener("change",async()=>{
@@ -254,16 +292,24 @@ $("devToggle").addEventListener("change",async()=>{
   toggle.disabled=true;
 
   const {error}=await db.from("site_settings")
-    .update({setting_value:nextValue,updated_at:new Date().toISOString()})
+    .update({
+      setting_value:nextValue,
+      updated_at:new Date().toISOString()
+    })
     .eq("setting_key","development_mode");
 
   if(error){
     toggle.checked=!nextValue;
     message("devMessage","Could not update setting: "+error.message,true);
   }else{
-    $("devStatus").textContent=nextValue?"DEVELOPMENT MODE IS ON":"DEVELOPMENT MODE IS OFF";
-    message("devMessage",nextValue?"Development Mode enabled.":"Development Mode disabled.");
+    $("devStatus").textContent=nextValue
+      ?"DEVELOPMENT MODE IS ON"
+      :"DEVELOPMENT MODE IS OFF";
+    message("devMessage",nextValue
+      ?"Development Mode enabled."
+      :"Development Mode disabled.");
   }
+
   toggle.disabled=false;
 });
 
@@ -280,10 +326,17 @@ async function loadGalleries(){
   }
 
   galleryCache=data||[];
+
+  /* BOTH PUBLIC AND PRIVATE GALLERIES ARE AVAILABLE FOR UPLOAD */
   const select=$("gallerySelect");
-  select.replaceChildren(make("option","Choose a public gallery"));
-  galleryCache.filter(g=>!g.is_private).forEach(g=>{
-    const option=make("option",g.title);
+  select.replaceChildren(make("option","Choose a gallery"));
+  select.options[0].value="";
+
+  galleryCache.forEach(g=>{
+    const option=make(
+      "option",
+      `${g.title} — ${g.is_private?"PRIVATE":"PUBLIC"}`
+    );
     option.value=g.id;
     select.appendChild(option);
   });
@@ -298,83 +351,163 @@ async function loadGalleries(){
 
   galleryCache.forEach(g=>{
     const item=make("div",undefined,"item");
+
     item.appendChild(make("strong",g.title));
-    item.appendChild(make("p",
-      `${g.is_private?"PRIVATE":"PUBLIC"} · ${g.is_published?"PUBLISHED":"UNPUBLISHED"}`,
+
+    item.appendChild(make(
+      "p",
+      `${g.is_private?"PRIVATE — LINK ACCESS":"PUBLIC"} · ${g.is_published?"PUBLISHED":"UNPUBLISHED"}`,
       "status"
     ));
 
-    const toggle=make("button",g.is_published?"UNPUBLISH":"PUBLISH","secondary");
+    const toggle=make(
+      "button",
+      g.is_published?"UNPUBLISH":"PUBLISH",
+      "secondary"
+    );
+
     toggle.addEventListener("click",async()=>{
       toggle.disabled=true;
+
       const {error}=await db.from("galleries")
         .update({is_published:!g.is_published})
         .eq("id",g.id);
-      if(error) alert("Update failed: "+error.message);
+
+      if(error){
+        alert("Update failed: "+error.message);
+        toggle.disabled=false;
+        return;
+      }
+
       await loadGalleries();
     });
 
-    const privacy=make("button",g.is_private?"MAKE PUBLIC":"MAKE PRIVATE","secondary");
+    const privacy=make(
+      "button",
+      g.is_private?"MAKE PUBLIC":"MAKE PRIVATE",
+      "secondary"
+    );
+
     privacy.addEventListener("click",async()=>{
-      if(!g.is_private && !confirm("Make this gallery private? Existing image URLs may remain publicly accessible until private photo storage is migrated."))return;
+      if(!g.is_private && !confirm(
+        "Make this gallery private? It will disappear from the public gallery listing. Anyone with its link can still access it."
+      )){
+        return;
+      }
+
       privacy.disabled=true;
+
       const {error}=await db.from("galleries")
         .update({is_private:!g.is_private})
         .eq("id",g.id);
-      if(error) alert("Update failed: "+error.message);
+
+      if(error){
+        alert("Update failed: "+error.message);
+        privacy.disabled=false;
+        return;
+      }
+
       await loadGalleries();
     });
 
     item.append(toggle,privacy);
 
-    if(g.is_private){
-      item.appendChild(make("p","Private gallery links and secure photo delivery are not enabled yet. Do not share this gallery until private storage is configured.","bad"));
-    }else{
-      const link=`${location.origin}${location.pathname.replace(/admin\.html$/,"")}gallery.html?id=${encodeURIComponent(g.id)}`;
+    /* GENERATE A SHAREABLE LINK FOR EVERY PUBLISHED GALLERY */
+    if(g.is_published){
+      const link=galleryLink(g.id);
+
       const line=make("div",undefined,"copyline");
       const field=make("input");
+      field.type="text";
       field.value=link;
       field.readOnly=true;
+      field.setAttribute("aria-label","Gallery share link");
+
       const copy=make("button","COPY LINK","secondary");
-      copy.addEventListener("click",async()=>{
-        try{await navigator.clipboard.writeText(link);copy.textContent="COPIED";}
-        catch{field.select();document.execCommand("copy");copy.textContent="COPIED";}
+
+      copy.addEventListener("click",()=>{
+        copyGalleryLink(link,copy,field);
       });
+
       line.append(field,copy);
       item.appendChild(line);
+
+      if(g.is_private){
+        item.appendChild(make(
+          "p",
+          "UNLISTED LINK: This gallery is hidden from the public gallery listing. Anyone who has this URL can view it.",
+          "small"
+        ));
+      }
+    }else{
+      item.appendChild(make(
+        "p",
+        "Publish this gallery to generate its share link.",
+        "small"
+      ));
     }
 
     list.appendChild(item);
   });
 }
 
+/* CREATE GALLERY */
+
 $("galleryForm").addEventListener("submit",async event=>{
   event.preventDefault();
+
   const button=$("createGalleryButton");
   button.disabled=true;
 
   const isPrivate=$("galleryPrivacy").value==="private";
-  const {error}=await db.from("galleries").insert({
+
+  const {data,error}=await db.from("galleries").insert({
     title:$("galleryTitle").value.trim(),
     description:$("galleryDescription").value.trim(),
     event_date:$("eventDate").value||null,
     is_published:true,
     is_private:isPrivate
-  });
+  }).select("id").single();
 
   if(error){
     message("galleryMessage","Gallery creation failed: "+error.message,true);
   }else{
     event.target.reset();
-    message("galleryMessage",isPrivate
-      ?"Private gallery created. Photo uploads remain disabled until private image delivery is secured."
-      :"Public gallery created successfully.");
+
+    const link=galleryLink(data.id);
+
+    message(
+      "galleryMessage",
+      isPrivate
+        ?"Private gallery created. Its share link is available below."
+        :"Public gallery created successfully."
+    );
+
     await loadGalleries();
+
+    if(isPrivate){
+      const notice=make("div");
+      notice.appendChild(make("p","Your new private gallery link:"));
+      const line=make("div",undefined,"copyline");
+      const field=make("input");
+      field.value=link;
+      field.readOnly=true;
+
+      const copy=make("button","COPY LINK","secondary");
+      copy.addEventListener("click",()=>{
+        copyGalleryLink(link,copy,field);
+      });
+
+      line.append(field,copy);
+      notice.appendChild(line);
+      $("galleryMessage").appendChild(notice);
+    }
   }
+
   button.disabled=false;
 });
 
-/* BULK PHOTO UPLOAD — PUBLIC GALLERIES ONLY */
+/* BULK PHOTO UPLOAD — PUBLIC AND PRIVATE GALLERIES */
 
 $("photoForm").addEventListener("submit",async event=>{
   event.preventDefault();
@@ -384,22 +517,27 @@ $("photoForm").addEventListener("submit",async event=>{
   const gallery=galleryCache.find(g=>g.id===galleryId);
   const button=$("uploadButton");
 
-  if(!gallery||gallery.is_private||!files.length){
-    message("uploadMessage","Choose a public gallery and at least one image.",true);
+  if(!gallery||!files.length){
+    message("uploadMessage","Choose a gallery and at least one image.",true);
     return;
   }
 
   const allowed=["image/jpeg","image/png","image/webp"];
+
   for(const file of files){
     if(!allowed.includes(file.type)||file.size>20*1024*1024){
-      message("uploadMessage","Each file must be JPEG, PNG, or WebP and under 20 MB.",true);
+      message(
+        "uploadMessage",
+        "Each file must be JPEG, PNG, or WebP and under 20 MB.",
+        true
+      );
       return;
     }
   }
 
   button.disabled=true;
   let completed=0;
-  let failures=[];
+  const failures=[];
 
   for(const file of files){
     const extension=file.name.split(".").pop().toLowerCase();
@@ -407,14 +545,20 @@ $("photoForm").addEventListener("submit",async event=>{
 
     const {error:uploadError}=await db.storage
       .from("photo-previews")
-      .upload(path,file,{contentType:file.type,upsert:false});
+      .upload(path,file,{
+        contentType:file.type,
+        upsert:false
+      });
 
     if(uploadError){
       failures.push(`${file.name}: ${uploadError.message}`);
       continue;
     }
 
-    const {data:urlData}=db.storage.from("photo-previews").getPublicUrl(path);
+    const {data:urlData}=db.storage
+      .from("photo-previews")
+      .getPublicUrl(path);
+
     const {error:insertError}=await db.from("photos").insert({
       gallery_id:galleryId,
       filename:file.name,
@@ -432,13 +576,19 @@ $("photoForm").addEventListener("submit",async event=>{
     }
   }
 
-  message("uploadMessage",
+  message(
+    "uploadMessage",
     `${completed} of ${files.length} photographs uploaded.`+
-    (failures.length?" Some uploads failed: "+failures.join(" | "):""),
+    (failures.length
+      ?" Some uploads failed: "+failures.join(" | ")
+      :""),
     failures.length>0
   );
 
-  if(completed) event.target.reset();
+  if(completed){
+    $("photoFiles").value="";
+  }
+
   button.disabled=false;
 });
 
@@ -466,6 +616,7 @@ async function loadOrders(){
 
   orders.forEach(order=>{
     const card=make("div",undefined,"order-card");
+
     card.appendChild(make("h3",`Order ${order.id}`));
     card.appendChild(make("p",`Customer: ${order.customer_name||"Not provided"}`));
     card.appendChild(make("p",`Email: ${order.customer_email||"Not provided"}`));
@@ -475,15 +626,21 @@ async function loadOrders(){
     card.appendChild(make("p",`Notes: ${order.notes||"None"}`));
 
     const photos=make("div");
+
     (order.order_items||[]).forEach(item=>{
-      photos.appendChild(make("p",item.photos?.filename||item.photo_id||"Selected photo"));
+      photos.appendChild(make(
+        "p",
+        item.photos?.filename||item.photo_id||"Selected photo"
+      ));
     });
+
     card.appendChild(photos);
 
     const status=make("p",`Status: ${order.status||"New"}`);
     card.appendChild(status);
 
     const select=make("select");
+
     ["new","pending","processing","completed","cancelled"].forEach(value=>{
       const option=make("option",value.toUpperCase());
       option.value=value;
@@ -492,13 +649,20 @@ async function loadOrders(){
     });
 
     const save=make("button","UPDATE STATUS","secondary");
+
     save.addEventListener("click",async()=>{
       save.disabled=true;
+
       const {error}=await db.from("orders")
         .update({status:select.value})
         .eq("id",order.id);
-      if(error) alert("Status update failed: "+error.message);
-      else status.textContent="Status: "+select.value;
+
+      if(error){
+        alert("Status update failed: "+error.message);
+      }else{
+        status.textContent="Status: "+select.value;
+      }
+
       save.disabled=false;
     });
 
@@ -524,12 +688,21 @@ $("imageForm").addEventListener("submit",async event=>{
   const key=$("imageKey").value;
   const button=$("imageButton");
 
-  if(!file||!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>20*1024*1024){
-    message("imageMessage","Choose a JPEG, PNG, or WebP image under 20 MB.",true);
+  if(
+    !file||
+    !["image/jpeg","image/png","image/webp"].includes(file.type)||
+    file.size>20*1024*1024
+  ){
+    message(
+      "imageMessage",
+      "Choose a JPEG, PNG, or WebP image under 20 MB.",
+      true
+    );
     return;
   }
 
   button.disabled=true;
+
   const path=`website/${key}-${crypto.randomUUID()}.${file.name.split(".").pop().toLowerCase()}`;
 
   const {error:uploadError}=await db.storage
@@ -542,7 +715,9 @@ $("imageForm").addEventListener("submit",async event=>{
     return;
   }
 
-  const {data:urlData}=db.storage.from("photo-previews").getPublicUrl(path);
+  const {data:urlData}=db.storage
+    .from("photo-previews")
+    .getPublicUrl(path);
 
   const {error:saveError}=await db.from("site_images").upsert({
     image_key:key,
@@ -564,6 +739,7 @@ $("imageForm").addEventListener("submit",async event=>{
 
 (async()=>{
   if(!await requireAdmin())return;
+
   await Promise.all([
     loadDevelopmentMode(),
     loadGalleries(),
